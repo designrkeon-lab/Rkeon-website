@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-brand-plum: #7A245E;
+  --color-brand-plum-dark: #581743;
+  --color-brand-plum-light: #F7F1F5;
+  --color-brand-gold: #A6873E;
+  --color-brand-gold-soft: #FBF8F0;
+  --color-ink-primary: #1D1B1E;
+  --color-ink-muted: #554F56;
+  --color-surface-canvas: #FAF8F9;
+  --color-surface-border: #E7DFE4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #1D1B1E;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Visible text selection across the whole site */
+  ::selection {
+    background-color: #7A245E;
+    color: #FFFFFF;
+  }
+}
