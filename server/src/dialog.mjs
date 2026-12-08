@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildEntities } from './entities.mjs'
-import { compileUtterances, correct, matchLabel, normalize, rankIntents, tokenize, words } from './matcher.mjs'
+import { COMMON, STOP, compileUtterances, correct, matchLabel, normalize, rankIntents, tokenize, words } from './matcher.mjs'
 import { safetyLevel } from './safety.mjs'
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
@@ -39,6 +39,7 @@ export function createDialog(data = loadData()) {
   const aspects = spec.aspects.map((a) => ({ id: a.id, re: new RegExp(a.pattern, 'i') }))
   const rules = spec.rules.map((r) => ({ intent: r.intent, all: r.all.map((p) => new RegExp(p, 'i')) }))
   const compareRe = new RegExp(spec.compare_words, 'i')
+  const topicRules = spec.topic_rules.map((r) => ({ intent: r.intent, re: new RegExp(r.pattern, 'i') }))
   const pronounRe = new RegExp(spec.pronouns, 'i')
   const otherRe = new RegExp(spec.other_one, 'i')
   const utterances = compileUtterances(intents, synonyms)
@@ -59,6 +60,17 @@ export function createDialog(data = loadData()) {
     ].flatMap((s) => words(s)),
   )
   for (const m of molecules.keys()) vocab.add(m)
+
+  // Every word the site's own data and wording use. Anything else beside "price of ..." is probably another
+  // maker's product name.
+  const known = new Set([
+    ...vocab,
+    ...Object.keys(synonyms),
+    ...Object.values(synonyms),
+    ...words(JSON.stringify(catalog)),
+    ...words('batao bataye chahiye kitna kitne kitni wala wali bhaisaab mujhe hamko humko dijiye bhejo sakte sakta karo kare karna hain tha raha rahi please kindly quickly exactly actually current latest today now same each every'),
+  ])
+  const isUnknown = (w) => w.length >= 4 && !/\d/.test(w) && !known.has(w) && !STOP.has(w) && !COMMON.has(w) && !known.has(w.replace(/s$/, ''))
 
   const has = (o, k) => typeof k === 'string' && o != null && Object.hasOwn(o, k)
   const toButton = (b) => (typeof b === 'string' ? { label: has(labels, b) ? labels[b] : b, value: b } : b)
@@ -319,6 +331,10 @@ export function createDialog(data = loadData()) {
     const t = ` ${words(restFixed).join(' ')} `
     if (spec.unlisted_concerns.some((c) => t.includes(` ${c} `))) return enter('unlisted_concern', { text, state })
 
+    // Company and service topics named by their own words.
+    const topic = topicRules.find((r) => r.re.test(bare))
+    if (topic) return enter(topic.intent, { text, state })
+
     const ranked = rankIntents(tokenize(fixed, synonyms), utterances, state.intent)
     const [best, second] = ranked
     const group = findGroup(text)
@@ -339,6 +355,10 @@ export function createDialog(data = loadData()) {
 
     // A product question straight after a list: ask which one of them.
     if (state.intent === 'browse' && state.options?.length > 1 && productAspects.length && !group && !molecule && (refers || words(text).length <= 5)) return whichProduct(state.options, productAspects, state)
+
+    // "<another name> price", "<another name> drops": say we do not have it, never answer with our products.
+    const strange = words(restFixed).some(isUnknown)
+    if (strange && productAspects.length && !group && !molecule && !refers && !(best && best.score >= MIN_SCORE)) return enter('product_unknown', { text, state })
 
     // "Who makes these?" with no product in focus is a question about the company.
     if (!state.product && productAspects[0] === 'maker') return enter('about', { text, state })
@@ -364,7 +384,7 @@ export function createDialog(data = loadData()) {
     if (group) return browseGroup(group, state)
 
     // 6. A product question with no product to attach it to.
-    if (productAspects.length && (words(text).length <= 8 || refers)) {
+    if (productAspects.some((a) => a !== 'overview') && (words(text).length <= 8 || refers)) {
       const out = enter('need_product', { state })
       out.state.aspect = productAspects[0]
       return out

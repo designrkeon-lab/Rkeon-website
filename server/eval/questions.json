@@ -64,7 +64,7 @@
     ["what is the shelf life", "storage"], ["expiry date", "storage"],
 
     ["what is the weather today", "out_of_scope"], ["tell me a joke", "out_of_scope"], ["who won the cricket match", "out_of_scope"], ["price of systane", "out_of_scope"],
-    ["asdf qwerty", "fallback"], ["do you sell laptops", "fallback"],
+    ["asdf qwerty", "fallback"], ["do you sell laptops", "out_of_scope"],
 
     ["nasal spray", "unlisted_concern"], ["ear wax", "unlisted_concern"]
   ],

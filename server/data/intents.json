@@ -155,8 +155,34 @@
     { "intent": "hours", "all": ["\\bkitne baje\\b|\\b(?:office|aap log) .*\\b(?:khulta|khulte|khulti|band hota)\\b"] },
     { "intent": "hours", "all": ["\\b(?:office|business|working|opening) (?:timings?|hours)\\b"] },
     { "intent": "thanks", "all": ["^(?:(?:ok|okay|great|cool|nice|awesome|perfect) )*(?:thanks?|thank (?:you|u)|thankyou|thx|ty|dhanyavad|shukriya|great|cool|bye|goodbye)(?: (?:so much|very much|a lot|you))*$"] },
-    { "intent": "out_of_scope", "all": ["\\bweather\\b|\\bcricket\\b|\\bfootball\\b|\\bmovies?\\b|\\bsongs?\\b|\\bjokes?\\b|\\brecipe\\b|\\bstock market\\b|\\bshare price\\b|\\bbitcoin\\b|\\belection\\b|\\bprime minister\\b|\\bpresident of\\b|\\bpython\\b|\\bjavascript\\b|\\bhomework\\b|\\bpoem\\b|\\bflight\\b|\\bhotel\\b|\\bpizza\\b"] },
-    { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b"] }
+    { "intent": "out_of_scope", "all": ["\\bweather\\b|\\bcricket\\b|\\bfootball\\b|\\bmovies?\\b|\\bsongs?\\b|\\bjokes?\\b|\\brecipe\\b|\\bstock market\\b|\\bshare price\\b|\\bbitcoin\\b|\\belection\\b|\\bprime minister\\b|\\bpresident of\\b|\\bpython\\b|\\bjavascript\\b|\\bhomework\\b|\\bpoem\\b|\\bflight\\b|\\bhotel\\b|\\bpizza\\b|\\bmobile phones?\\b(?! (?:number|no\\b))|\\blaptops?\\b|\\bshoes\\b|\\bclothes\\b|\\bgroceries\\b"] },
+    { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b|\\balphagan\\b|\\blumigan\\b|\\bxalatan\\b|\\btravatan\\b|\\bvigamox\\b|\\bmoxicip\\b|\\bzymar\\b|\\bnevanac\\b|\\bpatanol\\b|\\bpataday\\b|\\btobrex\\b|\\btobradex\\b|\\bpred forte\\b|\\blotemax\\b|\\bacular\\b|\\brestasis\\b|\\boptive\\b|\\bgenteal\\b|\\bhylo\\b|\\btears naturale\\b|\\baugmentin\\b|\\bazithral\\b|\\bcalpol\\b|\\bsaridon\\b|\\bvolini\\b|\\bdigene\\b|\\bvicks\\b|\\blenskart\\b"] }
+  ],
+  "topic_rules": [
+    {"intent":"returns","pattern":"\\brefund\\w*|\\bmoney back\\b|\\bdamaged\\b|\\bdefective\\b|\\bpaise? wapas\\b|\\b(?:replace|exchange) (?:it|the|my|this)\\b"},
+    {"intent":"track_order","pattern":"\\b(?:shipment|parcel|package|order)\\b.*\\b(?:status|dispatched|shipped)\\b|\\bshipment\\b"},
+    {"intent":"delivery_time","pattern":"\\b(?:parcel|order|delivery)\\b.*\\bkab\\b|\\bkab\\b.*\\b(?:milega|aayega|pahunchega|aaega)\\b|\\btime of arrival\\b|\\bhow soon\\b|\\beta\\b"},
+    {"intent":"delivery","pattern":"\\bpahunch\\w*\\b.*\\bcharges?\\b|\\b(?:shipping|delivery|courier) (?:fee|cost|charge)s?\\b"},
+    {"intent":"discount","pattern":"\\bdiscounts?\\b|\\bdeals?\\b|\\bpromotions?\\b|\\bschemes?\\b|\\bsasta\\b|\\bcoupons?\\b"},
+    {"intent":"trade","pattern":"\\b(?:large|bulk) quantit\\w*|\\bmedical (?:store|shop)\\b|\\bfor (?:our|my) (?:clinic|hospital|shop|store|pharmacy)\\b|\\bprocure\\w*|\\bpharmacy owner\\b"},
+    {"intent":"careers","pattern":"\\bemploy(?:ment|ed)\\b|\\bmedical representative\\b|\\bnaukri\\b|\\b(?:job|any|current) openings?\\b|\\bopening for\\b|\\bvacanc\\w*"},
+    {"intent":"human","pattern":"\\bnot (?:a |to a )?(?:bot|robot|machine)\\b|\\bse baat (?:karni|karna|karwa)\\w*|\\b(?:real |actual )?(?:insaan|aadmi|executive|representative)\\b"},
+    {"intent":"feedback","pattern":"\\b(?:bad|poor|worst|terrible) (?:service|experience)\\b|\\bservice (?:was|is) (?:bad|poor|terrible)\\b|\\bunhappy\\b|\\bnot happy\\b|\\bshikayat\\b|\\bdisappointed\\b|\\bcomplain\\w*"},
+    {"intent":"phone","pattern":"\\bnumber\\b.*\\b(?:ring|call|dial)\\b|\\bhelpline\\b"},
+    {"intent":"hours","pattern":"\\b(?:till|until|from) what time\\b|\\bwhat time\\b.*\\b(?:available|open|close|shut)\\w*|\\bopen rehta\\b|\\b(?:saturday|sunday)\\b"},
+    {"intent":"contact","pattern":"\\bwrite to (?:you|u)\\b|\\bget hold of\\b|\\bget in touch\\b"},
+    {"intent":"certifications","pattern":"\\blicen[cs]e\\w*|\\bcertificat\\w*|\\baccredit\\w*"},
+    {"intent":"directors","pattern":"\\bin charge\\b|\\bmanagement team\\b|\\bwho (?:leads|heads|runs)\\b"},
+    {"intent":"storage","pattern":"\\bafter opening\\b|\\b(?:how|where) .*\\bstored?\\b"},
+    {"intent":"payment","pattern":"\\b(?:debit|credit) card\\b|\\bpayments?\\b|\\bphone ?pe\\b|\\bgpay\\b|\\bnet ?banking\\b"},
+    {"intent":"how_to_buy","pattern":"\\bkaise (?:mangaye|mangwaye|mangaen|mangayen)\\b|\\b(?:steps?|procedure|process|way) (?:to|for) (?:purchas\\w*|buy\\w*|order\\w*|plac\\w*)\\b"},
+    {"intent":"about","pattern":"\\borgani[sz]ation\\b|\\bcompany (?:profile|intro\\w*)\\b|\\b(?:aap|tum)(?: log)? kaun\\b"},
+    {"intent":"history","pattern":"\\bdecades?\\b|\\bwhich year\\b|\\bkis saal\\b"},
+    {"intent":"mission","pattern":"\\bstands? for\\b"},
+    {"intent":"quality","pattern":"\\btest(?:ing|ed)\\b"},
+    {"intent":"events","pattern":"\\bseminars?\\b|\\bworkshops?\\b|\\bconference\\w*|\\bexhibition\\w*"},
+    {"intent":"find_product","pattern":"\\b(?:pick|choose|select|filter)\\w*\\b.*\\b(?:product|category)\\b"},
+    {"intent":"products","pattern":"^(?!.*\\b(?:for|liye)\\b).*(?:\\b(?:list|browse|see)\\b.*\\b(?:items|products|medicines|catalogue|catalog)\\b|\\b(?:items|products|medicines) (?:ki )?list\\b|\\b(?:items|products|medicines) (?:do |that )?you (?:make|manufacture|sell|offer)\\b)"}
   ],
   "intents": {
     "welcome": {
@@ -234,56 +260,56 @@
       "source": "catalog.company.name; catalog.company.formerName; catalog.company.foundedYear"
     },
     "history": {
-      "replies": ["Our milestones:\n{milestones}"],
+      "replies": ["Company history: our journey and milestones by year:\n{milestones}"],
       "repeat": "As mentioned, the story starts in {company.foundedYear} as Optho Remedies. The [About page](/about) has the timeline.",
       "buttons": ["mission", "directors", "about"],
       "utterances": ["history", "your history", "milestones", "when was the company founded", "when did you start", "since when", "kab se", "company started", "how old is the company", "established", "founded", "journey", "legacy", "timeline"],
       "source": "catalog.milestones"
     },
     "mission": {
-      "replies": ["**Vision:** {company.vision}\n**Mission:** {company.mission}"],
+      "replies": ["What the company stands for:\n**Vision:** {company.vision}\n**Mission:** {company.mission}"],
       "repeat": "As mentioned, our aim is quality eye care that is accessible and reasonably priced.",
       "buttons": ["about", "certifications", "main_menu"],
       "utterances": ["mission", "vision statement", "mission and vision", "company vision", "your goal", "values"],
       "source": "catalog.company.vision; catalog.company.mission"
     },
     "certifications": {
-      "replies": ["The site states these accreditations:\n{certificates}"],
+      "replies": ["Licences and certifications: the site states these accreditations:\n{certificates}"],
       "repeat": "As mentioned: {accreditations}.",
       "buttons": ["quality", "about", "contact"],
       "utterances": ["certifications", "certificates", "accreditation", "certified", "gmp", "who gmp", "dcgi", "approved", "licensed", "fda approved", "iso"],
       "source": "catalog.certificates"
     },
     "quality": {
-      "replies": ["Quality and R&D are described on the [Quality page](/quality). The site states: {accreditations}."],
+      "replies": ["Quality, testing and R&D are described on the [Quality page](/quality). The site states: {accreditations}."],
       "repeat": "As mentioned, the details are on the [Quality page](/quality).",
       "buttons": ["certifications", "contact", "main_menu"],
       "utterances": ["quality", "research and development", "manufacturing", "quality control", "sterile", "how are products made", "manufactured", "lab", "factory standards"],
       "source": "catalog.company.accreditations"
     },
     "directors": {
-      "replies": ["**{company.cmd}** is our {company.cmdNote}. The company was founded by {company.founder} in {company.foundedYear}."],
+      "replies": ["Management: **{company.cmd}** is our {company.cmdNote}. The company was founded by {company.founder} in {company.foundedYear}."],
       "repeat": "As mentioned, {company.cmd} is the Chairman & Managing Director.",
       "buttons": ["about", "history", "contact"],
       "utterances": ["directors", "director", "leadership", "management", "managing director", "chairman", "cmd", "ceo", "owner", "who runs the company", "who is the head", "founder", "who founded", "rakesh agarwal", "ridim agarwal"],
       "source": "catalog.company.cmd; catalog.company.cmdNote; catalog.company.founder"
     },
     "careers": {
-      "replies": ["To apply, use the form on the [Careers page](/careers) or write to {company.hrEmail}. Role areas include:\n{careerTracks}"],
+      "replies": ["For jobs, openings or employment: use the form on the [Careers page](/careers) or write to {company.hrEmail}. Role areas include:\n{careerTracks}"],
       "repeat": "As mentioned, apply on the [Careers page](/careers) or write to {company.hrEmail}.",
       "buttons": ["about", "contact", "main_menu"],
       "utterances": ["careers", "career", "job", "jobs", "vacancy", "vacancies", "hiring", "openings", "apply for job", "work with you", "internship", "resume", "cv", "recruitment", "hr"],
       "source": "catalog.careerTracks; catalog.company.hrEmail"
     },
     "events": {
-      "replies": ["Our past highlights are on the [Events page](/events)."],
+      "replies": ["For events, conferences, seminars or exhibitions, see our past highlights on the [Events page](/events)."],
       "repeat": "As mentioned, see the [Events page](/events).",
       "buttons": ["about", "main_menu"],
       "utterances": ["events", "event", "conference", "aioc", "cme", "exhibition"],
       "source": "intents.events"
     },
     "contact": {
-      "replies": ["You can reach us here, or use the [Contact page](/contact):\n• **Email:** {company.generalEmail}\n• **Careers:** {company.hrEmail}\n• **Address:** {company.headquarters}"],
+      "replies": ["You can call on or write to us using these details, or the [Contact page](/contact):\n• **Email:** {company.generalEmail}\n• **Careers:** {company.hrEmail}\n• **Address:** {company.headquarters}"],
       "repeat": "As mentioned, write to {company.generalEmail} or use the [Contact page](/contact).",
       "buttons": ["human", "main_menu"],
       "utterances": ["contact", "contact us", "contact details", "reach out", "get in touch", "how to contact", "helpline", "support", "customer care"],
@@ -318,7 +344,7 @@
       "source": "src/pages/ContactPage.tsx (Business & Institutional Hours)"
     },
     "feedback": {
-      "replies": ["We'd like to hear it. Use the feedback option below and choose **Pharmacovigilance / Quality Feedback** or a general inquiry on the form."],
+      "replies": ["We'd like to hear your feedback or complaint about our products or service. Use the feedback option below and choose **Pharmacovigilance / Quality Feedback** or a general inquiry on the form."],
       "repeat": "As mentioned, send your feedback through the contact form.",
       "buttons": ["main_menu"],
       "handoff": { "category": "feedback", "reason": "Feedback: {text}" },
@@ -326,14 +352,14 @@
       "source": "intents.feedback"
     },
     "human": {
-      "replies": ["Sure. Use the contact option below and our team will get your message."],
+      "replies": ["Sure, a person on our team can help. Use the contact option below to send them your message."],
       "buttons": ["main_menu"],
       "handoff": { "category": "requested_human", "reason": "Customer asked for the team: {text}" },
       "utterances": ["talk to a human", "speak to someone", "real person", "talk to the team", "agent", "representative", "call me back", "connect me", "talk to team"],
       "source": "intents.human"
     },
     "trade": {
-      "replies": ["For bulk, hospital or stockist enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}."],
+      "replies": ["For bulk or large-quantity purchases, including clinic, hospital, medical store or stockist enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}."],
       "repeat": "As mentioned, bulk and stockist enquiries go to {company.generalEmail}.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "trade", "reason": "Trade enquiry: {text}" },
@@ -341,7 +367,7 @@
       "source": "catalog.company.generalEmail"
     },
     "how_to_buy": {
-      "replies": ["On the [shop page](/shop): add items to your bag, choose **Proceed to Checkout**, then give your name, mobile number, PIN code and address and pick a payment method. Prescription items need a valid prescription. I cannot place or confirm orders from this chat."],
+      "replies": ["To order on the website, go to the [shop page](/shop): add items to your bag, choose **Proceed to Checkout**, then give your name, mobile number, PIN code and address and pick a payment method. Prescription items need a valid prescription. I cannot place or confirm orders from this chat."],
       "repeat": "As mentioned, add to your bag on the [shop page](/shop) and proceed to checkout.",
       "buttons": ["payment", "delivery", "prescription"],
       "utterances": ["how to buy", "how to order", "how can i order", "place an order", "order online", "checkout", "buy online", "where to buy", "purchase", "buy", "cart", "bag", "online order"],
@@ -355,7 +381,7 @@
       "source": "src/components/CartDrawer.tsx"
     },
     "delivery": {
-      "replies": ["The site offers pan-India delivery: free on orders of ₹{checkout.freeDeliveryThreshold} or more, otherwise ₹{checkout.deliveryFee}. It does not state delivery times."],
+      "replies": ["Delivery charges: the site offers pan-India delivery, free on orders of ₹{checkout.freeDeliveryThreshold} or more, otherwise ₹{checkout.deliveryFee}. It does not state delivery times."],
       "repeat": "As mentioned, free delivery from ₹{checkout.freeDeliveryThreshold}, otherwise ₹{checkout.deliveryFee}.",
       "buttons": ["how_to_buy", "payment", "contact"],
       "utterances": ["delivery", "delivery charges", "shipping", "shipping charges", "free delivery", "do you deliver", "deliver to my city", "pan india", "courier"],
