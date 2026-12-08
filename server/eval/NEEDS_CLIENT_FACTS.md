@@ -39,6 +39,24 @@ what Minerva could say **once the client confirms it**. Line numbers are as of b
 | Careers list | `CAREER_TRACKS` (`src/data/rkeonData.ts:795`) is no longer shown on any page; confirm the roles are current. |
 | Plain "OLWAYS" | Sold on the old site; the catalogue has only Olways Max and Olways-OK. Minerva asks which. |
 
+## Other questions Minerva cannot answer
+
+Found while testing. Some get a general reply today because there is nothing more specific to say.
+
+| Visitors ask | Suggested wording once confirmed |
+|---|---|
+| "Do you deliver to my PIN code / city?" | "We deliver to all PIN codes in India except __." |
+| "Where is my order?" | "Track your order at __ with your order number." |
+| "Can I order from this chat?" | Not supported; Minerva points to the shop. No wording needed. |
+| "Is there a limit on Cash on Delivery?" | "Cash on Delivery is available up to ₹__." |
+| "What is the minimum bulk order? Distributor terms?" | "Minimum order is __. Distributors need __." |
+| "Are internships offered? Can freshers apply?" | "We take freshers for __. Internships: __." |
+| "Are you open on Sunday or holidays?" (only Monday to Saturday hours are stated) | "We are closed on Sundays and __." |
+| "Side effects of this product?" | Needs approved per-product safety text. Until then Minerva refers to a doctor. |
+| "Is this product in stock?" | "Stock is confirmed after you order." |
+| "Which is better, A or B?" | Not to be answered; Minerva compares listed facts only. |
+| A concern with no listed product (for example spectacles) | "We do not make __; please see your eye doctor." |
+
 ## Name matches assumed (please confirm)
 
 | Old live name | Treated as |
