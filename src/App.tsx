@@ -15,6 +15,11 @@ import { MagazinePage } from './pages/MagazinePage';
 import { StudyMaterialPage } from './pages/StudyMaterialPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { CartDrawer } from './components/CartDrawer';
+import { MinervaPage } from './pages/MinervaPage';
+import MinervaLauncher from './components/MinervaLauncher';
+import { MinervaProvider } from './context/MinervaProvider';
+import { NAVIGATE_EVENT } from './lib/navigate';
+import { PRODUCT_CATALOG, THERAPEUTIC_CATEGORIES } from './data/rkeonData';
 
 const PATH_TO_ROUTE: Record<string, AppRoute> = {
   '/': 'home',
@@ -28,6 +33,7 @@ const PATH_TO_ROUTE: Record<string, AppRoute> = {
   '/magazine': 'magazine',
   '/study-material': 'study-material',
   '/contact': 'contact',
+  '/minerva': 'minerva',
 };
 
 const ROUTE_TO_PATH: Record<AppRoute, string> = {
@@ -43,9 +49,24 @@ const ROUTE_TO_PATH: Record<AppRoute, string> = {
   magazine: '/magazine',
   'study-material': '/study-material',
   contact: '/contact',
+  minerva: '/minerva',
 };
 
+/** The product id of a /shop/<id> address, when the catalogue has it. */
+function pathProductId(): string | null {
+  const id = window.location.pathname.toLowerCase().match(/^\/shop\/([a-z0-9-]+)\/?$/)?.[1];
+  return id && PRODUCT_CATALOG.some((p) => p.id === id) ? id : null;
+}
+
+/** The category of a /shop?category=<name> address, when it is a real one. */
+function pathCategory(): TherapeuticCategory | null {
+  const value = new URLSearchParams(window.location.search).get('category');
+  return THERAPEUTIC_CATEGORIES.find((c) => c === value) ?? null;
+}
+
 function resolveInitialRoute(): AppRoute {
+  if (pathProductId()) return 'product';
+  if (/^\/shop\//i.test(window.location.pathname)) return 'shop';
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   if (PATH_TO_ROUTE[path]) return PATH_TO_ROUTE[path];
   const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -55,16 +76,51 @@ function resolveInitialRoute(): AppRoute {
 }
 
 export default function App() {
+  return (
+    <MinervaProvider>
+      <Site />
+    </MinervaProvider>
+  );
+}
+
+function Site() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(resolveInitialRoute);
-  const [shopCategory, setShopCategory] = useState<TherapeuticCategory>('All');
-  const [activeProductId, setActiveProductId] = useState<string | null>(null);
+  const [shopCategory, setShopCategory] = useState<TherapeuticCategory>(() => pathCategory() ?? 'All');
+  const [activeProductId, setActiveProductId] = useState<string | null>(pathProductId);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
-    const onPopState = () => setCurrentRoute(resolveInitialRoute());
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    const showAddress = () => {
+      const id = pathProductId();
+      if (id) setActiveProductId(id);
+      const category = pathCategory();
+      if (category) setShopCategory(category);
+      setCurrentRoute(resolveInitialRoute());
+    };
+    // Links in the chat and the launcher ask for a path with this event.
+    const onNavigateEvent = (e: Event) => {
+      const path = (e as CustomEvent<string>).detail;
+      if (window.location.pathname + window.location.search !== path) {
+        window.history.pushState({}, '', path);
+      }
+      if (path === '/shop') setShopCategory('All');
+      showAddress();
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', showAddress);
+    window.addEventListener(NAVIGATE_EVENT, onNavigateEvent);
+    return () => {
+      window.removeEventListener('popstate', showAddress);
+      window.removeEventListener(NAVIGATE_EVENT, onNavigateEvent);
+    };
+  }, []);
+
+  // An unknown /shop/<id> shows the shop, so show its address too.
+  useEffect(() => {
+    if (/^\/shop\//i.test(window.location.pathname) && !pathProductId()) {
+      window.history.replaceState({}, '', '/shop');
+    }
   }, []);
 
   // Listen for related-product navigation from ProductPage
@@ -73,6 +129,9 @@ export default function App() {
       const id = (e as CustomEvent<string>).detail;
       setActiveProductId(id);
       setCurrentRoute('product');
+      // The related-product click has just moved to /shop: put the product in that history entry.
+      const method = window.location.pathname === '/shop' ? 'replaceState' : 'pushState';
+      window.history[method]({}, '', `/shop/${id}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('rkeon:product', handler);
@@ -96,7 +155,7 @@ export default function App() {
   const handleViewProduct = (productId: string) => {
     setActiveProductId(productId);
     setCurrentRoute('product');
-    window.history.pushState({}, '', '/shop');
+    window.history.pushState({}, '', `/shop/${productId}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -125,6 +184,9 @@ export default function App() {
     setCartItems((prev) => prev.filter((i) => i.product.id !== productId));
   }
 
+  // The chat is full screen: no header, footer or cart.
+  if (currentRoute === 'minerva') return <MinervaPage />;
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1D1B1E] overflow-x-hidden">
       <SiteHeader currentRoute={currentRoute} onNavigate={handleNavigate} />
@@ -145,6 +207,7 @@ export default function App() {
         )}
         {currentRoute === 'product' && activeProductId && (
           <ProductPage
+            key={activeProductId}
             productId={activeProductId}
             onNavigate={handleNavigate}
             cartItems={cartItems}
@@ -172,6 +235,8 @@ export default function App() {
         onRemoveItem={handleRemoveItem}
         onClearCart={() => setCartItems([])}
       />
+
+      <MinervaLauncher />
     </div>
   );
 }

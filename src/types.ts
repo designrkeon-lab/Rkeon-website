@@ -10,7 +10,8 @@ export type AppRoute =
   | 'blogs'
   | 'magazine'
   | 'study-material'
-  | 'contact';
+  | 'contact'
+  | 'minerva';
 
 export type TherapeuticCategory =
   | 'All'

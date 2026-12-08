@@ -1,20 +1,51 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Mail, MapPin, Building2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/rkeonData';
+import { useMinerva } from '../hooks/useMinerva';
+import { sendEscalation } from '../lib/chatApi';
+import { clearContactHandoff, peekContactHandoff } from '../lib/contactHandoff';
 
 export function ContactPage() {
-  const [inquiryType, setInquiryType] = useState('Trade & Stockist Partnership');
+  // Set when the visitor arrives from Minerva's "Contact our team".
+  const [handoff] = useState(peekContactHandoff);
+  const { messages } = useMinerva();
+  const formRef = useRef<HTMLDivElement>(null);
+  const [inquiryType, setInquiryType] = useState(handoff?.inquiryType ?? 'Trade & Stockist Partnership');
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(handoff?.message ?? '');
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  useEffect(() => {
+    clearContactHandoff();
+    if (!handoff) return;
+    const timer = window.setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth' }), 60);
+    return () => window.clearTimeout(timer);
+  }, [handoff]);
+
+  const transcript = messages
+    .filter((m) => !m.pending && m.content)
+    .slice(-10)
+    .map((m) => ({ role: m.role, content: m.content }));
+
+  const fieldError = (field: string) =>
+    fieldErrors[field] && (
+      <p role="alert" className="mt-1 text-xs font-medium text-red-700">
+        {fieldErrors[field]}
+      </p>
+    );
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+    setFieldErrors({});
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setErrorMsg('Please complete your name, email address, and message.');
@@ -27,7 +58,29 @@ export function ContactPage() {
       return;
     }
 
-    setSubmitted(true);
+    if (!consent) {
+      setFieldErrors({ consent: 'Please agree so we can contact you.' });
+      return;
+    }
+
+    setSending(true);
+    const result = await sendEscalation({
+      name,
+      email,
+      phone,
+      message: organization.trim() ? `Clinic / Hospital / Firm: ${organization.trim()}\n\n${message}` : message,
+      category: inquiryType,
+      consent,
+      website,
+      transcript,
+    });
+    setSending(false);
+    if (result.ok) {
+      setSubmitted(true);
+      return;
+    }
+    setFieldErrors(result.errors ?? {});
+    setErrorMsg(result.errors ? '' : result.error ?? 'We could not send your message.');
   };
 
   return (
@@ -121,7 +174,7 @@ export function ContactPage() {
           </div>
 
           {/* Right Column: Interactive Inquiry Form */}
-          <div className="lg:col-span-7">
+          <div ref={formRef} className="lg:col-span-7 scroll-mt-24">
             <div className="rounded-xl border border-[#E7DFE4] bg-white p-6 sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-[#1D1B1E]">
                 Send an Inquiry
@@ -159,6 +212,7 @@ export function ContactPage() {
                       setEmail('');
                       setPhone('');
                       setMessage('');
+                      setConsent(false);
                     }}
                     className="rounded-md border border-[#E7DFE4] bg-white px-4 py-2 text-xs font-semibold text-[#1D1B1E] hover:bg-[#FAF8F9] cursor-pointer"
                   >
@@ -213,6 +267,7 @@ export function ContactPage() {
                         placeholder="Dr. / Mr. / Ms. Name"
                         className="mt-1.5 w-full rounded-md border border-[#E7DFE4] bg-white px-3.5 py-2.5 text-sm text-[#1D1B1E] focus:border-[#7A245E] focus:outline-none"
                       />
+                      {fieldError('name')}
                     </div>
                     <div>
                       <label
@@ -249,6 +304,7 @@ export function ContactPage() {
                         placeholder="name@clinic.com"
                         className="mt-1.5 w-full rounded-md border border-[#E7DFE4] bg-white px-3.5 py-2.5 text-sm text-[#1D1B1E] focus:border-[#7A245E] focus:outline-none"
                       />
+                      {fieldError('email')}
                     </div>
                     <div>
                       <label
@@ -284,19 +340,52 @@ export function ContactPage() {
                       placeholder="Specify formulations, city/territory, or medical inquiry details..."
                       className="mt-1.5 w-full rounded-md border border-[#E7DFE4] bg-white px-3.5 py-2.5 text-sm text-[#1D1B1E] focus:border-[#7A245E] focus:outline-none"
                     />
+                    {fieldError('message')}
+                  </div>
+
+                  {/* Honeypot: hidden from people, filled by bots. */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
+                  <div>
+                    <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#554F56] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(e) => setConsent(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#7A245E]"
+                      />
+                      <span>
+                        I agree that R&apos;Keon may use these details to contact me about this inquiry.
+                        {transcript.length > 0 && ' My recent chat with Minerva is sent with it.'}
+                      </span>
+                    </label>
+                    {fieldError('consent')}
                   </div>
 
                   {errorMsg && (
                     <p role="alert" className="text-xs font-medium text-red-700">
-                      {errorMsg}
+                      {errorMsg}{' '}
+                      <a href={`mailto:${COMPANY_INFO.generalEmail}`} className="underline">
+                        {COMPANY_INFO.generalEmail}
+                      </a>
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto rounded-md bg-[#7A245E] px-6 py-3 text-sm font-semibold text-white hover:bg-[#581743] transition-colors cursor-pointer min-h-[44px]"
+                    disabled={sending}
+                    className="disabled:opacity-60 w-full sm:w-auto rounded-md bg-[#7A245E] px-6 py-3 text-sm font-semibold text-white hover:bg-[#581743] transition-colors cursor-pointer min-h-[44px]"
                   >
-                    Submit Inquiry
+                    {sending ? 'Sending…' : 'Submit Inquiry'}
                   </button>
                 </form>
               )}

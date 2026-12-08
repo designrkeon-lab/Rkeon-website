@@ -1,0 +1,838 @@
+{
+  "_generated": "From src/data/rkeonData.ts and src/components/CartDrawer.tsx by server/scripts/export-catalog.mjs. Do not edit.",
+  "products": [
+    {
+      "id": "vitammies-gummies",
+      "brandName": "Vitammies Gummies",
+      "composition": "DHA, Lutein, Zeaxanthin Complex, Zinc & Vitamin A (Vegetarian)",
+      "category": "Ocular Nutrition & Wellness",
+      "dosageForm": "Gummies",
+      "therapeuticTags": [
+        "Dietary Supplement",
+        "Multivitamin"
+      ],
+      "healthConcerns": [],
+      "packSize": "30 Chewable Vision Gummies",
+      "concern": "Childhood Visual Development & Screen Protection",
+      "summary": "Delicious natural-flavor vegetarian vision gummies formulated with Lutein, Zeaxanthin, and DHA to nourish developing retinas and filter blue-light strain.",
+      "indications": [
+        "Supports healthy pediatric retinal and macular development",
+        "Helps protect young eyes from prolonged digital screen exposure",
+        "100% vegetarian formulation with essential ocular micronutrients"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 468,
+      "mrp": 550
+    },
+    {
+      "id": "eyecojic",
+      "brandName": "Eyecojic Under-Eye Gel",
+      "composition": "Kojic Acid, Vitamin E & Peptide Complex",
+      "category": "Under-Eye & Aesthetics",
+      "dosageForm": "Gels & Ointments",
+      "therapeuticTags": [
+        "Under Eye Gel"
+      ],
+      "healthConcerns": [],
+      "packSize": "15 g Ophthalmic-Safe Tube",
+      "concern": "Dark Circles, Puffiness & Under-Eye Fine Lines",
+      "summary": "Ophthalmologist-reviewed under-eye brightening and depuffing gel crafted with Kojic Acid and Vitamin E to visibly reduce dark circles and hydrate delicate skin.",
+      "indications": [
+        "Reduces periorbital hyperpigmentation and stubborn dark circles",
+        "Depuffs tired morning eyes and softens fine dehydration lines",
+        "Gentle non-greasy absorption safe around the orbital rim"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 395,
+      "mrp": 450
+    },
+    {
+      "id": "floaterz",
+      "brandName": "Floaterz Tablets",
+      "composition": "L-Proline, Glutathione, Sodium Hyaluronate, Antioxidants & Minerals",
+      "category": "Ocular Nutrition & Wellness",
+      "dosageForm": "Tablets & Capsules",
+      "therapeuticTags": [
+        "Dietary Supplement"
+      ],
+      "healthConcerns": [],
+      "packSize": "30 Tablets Pack",
+      "concern": "Vitreous Health & Symptomatic Eye Floaters",
+      "summary": "Targeted oral ocular supplement combining vitreous-supporting amino acids, antioxidants, and sodium hyaluronate for long-term visual clarity.",
+      "indications": [
+        "Nutritional support for symptomatic vitreous floaters",
+        "Protects vitreous collagen fibers against oxidative stress",
+        "Supports overall retinal and microvascular eye wellness"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 420,
+      "mrp": 475
+    },
+    {
+      "id": "igem-tablets",
+      "brandName": "I-GEM Tablets",
+      "composition": "Vitamin C 500 mg, Zinc Oxide 25 mg, Lutein 10 mg & Zeaxanthin",
+      "category": "Ocular Nutrition & Wellness",
+      "dosageForm": "Tablets & Capsules",
+      "therapeuticTags": [
+        "Dietary Supplement",
+        "Multivitamin"
+      ],
+      "healthConcerns": [],
+      "packSize": "30 Tablets Strip",
+      "concern": "Macular Degeneration & Age-Related Vision Care",
+      "summary": "High-potency AREDS-aligned ocular multivitamin and carotenoid formulation safeguarding central vision and macular pigment density.",
+      "indications": [
+        "Nutritional support for age-related macular health",
+        "Neutralizes photo-oxidative free radicals in retinal tissue"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 345,
+      "mrp": 390
+    },
+    {
+      "id": "megafe-omega",
+      "brandName": "Megafe Omega 3-6-9 Capsules",
+      "composition": "Balanced Omega 3, 6 & 9 Essential Fatty Acid Softgels",
+      "category": "Ocular Nutrition & Wellness",
+      "dosageForm": "Tablets & Capsules",
+      "therapeuticTags": [
+        "Dietary Supplement"
+      ],
+      "healthConcerns": [
+        "Dry Eye"
+      ],
+      "packSize": "30 Softgel Capsules",
+      "concern": "Tear Film Lipid Layer & Meibomian Gland Support",
+      "summary": "Essential fatty acid softgel supplement supporting healthy meibomian oil secretion to reduce evaporative dry eye discomfort from within.",
+      "indications": [
+        "Improves tear-film lipid stability in chronic dry eye",
+        "Supports ocular surface comfort alongside lubricating drops"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 360,
+      "mrp": 410
+    },
+    {
+      "id": "ccs-plus",
+      "brandName": "CCS Plus Eye Drops",
+      "composition": "Sodium Carboxymethyl Cellulose, N-Acetyl Carnosine, Glycerine & Boric Acid",
+      "category": "Dry Eye & Lubricants",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Lubricant"
+      ],
+      "healthConcerns": [
+        "Dry Eye"
+      ],
+      "packSize": "10 ml Sterile Dropper",
+      "concern": "Dry Eye Disease & Oxidative Lens Care",
+      "summary": "Advanced multi-action lubricating formulation combining soothing CMC moisture retention with N-Acetyl Carnosine antioxidant protection.",
+      "indications": [
+        "Relieves dry, burning, and fatigued eyes",
+        "Supports corneal hydration and age-related ocular comfort"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 249,
+      "mrp": 275
+    },
+    {
+      "id": "ccs-ultra",
+      "brandName": "CCS Ultra Eye Drops",
+      "composition": "Polyethylene Glycol 400 0.4% w/v + Propylene Glycol 0.3% w/v + SOC",
+      "category": "Dry Eye & Lubricants",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Lubricant"
+      ],
+      "healthConcerns": [
+        "Dry Eye"
+      ],
+      "packSize": "10 ml Sterile Vial",
+      "concern": "Immediate Relief from Burning & Dryness",
+      "summary": "Dual-polymer ophthalmic lubricant utilizing stabilized oxychloro complex (SOC) to cushion irritated corneas and lock in lasting moisture.",
+      "indications": [
+        "Fast-acting soothing relief for environmental and digital dry eye",
+        "Gentle vanishing-preservative comfort for frequent daily use"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 215,
+      "mrp": 240
+    },
+    {
+      "id": "ccs-gel",
+      "brandName": "CCS / CCS Gel Eye Drops",
+      "composition": "Sodium Carboxymethyl Cellulose I.P. 0.5% / 1% w/v",
+      "category": "Dry Eye & Lubricants",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Lubricant"
+      ],
+      "healthConcerns": [
+        "Dry Eye"
+      ],
+      "packSize": "10 ml Sterile Dropper",
+      "concern": "Everyday Artificial Tears & Overnight Protection",
+      "summary": "Bio-compatible artificial tears and high-viscosity gel drops restoring tear-film balance and soothing grittiness caused by screen time or wind.",
+      "indications": [
+        "Mild to moderate dry eye syndrome",
+        "Overnight corneal surface lubrication (CCS Gel 1%)"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 155,
+      "mrp": 175
+    },
+    {
+      "id": "hydrous",
+      "brandName": "Hydrous / Hydrous Max",
+      "composition": "Sodium Hyaluronate BP 0.1% w/v + D-Panthenol Ocular Solution",
+      "category": "Dry Eye & Lubricants",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Lubricant"
+      ],
+      "healthConcerns": [
+        "Dry Eye"
+      ],
+      "packSize": "10 ml Sterile Bottle",
+      "concern": "Severe Dry Eye & Corneal Epithelial Healing",
+      "summary": "Viscoelastic Sodium Hyaluronate paired with D-Panthenol to deeply hydrate dry corneas, accelerate surface recovery, and calm post-LASIK dryness.",
+      "indications": [
+        "Moderate to severe dry eye disease (Hydrous Max)",
+        "Post-refractive and post-cataract ocular hydration"
+      ],
+      "prescriptionType": "OTC Wellness",
+      "price": 265,
+      "mrp": 295
+    },
+    {
+      "id": "retinep-od",
+      "brandName": "Retinep / Retinep OD",
+      "composition": "Nepafenac 0.1% w/v · 0.3% w/v Sterile Ophthalmic Suspension",
+      "category": "Post-Op & Pain Care",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "NSAID"
+      ],
+      "healthConcerns": [
+        "Cataract"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Cataract Surgery Pain & Inflammation",
+      "summary": "Topical prodrug NSAID engineered for rapid corneal penetration, effectively managing post-cataract ocular pain and anterior segment inflammation.",
+      "indications": [
+        "Post-cataract surgical pain and inflammation",
+        "Once-daily (Retinep OD 0.3%) compliance for surgical recovery"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 405,
+      "mrp": 445
+    },
+    {
+      "id": "bromifen",
+      "brandName": "Bromifen Eye Drops",
+      "composition": "Bromfenac Sodium 0.09% w/v Ophthalmic Solution",
+      "category": "Post-Op & Pain Care",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "NSAID"
+      ],
+      "healthConcerns": [
+        "Cataract"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Post-Operative Pain & Photophobia",
+      "summary": "Potent COX-2 selective ophthalmic analgesic delivering sustained steroid-sparing inflammation control after ophthalmic surgery.",
+      "indications": [
+        "Ocular inflammation following cataract extraction",
+        "Rapid relief of post-surgical pain and swelling"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 225,
+      "mrp": 255
+    },
+    {
+      "id": "olways-max",
+      "brandName": "Olways Max Eye Drops",
+      "composition": "Olopatadine Hydrochloride 0.7% w/v Ophthalmic Solution",
+      "category": "Anti-Allergic",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antiallergic"
+      ],
+      "healthConcerns": [
+        "Eye Redness"
+      ],
+      "packSize": "2.5 ml / 5 ml Sterile Vial",
+      "concern": "24-Hour Allergic Conjunctivitis & Itching",
+      "summary": "High-concentration mast-cell stabilizer and antihistamine delivering sustained once-daily relief from seasonal ocular itching, watering, and redness.",
+      "indications": [
+        "Seasonal and perennial allergic conjunctivitis",
+        "Rapid mast-cell stabilization for persistent eye itching"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 285,
+      "mrp": 299
+    },
+    {
+      "id": "olways-ok",
+      "brandName": "Olways-OK Eye Drops",
+      "composition": "Ketorolac Tromethamine 0.4% w/v + Olopatadine HCl 0.1% w/v",
+      "category": "Anti-Allergic",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antiallergic",
+        "NSAID"
+      ],
+      "healthConcerns": [
+        "Eye Redness"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Allergic Swelling, Redness & Ocular Discomfort",
+      "summary": "Dual antihistamine and NSAID synergy targeting both histamine-driven itching and prostaglandin-mediated ocular redness and swelling.",
+      "indications": [
+        "Acute allergic conjunctivitis with redness and chemosis",
+        "Vernal keratoconjunctivitis symptomatic relief"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 170,
+      "mrp": 179
+    },
+    {
+      "id": "mightymox",
+      "brandName": "MightyMox Eye Drops",
+      "composition": "Moxifloxacin Hydrochloride I.P. 0.5% w/v",
+      "category": "Anti-Infectives",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antibiotics"
+      ],
+      "healthConcerns": [
+        "Infection"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Bacterial Conjunctivitis & Surgical Prophylaxis",
+      "summary": "Fourth-generation fluoroquinolone antimicrobial offering broad coverage against Gram-positive and Gram-negative ocular pathogens.",
+      "indications": [
+        "Acute bacterial conjunctivitis and blepharitis",
+        "Pre- and post-operative ophthalmic prophylaxis"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 145,
+      "mrp": 165
+    },
+    {
+      "id": "mightymox-dx",
+      "brandName": "MightyMox-DX Eye Drops",
+      "composition": "Moxifloxacin 0.5% w/v + Dexamethasone Sodium Phosphate 0.1% w/v",
+      "category": "Anti-Infectives",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antibiotics",
+        "Steroid"
+      ],
+      "healthConcerns": [
+        "Infection"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Bacterial Infection with Acute Inflammation",
+      "summary": "Broad-spectrum bactericidal protection paired with Dexamethasone to quickly calm post-surgical or infective ocular edema and redness.",
+      "indications": [
+        "Post-operative bacterial prophylaxis with inflammation control",
+        "Steroid-responsive ocular inflammatory conditions"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 158,
+      "mrp": 178
+    },
+    {
+      "id": "mightymox-lp",
+      "brandName": "MightyMox-LP Eye Drops",
+      "composition": "Moxifloxacin 0.5% w/v + Loteprednol Etabonate 0.5% w/v",
+      "category": "Anti-Infectives",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antibiotics",
+        "Steroid"
+      ],
+      "healthConcerns": [
+        "Infection",
+        "Cataract"
+      ],
+      "packSize": "5 ml Sterile Suspension",
+      "concern": "Post-Op Infection Care with Low IOP Impact",
+      "summary": "Combines Moxifloxacin with site-active Loteprednol Etabonate for effective inflammation control with minimal risk of steroid-induced IOP spikes.",
+      "indications": [
+        "Post-cataract and refractive surgery management",
+        "External ocular inflammation in steroid-sensitive patients"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 195,
+      "mrp": 220
+    },
+    {
+      "id": "mightymox-p-kt",
+      "brandName": "MightyMox-P / MightyMox-KT",
+      "composition": "Moxifloxacin 0.5% + Prednisolone 1% (P) or Ketorolac 0.5% (KT)",
+      "category": "Anti-Infectives",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antibiotics",
+        "Steroid",
+        "NSAID"
+      ],
+      "healthConcerns": [
+        "Infection",
+        "Cataract"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Intensive Post-Op or Steroid-Free Prophylaxis",
+      "summary": "Specialized variants pairing Moxifloxacin with either high-penetration Prednisolone Acetate (-P) or steroid-free Ketorolac analgesic (-KT).",
+      "indications": [
+        "Deep anterior segment inflammation control (-P)",
+        "Steroid-free post-procedural pain and infection prophylaxis (-KT)"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 185,
+      "mrp": 210
+    },
+    {
+      "id": "olithro",
+      "brandName": "Olithro Eye Ointment",
+      "composition": "Azithromycin Anhydrous 1% w/w Sterile Ophthalmic Ointment",
+      "category": "Anti-Infectives",
+      "dosageForm": "Gels & Ointments",
+      "therapeuticTags": [
+        "Antibiotics"
+      ],
+      "healthConcerns": [
+        "Infection"
+      ],
+      "packSize": "3 g / 5 g Sterile Tube",
+      "concern": "Bacterial Eye & Eyelid Margin Infections",
+      "summary": "Long-residence Azithromycin ophthalmic ointment providing sustained nocturnal antimicrobial concentrations across conjunctiva and eyelids.",
+      "indications": [
+        "Bacterial conjunctivitis and chronic blepharitis",
+        "Overnight antimicrobial ocular surface protection"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 129,
+      "mrp": 138
+    },
+    {
+      "id": "tocin",
+      "brandName": "Tocin / Tocin-F Eye Drops",
+      "composition": "Tobramycin Sulphate 0.3% w/v (+ Fluorometholone in Tocin-F)",
+      "category": "Anti-Infectives",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antibiotics"
+      ],
+      "healthConcerns": [
+        "Infection"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "External Bacterial Eye & Lid Infections",
+      "summary": "Trusted aminoglycoside antibiotic drops for external bacterial infections, available plain (Tocin) or with surface-active Fluorometholone (Tocin-F).",
+      "indications": [
+        "Bacterial conjunctivitis, keratitis, and eyelid infections",
+        "Gentle pediatric and adult external ocular antimicrobial care"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 98,
+      "mrp": 112
+    },
+    {
+      "id": "cinfax",
+      "brandName": "Cinfax Eye Drops",
+      "composition": "Ciprofloxacin Hydrochloride I.P. 0.3% w/v",
+      "category": "Anti-Infectives",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Antibiotics"
+      ],
+      "healthConcerns": [
+        "Infection"
+      ],
+      "packSize": "10 ml Sterile Bottle",
+      "concern": "Accessible Broad-Spectrum Bacterial Care",
+      "summary": "Dependable, affordably priced fluoroquinolone antibiotic drops delivering proven efficacy against common bacterial eye and ear infections.",
+      "indications": [
+        "Bacterial conjunctivitis and corneal ulcers",
+        "Accessible everyday primary ophthalmic antimicrobial therapy"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 17,
+      "mrp": 20
+    },
+    {
+      "id": "brimonid",
+      "brandName": "Brimonid Eye Drops",
+      "composition": "Brimonidine Tartrate 0.2% w/v Ophthalmic Solution",
+      "category": "Glaucoma & Myopia",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Anti Glaucoma"
+      ],
+      "healthConcerns": [
+        "Glaucoma"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Open-Angle Glaucoma & Ocular Hypertension",
+      "summary": "Selective alpha-2 adrenergic agonist lowering intraocular pressure by reducing aqueous humor formation and enhancing uveoscleral outflow.",
+      "indications": [
+        "Primary open-angle glaucoma management",
+        "Monotherapy or adjunctive IOP reduction in ocular hypertension"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 180,
+      "mrp": 191
+    },
+    {
+      "id": "gludrop",
+      "brandName": "Gludrop Eye Drops",
+      "composition": "Timolol Maleate I.P. equivalent to Timolol 0.5% w/v",
+      "category": "Glaucoma & Myopia",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Anti Glaucoma"
+      ],
+      "healthConcerns": [
+        "Glaucoma"
+      ],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Sustained Intraocular Pressure Control",
+      "summary": "Well-established ophthalmic beta-blocker delivering consistent 12-to-24 hour aqueous suppression for optic nerve preservation.",
+      "indications": [
+        "Chronic open-angle glaucoma",
+        "Ocular hypertension and aphakic glaucoma"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 78,
+      "mrp": 90
+    },
+    {
+      "id": "atrosoft",
+      "brandName": "Atrosoft Eye Drops",
+      "composition": "Atropine Sulphate USP 0.1 mg/ml (0.01%) with SOC Preservative",
+      "category": "Glaucoma & Myopia",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Childhood Myopia",
+        "Mydriatic & Cycloplegic"
+      ],
+      "healthConcerns": [],
+      "packSize": "5 ml Sterile Dropper",
+      "concern": "Pediatric Myopia Progression Control",
+      "summary": "Low-dose calibrated Atropine ophthalmic solution formulated with gentle SOC preservative to help slow childhood myopia progression.",
+      "indications": [
+        "Childhood progressive myopia management under specialist care",
+        "Minimal photophobia and near-blur side-effect profile"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 209,
+      "mrp": 219
+    },
+    {
+      "id": "open-opthopin",
+      "brandName": "Open & Opthopin Solutions",
+      "composition": "Cyclopentolate 1% (Open) / Atropine Sulphate 1% (Opthopin)",
+      "category": "Glaucoma & Myopia",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Mydriatic & Cycloplegic"
+      ],
+      "healthConcerns": [],
+      "packSize": "5 ml Sterile Vial",
+      "concern": "Diagnostic Refraction & Uveitis Cycloplegia",
+      "summary": "Essential clinical mydriatic and cycloplegic agents enabling precise retinoscopy, fundoscopy, and ciliary spasm relief in uveitis.",
+      "indications": [
+        "Diagnostic pupil dilation and pediatric cycloplegic refraction (Open)",
+        "Anterior uveitis and amblyopia penalization (Opthopin)"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 115,
+      "mrp": 130
+    },
+    {
+      "id": "anadase-tablets",
+      "brandName": "Anadase Tablets",
+      "composition": "Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg",
+      "category": "Post-Op & Pain Care",
+      "dosageForm": "Tablets & Capsules",
+      "therapeuticTags": [
+        "NSAID"
+      ],
+      "healthConcerns": [
+        "Cataract"
+      ],
+      "packSize": "10 Tablets Strip",
+      "concern": "Post-Surgical Swelling, Pain & Edema",
+      "summary": "Triple-action oral analgesic and anti-edema tablet relieving acute post-operative inflammation, tissue swelling, and musculoskeletal pain.",
+      "indications": [
+        "Post-operative pain, trauma, and inflammatory edema",
+        "Short-term relief of acute ENT and surgical tissue swelling"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 189,
+      "mrp": 209
+    },
+    {
+      "id": "amoclax-lb",
+      "brandName": "Amoclax LB Tablets",
+      "composition": "Amoxycillin 500 mg + Clavulanate 125 mg + Lactic Acid Bacillus",
+      "category": "ENT & Oral Care",
+      "dosageForm": "Tablets & Capsules",
+      "therapeuticTags": [
+        "Antibiotics"
+      ],
+      "healthConcerns": [
+        "Infection"
+      ],
+      "packSize": "10 Tablets Strip",
+      "concern": "ENT, Orbital & Systemic Bacterial Infections",
+      "summary": "Beta-lactamase resistant broad-spectrum oral antibiotic fortified with Lactic Acid Bacillus spores to protect gastrointestinal flora.",
+      "indications": [
+        "Acute otitis media, sinusitis, and ENT bacterial infections",
+        "Pre- and post-surgical systemic infection prophylaxis"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 239,
+      "mrp": 250
+    },
+    {
+      "id": "olsol-ent",
+      "brandName": "Olsol Specialty Drops",
+      "composition": "Sterile Ophthalmic / ENT Specialty Solution",
+      "category": "ENT & Oral Care",
+      "dosageForm": "Eye Drops",
+      "therapeuticTags": [
+        "Lubricant"
+      ],
+      "healthConcerns": [],
+      "packSize": "10 ml Sterile Dropper",
+      "concern": "Targeted Ocular & ENT Comfort Care",
+      "summary": "Precision-formulated sterile specialty solution crafted under WHO-GMP protocols for targeted clinic and outpatient ENT/ophthalmic protocols.",
+      "indications": [
+        "Clinical outpatient ophthalmic and ENT symptomatic relief",
+        "WHO-GMP validated sterile dropper presentation"
+      ],
+      "prescriptionType": "Rx · Prescription",
+      "price": 193,
+      "mrp": 210
+    }
+  ],
+  "company": {
+    "name": "R'Keon Life Sciences Private Limited",
+    "shortName": "R'Keon Life Sciences",
+    "formerName": "Optho Remedies Pvt. Ltd. / Optho Life Sciences",
+    "tagline": "Five Decades of Trust in Vision Care",
+    "foundedYear": "1973",
+    "founder": "Late Shri R.K. Agarwal",
+    "cmd": "Shri Rakesh Agarwal",
+    "cmdNote": "Chairman & Managing Director (began as a production chemist in 1982)",
+    "headquarters": "28, Chatham Lines, Near IERT, Prayagraj (Allahabad), Uttar Pradesh – 211002 / 211004, India.",
+    "generalEmail": "info@rkeon.com",
+    "hrEmail": "hr@rkeon.com",
+    "website": "rkeon.com",
+    "storeUrl": "store.arkion.com",
+    "accreditations": [
+      "WHO-GMP Standards",
+      "DCGI Approved Formulations",
+      "Sterile GMP Compliant"
+    ],
+    "vision": "To empower healthcare professionals by delivering innovative, reliable, and thoughtfully priced therapies while ensuring wider access to quality eye-care solutions across India.",
+    "mission": "To be a trusted leader in ophthalmic specialty healthcare by making clinically tested, safe, and reasonably priced eye care therapies accessible to every patient in need."
+  },
+  "categories": [
+    "All",
+    "Dry Eye & Lubricants",
+    "Ocular Nutrition & Wellness",
+    "Under-Eye & Aesthetics",
+    "Anti-Allergic",
+    "Anti-Infectives",
+    "Post-Op & Pain Care",
+    "Glaucoma & Myopia",
+    "ENT & Oral Care"
+  ],
+  "focuses": [
+    {
+      "id": "dry-eye",
+      "index": "01",
+      "title": "Dry Eye & Ocular Lubrication",
+      "categoryFilter": "Dry Eye & Lubricants",
+      "description": "Soothing artificial tears, Sodium Hyaluronate, and dual-polymer lubricants for digital eye strain, post-LASIK dryness, and chronic tear-film deficiency.",
+      "keyMolecules": "Carboxymethyl Cellulose · PEG 400 · Sodium Hyaluronate"
+    },
+    {
+      "id": "cataract-postop",
+      "index": "02",
+      "title": "Cataract & Post-Operative Care",
+      "categoryFilter": "Post-Op & Pain Care",
+      "description": "Targeted ophthalmic NSAIDs and balanced surgical recovery drops engineered to control post-cataract ocular pain, macular inflammation, and accelerate healing.",
+      "keyMolecules": "Nepafenac 0.1% / 0.3% · Bromfenac 0.09% · Aceclofenac"
+    },
+    {
+      "id": "anti-infectives",
+      "index": "03",
+      "title": "Broad-Spectrum Anti-Infectives",
+      "categoryFilter": "Anti-Infectives",
+      "description": "Fourth-generation fluoroquinolones, Tobramycin, Azithromycin, and calibrated steroid-antibiotic drops trusted for bacterial eye infections.",
+      "keyMolecules": "Moxifloxacin · Ciprofloxacin · Tobramycin · Azithromycin"
+    },
+    {
+      "id": "anti-allergic",
+      "index": "04",
+      "title": "Allergy & Redness Relief",
+      "categoryFilter": "Anti-Allergic",
+      "description": "Dual-action mast cell stabilizers and antihistamine drops offering rapid, lasting relief from seasonal allergic conjunctivitis, itching, and ocular redness.",
+      "keyMolecules": "Olopatadine 0.7% · Ketorolac + Olopatadine"
+    },
+    {
+      "id": "glaucoma-myopia",
+      "index": "05",
+      "title": "Glaucoma & Childhood Myopia",
+      "categoryFilter": "Glaucoma & Myopia",
+      "description": "Consistent intraocular pressure (IOP) lowering drops alongside low-dose Atropine and diagnostic cycloplegics for optic nerve and pediatric myopia care.",
+      "keyMolecules": "Timolol Maleate · Brimonidine · Atropine · Cyclopentolate"
+    },
+    {
+      "id": "nutrition-aesthetics",
+      "index": "06",
+      "title": "Vision Nutrition & Under-Eye Care",
+      "categoryFilter": "Ocular Nutrition & Wellness",
+      "description": "Lutein, Zeaxanthin & DHA gummies for children, antioxidant vitreous support tablets, Omega 3-6-9 softgels, and brightening Kojic Acid under-eye gels.",
+      "keyMolecules": "Lutein · Zeaxanthin · DHA · Kojic Acid · Vitamin E"
+    }
+  ],
+  "homeCategoryCards": [
+    {
+      "title": "Eye Drops",
+      "subtitle": "Sterile ophthalmic drops",
+      "storeHandle": "eye-drops"
+    },
+    {
+      "title": "Gummies",
+      "subtitle": "Vision nutrition gummies",
+      "storeHandle": "gummies"
+    },
+    {
+      "title": "Tablets",
+      "subtitle": "Nutritional & therapeutic",
+      "storeHandle": "tablets"
+    },
+    {
+      "title": "Gels",
+      "subtitle": "Under-eye & topical gels",
+      "storeHandle": "gels"
+    },
+    {
+      "title": "Syrups",
+      "subtitle": "Oral & ENT syrups",
+      "storeHandle": "syrups"
+    },
+    {
+      "title": "Caps",
+      "subtitle": "Specialty ophthalmic caps",
+      "storeHandle": "caps"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1973",
+      "title": "Foundations in Prayagraj as Optho Remedies",
+      "description": "Late Shri R.K. Agarwal established Optho Remedies Pvt. Ltd. with a focused commitment to sterile, dependable, and affordable eye care medicines for Indian patients."
+    },
+    {
+      "year": "1982",
+      "title": "Hands-On Formulation & Production Leadership",
+      "description": "Shri Rakesh Agarwal joined the technical floor as a production chemist, embedding rigorous manufacturing discipline and formulation expertise into every product batch."
+    },
+    {
+      "year": "2000s",
+      "title": "Pan-India Ophthalmic & ENT Expansion",
+      "description": "Expanded nationwide specialist coverage across hospitals, eye institutes, and retail pharmacies under WHO-GMP and DCGI-aligned quality systems."
+    },
+    {
+      "year": "Present",
+      "title": "R'Keon Life Sciences — Modern Specialty Vision Care",
+      "description": "Evolving the five-decade Optho legacy into R’Keon Life Sciences with 85+ targeted ophthalmic, nutraceutical, and ENT formulations available nationwide."
+    }
+  ],
+  "certificates": [
+    {
+      "title": "WHO-GMP Certified",
+      "body": "Manufacturing validated to World Health Organization Good Manufacturing Practice standards."
+    },
+    {
+      "title": "DCGI Approved Formulations",
+      "body": "All formulations approved by the Drugs Controller General of India."
+    },
+    {
+      "title": "Sterile GMP Compliant",
+      "body": "Cleanroom vial filling under aseptic sterile GMP protocols."
+    }
+  ],
+  "careerTracks": [
+    {
+      "id": "field-ophthalmic",
+      "title": "Specialty Ophthalmic Territory Manager",
+      "department": "Commercial & Medical Field Force",
+      "location": "Pan-India Regional Territories",
+      "experience": "2–5 Years in Ophthalmic / Specialty Pharma",
+      "summary": "Partner directly with ophthalmologists, eye hospitals, and institutional procurement teams to deliver clinical product education and territory growth."
+    },
+    {
+      "id": "qa-regulatory",
+      "title": "Quality Assurance & Regulatory Affairs Executive",
+      "department": "Quality & Compliance",
+      "location": "Prayagraj / Partner Plant Operations",
+      "experience": "3+ Years in WHO-GMP Sterile Formulations",
+      "summary": "Oversee batch release documentation, DCGI compliance dossiers, stability protocol audits, and sterile ophthalmic vendor qualification."
+    },
+    {
+      "id": "supply-distribution",
+      "title": "Pharmaceutical Supply Chain & Stockist Coordinator",
+      "department": "Operations & Distribution",
+      "location": "Prayagraj Head Office",
+      "experience": "2–4 Years in Cold-Chain / Pharma Logistics",
+      "summary": "Coordinate pan-India C&F agents, hospital supply fulfillment, and batch-traceable inventory readiness across ophthalmic lines."
+    }
+  ],
+  "concernCards": [
+    {
+      "title": "Dry Eyes & Screen Strain",
+      "subtitle": "CCS, CCS Ultra & Hydrous",
+      "category": "Dry Eye & Lubricants"
+    },
+    {
+      "title": "Kids & Adult Vision Nutrition",
+      "subtitle": "Vitammies, Floaterz & I-GEM",
+      "category": "Ocular Nutrition & Wellness"
+    },
+    {
+      "title": "Under-Eye & Periorbital Care",
+      "subtitle": "Eyecojic Brightening Gel",
+      "category": "Under-Eye & Aesthetics"
+    },
+    {
+      "title": "Allergy, Itching & Redness",
+      "subtitle": "Olways Max & Olways-OK",
+      "category": "Anti-Allergic"
+    },
+    {
+      "title": "Cataract & Post-Op Recovery",
+      "subtitle": "Retinep OD & Bromifen",
+      "category": "Post-Op & Pain Care"
+    },
+    {
+      "title": "Eye Infections & Antibiotics",
+      "subtitle": "MightyMox, Tocin & Cinfax",
+      "category": "Anti-Infectives"
+    }
+  ],
+  "checkout": {
+    "freeDeliveryThreshold": 499,
+    "deliveryFee": 49
+  }
+}

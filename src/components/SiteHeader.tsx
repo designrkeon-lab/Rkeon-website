@@ -21,6 +21,7 @@ const ROUTE_PATHS: Record<AppRoute, string> = {
   magazine: '/magazine',
   'study-material': '/study-material',
   contact: '/contact',
+  minerva: '/minerva',
 };
 
 type NavItem =

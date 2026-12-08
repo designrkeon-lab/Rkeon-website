@@ -228,6 +228,11 @@ export function ShopPage({ initialCategory = 'All', onNavigate, onViewProduct, c
 
   // ── Cart helpers ──────────────────────────────────────────────────────────
   function handleAddToCart(product: ProductItem, quantity = 1) {
+    // Rx products need a prescription upload, which lives on the product page.
+    if (product.prescriptionType === 'Rx · Prescription') {
+      onViewProduct(product.id);
+      return;
+    }
     onAddToCart(product, quantity);
     setJustAddedId(product.id);
     window.setTimeout(() => {
@@ -641,7 +646,7 @@ export function ShopPage({ initialCategory = 'All', onNavigate, onViewProduct, c
             {/* Active filter chips */}
             {activeFilterCount > 0 && (
               <div className="flex flex-wrap gap-2 mb-5">
-                {selectedCategory !== 'All' && (
+                {(selectedCategory as TherapeuticCategory) !== 'All' && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F1F5] border border-[#7A245E]/30 px-3 py-1 text-xs font-semibold text-[#7A245E]">
                     {selectedCategory}
                     <button onClick={() => setSelectedCategory('All')} className="cursor-pointer hover:text-[#581743]">

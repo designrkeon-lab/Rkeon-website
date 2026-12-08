@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Minerva chat server
+server/node_modules/
+server/data/escalations.jsonl

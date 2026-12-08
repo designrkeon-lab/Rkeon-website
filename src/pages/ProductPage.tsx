@@ -86,6 +86,7 @@ export function ProductPage({
   const totalBagCount = cartItems.reduce((s, i) => s + i.quantity, 0);
 
   function handleAdd() {
+    if (!product) return;
     if (product.prescriptionType === 'Rx · Prescription' && !rxFile) {
       setRxError('Please upload a valid prescription before adding to bag.');
       return;
