@@ -156,33 +156,33 @@
     { "intent": "hours", "all": ["\\b(?:office|business|working|opening) (?:timings?|hours)\\b"] },
     { "intent": "thanks", "all": ["^(?:(?:ok|okay|great|cool|nice|awesome|perfect) )*(?:thanks?|thank (?:you|u)|thankyou|thx|ty|dhanyavad|shukriya|great|cool|bye|goodbye)(?: (?:so much|very much|a lot|you))*$"] },
     { "intent": "out_of_scope", "all": ["\\bweather\\b|\\bcricket\\b|\\bfootball\\b|\\bmovies?\\b|\\bsongs?\\b|\\bjokes?\\b|\\brecipe\\b|\\bstock market\\b|\\bshare price\\b|\\bbitcoin\\b|\\belection\\b|\\bprime minister\\b|\\bpresident of\\b|\\bpython\\b|\\bjavascript\\b|\\bhomework\\b|\\bpoem\\b|\\bflight\\b|\\bhotel\\b|\\bpizza\\b|\\bmobile phones?\\b(?! (?:number|no\\b))|\\blaptops?\\b|\\bshoes\\b|\\bclothes\\b|\\bgroceries\\b"] },
-    { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b|\\balphagan\\b|\\blumigan\\b|\\bxalatan\\b|\\btravatan\\b|\\bvigamox\\b|\\bmoxicip\\b|\\bzymar\\b|\\bnevanac\\b|\\bpatanol\\b|\\bpataday\\b|\\btobrex\\b|\\btobradex\\b|\\bpred forte\\b|\\blotemax\\b|\\bacular\\b|\\brestasis\\b|\\boptive\\b|\\bgenteal\\b|\\bhylo\\b|\\btears naturale\\b|\\baugmentin\\b|\\bazithral\\b|\\bcalpol\\b|\\bsaridon\\b|\\bvolini\\b|\\bdigene\\b|\\bvicks\\b|\\blenskart\\b"] }
+    { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b|\\balphagan\\b|\\blumigan\\b|\\bxalatan\\b|\\btravatan\\b|\\bvigamox\\b|\\bmoxicip\\b|\\bzymar\\b|\\bnevanac\\b|\\bpatanol\\b|\\bpataday\\b|\\btobrex\\b|\\btobradex\\b|\\bpred forte\\b|\\blotemax\\b|\\bacular\\b|\\brestasis\\b|\\boptive\\b|\\bgenteal\\b|\\bhylo\\b|\\btears naturale\\b|\\baugmentin\\b|\\bazithral\\b|\\bcalpol\\b|\\bsaridon\\b|\\bvolini\\b|\\bdigene\\b|\\bvicks\\b|\\blenskart\\b|\\binsulin\\b"] }
   ],
   "topic_rules": [
     {"intent":"returns","pattern":"\\brefund\\w*|\\bmoney back\\b|\\bdamaged\\b|\\bdefective\\b|\\bpaise? wapas\\b|\\b(?:replace|exchange) (?:it|the|my|this)\\b"},
-    {"intent":"track_order","pattern":"\\b(?:shipment|parcel|package|order)\\b.*\\b(?:status|dispatched|shipped)\\b|\\bshipment\\b"},
-    {"intent":"delivery_time","pattern":"\\b(?:parcel|order|delivery)\\b.*\\bkab\\b|\\bkab\\b.*\\b(?:milega|aayega|pahunchega|aaega)\\b|\\btime of arrival\\b|\\bhow soon\\b|\\beta\\b"},
+    {"intent":"track_order","pattern":"\\b(?:shipment|parcel|package|order)\\b.*\\b(?:status|dispatched|shipped)\\b|\\bshipment\\b|\\border (?:update|tracking)\\b"},
+    {"intent":"delivery_time","pattern":"\\b(?:parcel|order|delivery)\\b.*\\bkab\\b|\\bkab\\b.*\\b(?:milega|aayega|pahunchega|aaega)\\b|\\btime of arrival\\b|\\bhow soon\\b|\\beta\\b|\\bwhen will\\b.*\\b(?:order|parcel|package)\\b.*\\b(?:reach|arrive|come)"},
     {"intent":"delivery","pattern":"\\bpahunch\\w*\\b.*\\bcharges?\\b|\\b(?:shipping|delivery|courier) (?:fee|cost|charge)s?\\b|\\b(?:do|can) (?:you|u) (?:ship|deliver) (?:to|in|at)\\b"},
     {"intent":"discount","pattern":"\\bdiscounts?\\b|\\bdeals?\\b|\\bpromotions?\\b|\\bschemes?\\b|\\bsasta\\b|\\bcoupons?\\b"},
-    {"intent":"trade","pattern":"\\b(?:large|bulk) quantit\\w*|\\bmedical (?:store|shop)\\b|\\bfor (?:our|my) (?:clinic|hospital|shop|store|pharmacy)\\b|\\bprocure\\w*|\\bpharmacy owner\\b|\\bchemist\\b|\\bstock for (?:my|our)\\b"},
+    {"intent":"trade","pattern":"\\b(?:large|bulk) quantit\\w*|\\bmedical (?:store|shop)\\b|\\bfor (?:our|my) (?:clinic|hospital|shop|store|pharmacy)\\b|\\bprocure\\w*|\\bpharmacy owner\\b|\\bchemist\\b|\\bstock for (?:my|our)\\b|\\bwholesaler?\\b|\\bdistributor\\b|\\bstockist\\b"},
     {"intent":"careers","pattern":"\\bemploy(?:ment|ed)\\b|\\bmedical representative\\b|\\bnaukri\\b|\\b(?:job|any|current) openings?\\b|\\bopening for\\b|\\bvacanc\\w*|\\bfreshers?\\b|\\binternships?\\b"},
-    {"intent":"human","pattern":"\\bnot (?:a |to a )?(?:bot|robot|machine)\\b|\\bse baat (?:karni|karna|karwa)\\w*|\\b(?:real |actual )?(?:insaan|aadmi|executive|representative)\\b|\\bare (?:you|u) (?:a )?(?:real |actual )?(?:human|person|bot|robot)\\b"},
+    {"intent":"human","pattern":"\\bnot (?:a |to a )?(?:bot|robot|machine)\\b|\\bse baat (?:karni|karna|karwa)\\w*|\\b(?:real |actual )?(?:insaan|aadmi|executive|representative)\\b|\\bare (?:you|u) (?:a )?(?:real |actual )?(?:human|person|bot|robot)\\b|\\b(?:chat|talk|speak|connect) (?:with|to) (?:someone|somebody)\\b"},
     {"intent":"feedback","pattern":"\\b(?:bad|poor|worst|terrible) (?:service|experience)\\b|\\bservice (?:was|is) (?:bad|poor|terrible)\\b|\\bunhappy\\b|\\bnot happy\\b|\\bshikayat\\b|\\bdisappointed\\b|\\bcomplain\\w*"},
-    {"intent":"phone","pattern":"\\bnumber\\b.*\\b(?:ring|call|dial)\\b|\\bhelpline\\b"},
-    {"intent":"hours","pattern":"\\b(?:till|until|from) what time\\b|\\bwhat time\\b.*\\b(?:available|open|close|shut)\\w*|\\bopen rehta\\b|\\b(?:saturday|sunday)\\b|\\bwhen (?:do|does|are) (?:you|u|your office|the office)\\b.*\\b(?:open|close|shut)"},
+    {"intent":"phone","pattern":"\\bnumber\\b.*\\b(?:ring|call|dial)\\b|\\bhelpline\\b|\\bcustomer care\\b.*\\bnumber\\b"},
+    {"intent":"hours","pattern":"\\b(?:till|until|from) what time\\b|\\bwhat time\\b.*\\b(?:available|open|close|shut)\\w*|\\bopen rehta\\b|\\b(?:saturday|sunday)\\b|\\bwhen (?:do|does|are) (?:you|u|your office|the office)\\b.*\\b(?:open|close|shut)|\\b(?:what|which) days\\b.*\\b(?:work|open)\\w*"},
     {"intent":"contact","pattern":"\\bwrite to (?:you|u)\\b|\\bget hold of\\b|\\bget in touch\\b"},
     {"intent":"certifications","pattern":"\\blicen[cs]e\\w*|\\bcertificat\\w*|\\baccredit\\w*"},
     {"intent":"directors","pattern":"\\bin charge\\b|\\bmanagement team\\b|\\bwho (?:leads|heads|runs)\\b|\\bwho (?:started|founded|established|owns)\\b"},
     {"intent":"storage","pattern":"\\bafter opening\\b|\\b(?:how|where) .*\\bstored?\\b"},
     {"intent":"payment","pattern":"\\b(?:debit|credit) card\\b|\\bpayments?\\b|\\bphone ?pe\\b|\\bgpay\\b|\\bnet ?banking\\b|\\bpay\\b.*\\b(?:arrives?|delivery|delivered|receive)"},
-    {"intent":"how_to_buy","pattern":"\\bkaise (?:mangaye|mangwaye|mangaen|mangayen)\\b|\\b(?:steps?|procedure|process|way) (?:to|for) (?:purchas\\w*|buy\\w*|order\\w*|plac\\w*)\\b|\\bplace (?:an? |my )?order\\b"},
-    {"intent":"about","pattern":"\\borgani[sz]ation\\b|\\bcompany (?:profile|intro\\w*)\\b|\\b(?:aap|tum)(?: log)? kaun\\b|\\bintro(?:duction)?\\b"},
+    {"intent":"how_to_buy","pattern":"\\bkaise (?:mangaye|mangwaye|mangaen|mangayen)\\b|\\b(?:steps?|procedure|process|way) (?:to|for) (?:purchas\\w*|buy\\w*|order\\w*|plac\\w*)\\b|\\bplace (?:an? |my )?order\\b|\\border (?:over|on|in|through|via) (?:this )?chat\\b"},
+    {"intent":"about","pattern":"\\borgani[sz]ation\\b|\\bcompany (?:profile|intro\\w*)\\b|\\b(?:aap|tum)(?: log)? kaun\\b|\\bintro(?:duction)?\\b|\\bwhat (?:services|do (?:you|u) do)\\b.*\\b(?:firm|company|provide)\\b"},
     {"intent":"history","pattern":"\\bdecades?\\b|\\bwhich year\\b|\\bkis saal\\b|\\bhow old\\b.*\\b(?:firm|company|business)\\b"},
     {"intent":"mission","pattern":"\\bstands? for\\b"},
     {"intent":"quality","pattern":"\\btest(?:ing|ed)\\b|\\bwhere\\b.*\\b(?:manufactured|factory|plant)\\b"},
     {"intent":"events","pattern":"\\bseminars?\\b|\\bworkshops?\\b|\\bconference\\w*|\\bexhibition\\w*"},
     {"intent":"find_product","pattern":"\\b(?:pick|choose|select|filter)\\w*\\b.*\\b(?:product|category)\\b"},
-    {"intent":"products","pattern":"^(?!.*\\b(?:for|liye)\\b).*(?:\\b(?:list|browse|see)\\b.*\\b(?:items|products|medicines|catalogue|catalog)\\b|\\b(?:items|products|medicines) (?:ki )?list\\b|\\b(?:items|products|medicines) (?:do |that )?you (?:make|manufacture|sell|offer)\\b|\\beverything (?:that )?you (?:sell|make|offer)\\b)"}
+    {"intent":"products","pattern":"^(?!.*\\b(?:for|liye)\\b).*(?:\\b(?:list|browse|see)\\b.*\\b(?:items|products|medicines|catalogue|catalog)\\b|\\b(?:items|products|medicines) (?:ki )?list\\b|\\b(?:items|products|medicines) (?:do |that )?you (?:make|manufacture|sell|offer)\\b|\\b(?:what|which)(?: all)? categories\\b|\\beverything (?:that )?you (?:sell|make|offer)\\b)"}
   ],
   "intents": {
     "welcome": {
@@ -359,7 +359,7 @@
       "source": "intents.human"
     },
     "trade": {
-      "replies": ["For bulk or large-quantity purchases, including clinic, hospital, medical store or stockist enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}."],
+      "replies": ["For wholesale, bulk or large-quantity purchases, including clinic, hospital, medical store or stockist enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}."],
       "repeat": "As mentioned, bulk and stockist enquiries go to {company.generalEmail}.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "trade", "reason": "Trade enquiry: {text}" },
@@ -381,7 +381,7 @@
       "source": "src/components/CartDrawer.tsx"
     },
     "delivery": {
-      "replies": ["Delivery charges: the site offers pan-India delivery, free on orders of ₹{checkout.freeDeliveryThreshold} or more, otherwise ₹{checkout.deliveryFee}. It does not state delivery times."],
+      "replies": ["Shipping and delivery charges: the site offers pan-India delivery, free on orders of ₹{checkout.freeDeliveryThreshold} or more, otherwise ₹{checkout.deliveryFee}. It does not state delivery times."],
       "repeat": "As mentioned, free delivery from ₹{checkout.freeDeliveryThreshold}, otherwise ₹{checkout.deliveryFee}.",
       "buttons": ["how_to_buy", "payment", "contact"],
       "utterances": ["delivery", "delivery charges", "shipping", "shipping charges", "free delivery", "do you deliver", "deliver to my city", "pan india", "courier"],
@@ -419,7 +419,7 @@
       "source": "src/pages/ProductPage.tsx; src/components/CartDrawer.tsx"
     },
     "discount": {
-      "replies": ["I do not have any offer or coupon information. Each product page shows its price and MRP."],
+      "replies": ["I do not have any offer, deal or coupon information. Each product page shows its price and MRP."],
       "repeat": "As mentioned, I have no offer details; the product pages show prices.",
       "buttons": ["find_product", "contact", "main_menu"],
       "handoff": { "category": "unanswered", "reason": "Offer question: {text}" },
