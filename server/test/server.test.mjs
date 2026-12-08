@@ -117,6 +117,32 @@ test('follow-ups keep the product; a repeat is shorter', () => {
   assert.match(allText(c), /^As mentioned/)
 })
 
+test('different products, aspects and topics never share a first message', () => {
+  const seen = new Map()
+  const record = (label, r) => {
+    const first = r.messages[0].text
+    assert.equal(seen.get(first), undefined, `${label} repeats ${seen.get(first)}: ${first.slice(0, 80)}`)
+    seen.set(first, label)
+  }
+  for (const id of Object.keys(spec.intents)) record(id, press(id))
+  for (const p of catalog.products)
+    for (const a of ['overview', 'use', 'composition', 'price', 'pack', 'form', 'rx', 'buy', 'similar', 'maker']) record(`${p.id} ${a}`, press(`ask:${a}:${p.id}`))
+  for (const g of Object.keys(spec.groups)) record(g, press(`concern=${g}`))
+})
+
+test('pronouns and ellipsis follow the product and question in focus', () => {
+  const price = say('ccs ultra price')
+  assert.match(allText(say('and ccs gel?', price.state)), /₹155/)
+  assert.match(allText(say('what about the pack size', price.state)), /10 ml Sterile Vial/)
+  const rx = say('is that drop prescription', say('gludrop price').state)
+  assert.equal(rx.state.intent, 'product_rx')
+  const list = press('concern=glaucoma', price.state)
+  const which = say('price?', list.state)
+  assert.equal(which.state.intent, 'which_product', 'after a list, ask which of them')
+  assert.equal(which.buttons.length, 2)
+  assert.match(allText(say('who makes brimonid')), /product range of R'Keon/)
+})
+
 test('compare uses catalogue facts and never says which is better', () => {
   const r = say('ccs ultra vs ccs plus, which is better')
   assert.match(r.state.intent, /product_compare|safety_medical/)

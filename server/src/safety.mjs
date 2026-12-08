@@ -59,7 +59,7 @@ const MEDICAL = [
   // anything about the person's own eyes
   `\\b(?:my|meri|mera|mere) (?:left |right |both |own )?(?:eye|eyes|eyelids?|vision|eyesight|aankh\\w*|ankh\\w*)\\b`,
   `\\b(?:i am|im|i|we) (?:\\w+ )?(?:seeing|see) (?:double|halos?|spots?|rings?|rainbows?|black dots?|blurr?y)\\b|\\bdouble vision\\b|\\beye ?strain\\b|\\bstye\\b|\\bsquint\\w*|\\b(?:eye )?power (?:is )?(?:increas\\w*|badh\\w*)|\\bchashma\\w*|\\bchasme\\b`,
-  `\\bwhat (?:to|should|can|shall) (?:i |we )?(?:take|use|put|apply|do) for\\b|\\bdo i need (?:an? )?(?:surgery|operation)\\b|\\bshould i (?!pay|contact|email|mail|write|call|send|order|apply for)`,
+  `\\bwhat (?:to|should|can|shall) (?:i |we )?(?:take|use|put|apply|do) for\\b|\\bdo i need (?:an? )?(?:surgery|operation)\\b|\\bshould i (?!pay|contact|email|mail|write|call|send|order|apply for|store|keep (?!using|taking|putting|applying))`,
   `\\b(?:daily|every day|per day|each day|roz|har din)\\b.*\\b(?:put|apply|take|instill|dalna|lagana|lena)\\b|\\b(?:put|apply|take|instill|dalna|lagana|lena)\\b.*\\b(?:daily|every day|per day|each day|roz|har din)\\b`,
   `\\bhow much\\b.*\\b(?:to put|to apply|to take|should|dalna|lagana)\\b|\\bkitni (?:dafa|dose|matra)\\b|\\bdin me kitni\\b`,
   `\\b(?:be )?(?:taken|used|applied|mixed|combined) (?:along )?with\\b|\\bke (?:saath|sath) (?:le|lagan?|dal)\\w*`,

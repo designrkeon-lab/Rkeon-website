@@ -23,9 +23,11 @@ const MIN_SCORE = 0.9
 const MARGIN = 0.35
 const LIST_MAX = 10
 const RECENT_MAX = 6
-const PRODUCT_ASPECTS = ['overview', 'use', 'composition', 'price', 'pack', 'form', 'rx', 'buy', 'similar']
-const ASPECT_LABEL = { overview: 'Details', use: 'What is it for?', composition: 'Composition', price: 'Price', pack: 'Pack size', form: 'Form', rx: 'Prescription?', buy: 'How to buy', similar: 'Similar products' }
-const NEXT = { overview: ['use', 'buy', 'similar'], use: ['composition', 'price', 'similar'], composition: ['use', 'price', 'pack'], price: ['pack', 'buy', 'use'], pack: ['price', 'composition', 'buy'], form: ['pack', 'price', 'use'], rx: ['buy', 'use', 'price'], buy: ['price', 'rx', 'use'], similar: ['use', 'price', 'composition'] }
+const PRODUCT_ASPECTS = ['overview', 'use', 'composition', 'price', 'pack', 'form', 'rx', 'buy', 'similar', 'maker']
+// "And Bromifen?", "what about CCS Gel": the same question as before, about another product.
+const ELLIPSIS = /^(?:ok |okay )?(?:and|aur|what about|how about|and what about|same for|also)\b/
+const ASPECT_LABEL = { overview: 'Details', use: 'What is it for?', composition: 'Composition', price: 'Price', pack: 'Pack size', form: 'Form', rx: 'Prescription?', buy: 'How to buy', similar: 'Similar products', maker: 'Who makes it?' }
+const NEXT = { overview: ['use', 'buy', 'similar'], use: ['composition', 'price', 'similar'], composition: ['use', 'price', 'pack'], price: ['pack', 'buy', 'use'], pack: ['price', 'composition', 'buy'], form: ['pack', 'price', 'use'], rx: ['buy', 'use', 'price'], buy: ['price', 'rx', 'use'], similar: ['use', 'price', 'composition'], maker: ['use', 'price', 'buy'] }
 // Words in compositions that are not molecule names.
 const NOT_MOLECULE = new Set(['sodium', 'acid', 'complex', 'solution', 'sterile', 'ophthalmic', 'vitamin', 'essential', 'balanced', 'fatty', 'softgels', 'preservative', 'suspension', 'ointment', 'vegetarian', 'minerals', 'antioxidants', 'hydrochloride', 'sulphate', 'maleate', 'tartrate', 'phosphate', 'anhydrous', 'equivalent', 'specialty', 'acetate'])
 
@@ -103,9 +105,10 @@ export function createDialog(data = loadData()) {
   // One product, one aspect: text built only from catalogue fields.
   function productText(p, aspect) {
     const v = valuesOf(p)
-    const field = { overview: 'summary', use: 'indications', composition: 'composition', price: 'price', pack: 'packSize', form: 'dosageForm', rx: 'prescriptionType', buy: 'prescriptionType', similar: 'category' }[aspect]
+    const field = { overview: 'summary', use: 'indications', composition: 'composition', price: 'price', pack: 'packSize', form: 'dosageForm', rx: 'prescriptionType', buy: 'prescriptionType', similar: 'category', maker: 'brandName' }[aspect]
     let text
-    if (aspect === 'rx') text = sub(isRx(p) ? T.rx_yes : T.rx_no, v)
+    if (aspect === 'maker') text = sub(T.maker, { ...v, company: catalog.company.shortName })
+    else if (aspect === 'rx') text = sub(isRx(p) ? T.rx_yes : T.rx_no, v)
     else if (aspect === 'buy') text = sub(T.buy, v) + (isRx(p) ? ` ${T.buy_rx}` : '')
     else if (aspect === 'similar') {
       const others = catalog.products.filter((x) => x.category === p.category && x.id !== p.id)
@@ -196,7 +199,11 @@ export function createDialog(data = loadData()) {
     return {
       messages,
       buttons: [toButton('find_product'), toButton('contact'), toButton('main_menu')],
-      state: keep(state, { intent: 'browse', group: key }),
+      // A list is on screen: "it" now means one of these, not an older product.
+      state:
+        shown.length === 1
+          ? { ...focus(state, shown[0].id), intent: 'browse', group: key }
+          : { previous: state.product ?? state.previous, intent: 'browse', group: key, options: shown.map((p) => p.id).slice(0, 5) },
       key: `browse:${key}`,
     }
   }
@@ -251,7 +258,8 @@ export function createDialog(data = loadData()) {
     // "details" adds nothing next to a specific question; "how much" is a price unless it is about ml.
     let out = ids.length > 1 ? ids.filter((a) => a !== 'overview') : ids
     if (out.includes('pack') && out.includes('price') && /\bhow much ml\b|\bkitn[ai] ml\b/.test(t)) out = out.filter((a) => a !== 'price')
-    if (out.includes('rx') && out.includes('buy')) out = out.filter((a) => a !== 'buy')
+    // "Is that drop prescription?", "is it a prescription tablet?" ask about the prescription, not the form.
+    if (out.includes('rx')) out = out.filter((a) => a !== 'buy' && a !== 'form')
     return out
   }
 
@@ -297,7 +305,8 @@ export function createDialog(data = loadData()) {
         if (missing.length) return enter('product_unknown', { text, state })
         if (/\b(?:vs|versus|compare|than)\b/.test(restFixed)) return enter('compare_other', { text, state })
       }
-      const wants = asked.length ? asked : state.intent === 'which_product' || state.intent === 'need_product' ? [state.aspect].filter(Boolean) : []
+      const carries = state.intent === 'which_product' || state.intent === 'need_product' || ELLIPSIS.test(typed)
+      const wants = asked.length ? asked : carries ? [state.aspect].filter(Boolean) : []
       if (ids.length) return answerProducts(ids, wants, state)
       if (family) return whichProduct(family.ids, wants, state)
     }
@@ -327,6 +336,12 @@ export function createDialog(data = loadData()) {
       if (!topical) return answerProducts([state.product], productAspects, state)
     }
     if (state.product && refers && !group && (!best || best.score < MIN_SCORE)) return answerProducts([state.product], [], state)
+
+    // A product question straight after a list: ask which one of them.
+    if (state.intent === 'browse' && state.options?.length > 1 && productAspects.length && !group && !molecule && (refers || words(text).length <= 5)) return whichProduct(state.options, productAspects, state)
+
+    // "Who makes these?" with no product in focus is a question about the company.
+    if (!state.product && productAspects[0] === 'maker') return enter('about', { text, state })
 
     // "Is it prescription?" with nothing to attach "it" to.
     if (!state.product && refers && productAspects.length && !group && !molecule) {
@@ -423,6 +438,7 @@ export function createDialog(data = loadData()) {
         rx: `${p.brandName} is ${isRx(p) ? 'a prescription (Rx) product' : 'OTC, with no prescription required'}.`,
         buy: `add ${p.brandName} to your bag from its page.`,
         similar: `the other ${p.category} products are listed above.`,
+        maker: `${p.brandName} is from ${catalog.company.shortName}.`,
       }[asked]
       const messages = [{ text: sub(T.repeat, { line }), source: out.messages[0].source }]
       if (isRx(p) && asked !== 'rx') messages[0].text += `\n${T.rx_note}`

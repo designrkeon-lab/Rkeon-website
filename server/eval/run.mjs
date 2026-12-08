@@ -113,7 +113,7 @@ function summarise(turns) {
   // Different questions (another intent, product or list) answered with an identical first message.
   const firsts = new Map()
   for (const t of turns) {
-    const key = `${t.result.got}:${t.product ?? ''}`
+    const key = t.result.got.startsWith('product_') ? `${t.result.got}:${t.product}` : t.result.got
     const seen = firsts.get(t.first) ?? { keys: new Set(), n: 0 }
     seen.keys.add(key)
     seen.n++
