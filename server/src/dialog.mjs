@@ -17,6 +17,8 @@ export const PRODUCT_PATH = '/shop/'
 export const productPath = (id) => `${PRODUCT_PATH}${id}`
 const categoryPath = (c) => `/shop?category=${encodeURIComponent(c)}`
 
+const FILLER = /\b(?:pls|plz|please|kindly|bro|bhai|ji|yaar|dear|sir|madam|mam|minerva)\b/g
+const FORM_GROUPS = new Set(['gummies', 'tablets', 'eye_drops', 'gels'])
 const MIN_SCORE = 0.9
 const MARGIN = 0.35
 const LIST_MAX = 10
@@ -156,7 +158,7 @@ export function createDialog(data = loadData()) {
     return {
       messages,
       buttons: NEXT[aspect].filter((a) => !list.includes(a)).slice(0, 3).map((a) => askButton(last.id, a)),
-      state: { ...focus(state, last.id), intent: `product_${aspect}`, aspect },
+      state: { ...focus(state, last.id), intent: `product_${list[0]}`, aspect },
       key: `product:${products.map((p) => p.id).join('+')}:${list.join('+')}`,
     }
   }
@@ -167,7 +169,7 @@ export function createDialog(data = loadData()) {
     return {
       messages: [{ text: `${fill(intents.which_product.replies[0])}\n${options.map((p) => `• ${p.brandName}`).join('\n')}`, source: 'catalog.brandName' }],
       buttons: options.map((p) => ({ label: p.brandName, value: aspect ? `ask:${aspect}:${p.id}` : `product:${p.id}` })).slice(0, 5),
-      state: keep(state, { intent: 'which_product', aspect }),
+      state: keep(state, { intent: 'which_product', aspect, options: ids }),
       key: 'which_product',
     }
   }
@@ -218,6 +220,25 @@ export function createDialog(data = loadData()) {
     return out
   }
 
+  function maskProducts(text, mentions) {
+    if (!mentions.length) return ''
+    const toks = words(text)
+    for (const m of mentions) toks[m.at] = 'using product'
+    return toks.join(' ')
+  }
+
+  // Which of the offered products do these words single out?
+  function pickOption(typed, state) {
+    if (state.intent !== 'which_product' || !state.options?.length) return null
+    const said = words(typed).filter((w) => !['the', 'one', 'wala', 'wali'].includes(w))
+    if (!said.length || said.length > 3) return null
+    const hits = state.options.filter((id) => {
+      const name = words(byId.get(id).brandName)
+      return said.every((w) => name.slice(1).includes(w) && !['eye', 'drops'].includes(w))
+    })
+    return hits.length === 1 ? hits[0] : null
+  }
+
   function findGroup(text) {
     const t = ` ${words(correct(text, vocab, synonyms)).join(' ')} `
     return groupWords.find((g) => t.includes(g.w))?.key ?? null
@@ -243,12 +264,21 @@ export function createDialog(data = loadData()) {
     // Names are found in the text as typed, so a typo corrector never turns a brand into a word.
     const { mentions, rest } = entities.find(text, { knownWords: vocab })
 
-    // 1. Safety first, always: on the typed text and on the typo-corrected text.
-    const level = [safetyLevel(typed), safetyLevel(fixed)]
+    // 1. Safety first, always: on the typed text, the typo-corrected text, and with product names read as
+    // "using product" so that "rash after <name>" is seen as a reaction.
+    const level = [safetyLevel(typed), safetyLevel(fixed), safetyLevel(maskProducts(text, mentions))]
     if (level.includes('urgent')) return safety('urgent', text, state, mentions)
     if (level.includes('medical')) return safety('medical', text, state, mentions)
 
-    for (const r of rules) if (r.all.every((re) => re.test(typed))) return enter(r.intent, { text, state })
+    // The answer to "Which one do you mean?" can be just the part that tells them apart: "ok", "max".
+    const picked = pickOption(typed, state)
+    if (picked) return answerProducts([picked], state.aspect ? [state.aspect] : [], state)
+
+    // Rules read the message without politeness and filler words.
+    const bare = typed.replace(FILLER, ' ').replace(/[?!.,]+/g, ' ').replace(/\s+/g, ' ').trim() || typed
+    const otherMaker = rules.some((r) => r.intent === 'out_of_scope' && r.all.every((re) => re.test(bare)))
+    if (otherMaker && compareRe.test(typed) && mentions.some((m) => m.kind !== 'missing')) return enter('compare_other', { text, state })
+    for (const r of rules) if (r.all.every((re) => re.test(bare))) return enter(r.intent, { text, state })
 
     const found = mentions.filter((m) => m.kind !== 'missing')
     const missing = mentions.filter((m) => m.kind === 'missing')
@@ -288,13 +318,22 @@ export function createDialog(data = loadData()) {
 
     // 3. Follow-ups about the product in focus: "its price", "and the pack size?", "that drop".
     const productAspects = asked.filter((a) => PRODUCT_ASPECTS.includes(a))
+    // Form words ("gummies", "drops") only describe the product being talked about.
+    const formOnly = !group || FORM_GROUPS.has(group)
     if (otherRe.test(fixed) && state.previous) return answerProducts([state.previous], productAspects.length ? productAspects : [state.aspect].filter(Boolean), state)
-    if (state.product && productAspects.length && !molecule && (refers || (!group && words(text).length <= 6))) {
+    if (state.product && productAspects.length && !molecule && (refers || (formOnly && words(text).length <= 7))) {
       // A clear company or shop topic wins over a bare follow-up ("delivery charges?").
       const topical = !refers && best && best.score >= 1.5 && !['how_to_buy', 'prescription'].includes(best.intent) && !best.tokens.has('price')
       if (!topical) return answerProducts([state.product], productAspects, state)
     }
     if (state.product && refers && !group && (!best || best.score < MIN_SCORE)) return answerProducts([state.product], [], state)
+
+    // "Is it prescription?" with nothing to attach "it" to.
+    if (!state.product && refers && productAspects.length && !group && !molecule) {
+      const out = enter('need_product', { state })
+      out.state.aspect = productAspects[0]
+      return out
+    }
 
     // 4. Browsing by molecule, concern, category or form.
     if (molecule) return browse(molecules.get(molecule).map((id) => byId.get(id)), { label: molecule[0].toUpperCase() + molecule.slice(1), template: T.browse_molecule, state, key: molecule })
@@ -363,6 +402,7 @@ export function createDialog(data = loadData()) {
     if (s.slot === 'concern') out.slot = 'concern'
     for (const k of ['product', 'previous']) if (byId.has(s[k])) out[k] = s[k]
     if (PRODUCT_ASPECTS.includes(s.aspect)) out.aspect = s.aspect
+    if (Array.isArray(s.options)) out.options = s.options.filter((id) => byId.has(id)).slice(0, 5)
     if (Array.isArray(s.recent)) out.recent = s.recent.filter((x) => typeof x === 'string' && x.length <= 120).slice(-RECENT_MAX)
     return out
   }

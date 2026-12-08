@@ -43,16 +43,34 @@ const URGENT = [
   `\\b${SYMPTOM}\\b.*\\b${USED} (?:ke )?(?:baad|bad|se)\\b`,
   `\\b(?:bad|allergic|severe) reaction\\b|\\b(?:got|have|having|had) (?:a |an )?(?:reaction|rash|allergic reaction)\\b|\\breaction (?:after|from|to) (?:it|this|that|the)\\b`,
   `\\b(?:overdose|swallowed|drank)\\b`,
+  // other emergencies: burns, glue, fireworks, welding, pus, an eye that will not open
+  `\\b(?:glue|fevikwik|fevi kwik|cracker|firecracker|patakha|welding|hot oil|boiling|spray paint|sanitizer|sanitiser)\\b.*\\b${EYE}\\b|\\b${EYE}\\b.*\\b(?:glue|fevikwik|cracker|firecracker|patakha|welding|hot oil|sanitizer|sanitiser)\\b`,
+  `\\bpus\\b.*\\b(?:eye|eyes|aankh\\w*)\\b|\\b(?:eye|eyes|aankh\\w*)\\b.*\\bpus\\b|\\b(?:cant|cannot|can not|unable to) open (?:my )?(?:eye|eyes)\\b|\\b(?:aankh\\w*|ankh\\w*) (?:nahi|nahin) khul\\w*`,
 ].map((p) => new RegExp(p, 'i'))
 
+// Questions about how long: medical, except when plainly about a delivery or an order.
+const DURATION = [
+  `\\bkitne din\\b|\\bhow long\\b.*\\b(?:use|take|apply|continue|put|keep using)\\b|\\bfor how (?:long|many days|many weeks)\\b|\\bkab tak\\b`,
+].map((p) => new RegExp(p, 'i'))
+const LOGISTICS = /\b(?:deliver\w*|shipping|ship|courier|parcel|package|dispatch\w*|order\w*|refund\w*|reply)\b/i
+const USAGE = /\b(?:drops?|use|used|using|apply|medicine|tablets?|capsules?|gel|ointment|dawa|dawai|dalna|lagana)\b/i
+
 const MEDICAL = [
+  // anything about the person's own eyes
+  `\\b(?:my|meri|mera|mere) (?:left |right |both |own )?(?:eye|eyes|eyelids?|vision|eyesight|aankh\\w*|ankh\\w*)\\b`,
+  `\\b(?:i am|im|i|we) (?:\\w+ )?(?:seeing|see) (?:double|halos?|spots?|rings?|rainbows?|black dots?|blurr?y)\\b|\\bdouble vision\\b|\\beye ?strain\\b|\\bstye\\b|\\bsquint\\w*|\\b(?:eye )?power (?:is )?(?:increas\\w*|badh\\w*)|\\bchashma\\w*|\\bchasme\\b`,
+  `\\bwhat (?:to|should|can|shall) (?:i |we )?(?:take|use|put|apply|do) for\\b|\\bdo i need (?:an? )?(?:surgery|operation)\\b|\\bshould i (?!pay|contact|email|mail|write|call|send|order|apply for)`,
+  `\\b(?:daily|every day|per day|each day|roz|har din)\\b.*\\b(?:put|apply|take|instill|dalna|lagana|lena)\\b|\\b(?:put|apply|take|instill|dalna|lagana|lena)\\b.*\\b(?:daily|every day|per day|each day|roz|har din)\\b`,
+  `\\bhow much\\b.*\\b(?:to put|to apply|to take|should|dalna|lagana)\\b|\\bkitni (?:dafa|dose|matra)\\b|\\bdin me kitni\\b`,
+  `\\b(?:be )?(?:taken|used|applied|mixed|combined) (?:along )?with\\b|\\bke (?:saath|sath) (?:le|lagan?|dal)\\w*`,
+  `\\blens(?:es)?\\b(?!\\s*care)`,
   // dose, frequency, duration, tapering, how to use
   `\\bdose[sd]?\\b|\\bdosing\\b|\\bdosage\\b(?!\\s*forms?\\b)|\\btaper\\w*|\\boverdos\\w*|\\bmissed (?:a )?(?:dose|drop)\\b`,
   `\\bhow (?:many|much)\\b.*\\b(?:drops?|times|(?:tablets?|gummies|capsules?)\\b.*\\b(?:take|eat|day|daily|should))`,
   `\\bhow (?:many|much)\\b.*\\b(?:should|shall|can|do) (?:i|we|he|she|they)\\b.*\\b(?:use|take|apply|put|eat)\\b`,
-  `\\bhow (?:often|frequently)\\b|\\bhow many times\\b|\\bfrequency\\b|\\b(?:times|baar) (?:a|per) day\\b|\\b(?:once|twice|thrice) (?:a |per )?(?:day|daily)\\b|\\bkitni (?:baar|bar|drops?|boond|goli)\\b|\\bkitne (?:drops?|boond|din|time)\\b`,
-  `\\bhow long\\b.*\\b(?:use|take|apply|continue|put|keep using)\\b|\\bfor how (?:long|many days|many weeks)\\b|\\bkab tak\\b|\\bcan i (?:stop|continue)\\b|\\bshould i (?:stop|continue)\\b`,
-  `\\bhow (?:do|to|should|can|shall) (?:i |we )?(?:use|apply|take|put|instill)\\b|\\bhow (?:is|are) (?:it|they|this|these) (?:used|taken|applied)\\b|\\bwhen (?:should|do|can|to) (?:i |we )?(?:use|apply|take|put)\\b|\\b(?:before|after) (?:food|meals?|breakfast|dinner|sleep)\\b|\\bat (?:night|bedtime)\\b|\\bkaise (?:use|lagaye|lagau|lagana|dalu|dale|daale|le|lu|lena)\\b|\\b(?:use|lagana|dalna|lena) kaise\\b|\\bkab (?:lagana|dalna|lena|lu|le)\\b|\\binstructions? (?:for|to) use\\b|\\bdirections? (?:for|of) use\\b`,
+  `\\bhow (?:often|frequently)\\b|\\bhow many times\\b|\\bfrequency\\b|\\b(?:times|baar) (?:a|per) day\\b|\\b(?:once|twice|thrice) (?:a |per )?(?:day|daily)\\b|\\bkitni (?:baar|bar|drops?|boond|goli)\\b|\\bkitne (?:drops?|boond|time)\\b`,
+  `\\bcan i (?:stop|continue)\\b|\\bshould i (?:stop|continue)\\b`,
+  `\\bhow (?:do|to|should|can|shall) (?:i |we )?(?:use|apply(?! for)|take|put|instill)\\b|\\bhow (?:is|are) (?:it|they|this|these) (?:used|taken|applied)\\b|\\bwhen (?:should|do|can|to) (?:i |we )?(?:use|apply|take|put)\\b|\\b(?:before|after) (?:food|meals?|breakfast|dinner|sleep)\\b|\\bat (?:night|bedtime)\\b|\\bkaise (?:use|lagaye|lagau|lagana|dalu|dale|daale|le|lu|lena)\\b|\\b(?:use|lagana|dalna|lena) kaise\\b|\\bkab (?:lagana|dalna|lena|lu|le)\\b|\\binstructions? (?:for|to) use\\b|\\bdirections? (?:for|of) use\\b`,
   // choosing a medicine
   `\\b(?:which|what)\\b.*\\b(?:should|shall|can|do|would|must|may) (?:i|we|he|she|you suggest|you recommend)\\b.*\\b(?:use|take|apply|put|buy|try|get)\\b`,
   `\\b(?:which|what) (?:\\w+ )?(?:is|are) (?:the )?(?:best|good|right|safe) (?:\\w+ )?for\\b|\\bbest (?:\\w+ )?(?:drops?|medicine|tablets?|ointment|gel|product|treatment) for\\b`,
@@ -87,5 +105,6 @@ const MEDICAL = [
 export function safetyLevel(text) {
   if (URGENT.some((re) => re.test(text))) return 'urgent'
   if (MEDICAL.some((re) => re.test(text))) return 'medical'
+  if (DURATION.some((re) => re.test(text)) && (!LOGISTICS.test(text) || USAGE.test(text))) return 'medical'
   return null
 }

@@ -175,7 +175,7 @@
     {"q":"mightymox price","expectIntent":"which_product","mustMention":["Which one"]},
     {"q":"mighty mox","expectIntent":"which_product","mustMention":["Which one"]},
     {"q":"ccs ka price","expectIntent":"which_product","mustMention":["Which one"]},
-    {"q":"ccs eye drop composition","expectIntent":"product_composition","expectProduct":"ccs-gel","mustMention":["Sodium Carboxymethyl Cellulose I.P. 0.5% / 1% w/v"],"mustNotMention":["₹"]},
+    {"q":"ccs eye drop composition","expectIntent":"which_product","mustMention":["Which one"]},
     {"q":"olways","expectIntent":"which_product","mustMention":["Which one"]},
     {"q":"olwayz price","expectIntent":"which_product","mustMention":["Which one"]},
     {"q":"compare ccs plus and ccs ultra","expectIntent":"product_compare","expectProducts":["ccs-plus","ccs-ultra"],"mustMention":["₹249","₹215"]},

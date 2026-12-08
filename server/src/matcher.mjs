@@ -34,7 +34,7 @@ export function normalize(text) {
     .trim()
 }
 
-const STOP_TYPOS = { thsi: 'this', tihs: 'this', dis: 'this', dat: 'that', rae: 'are', r: 'are', teh: 'the', hte: 'the', wat: 'what', wht: 'what', waht: 'what', hw: 'how', hwo: 'how', u: 'you', ur: 'your', abt: 'about', wid: 'with', n: 'and', pr: 'price' }
+const STOP_TYPOS = { thsi: 'this', tihs: 'this', dis: 'this', dat: 'that', rae: 'are', r: 'are', teh: 'the', hte: 'the', wat: 'what', wht: 'what', waht: 'what', hw: 'how', hwo: 'how', u: 'you', ur: 'your', abt: 'about', wid: 'with', n: 'and', pr: 'price', mny: 'many', mch: 'much' }
 
 export function words(text) {
   return (normalize(text).match(/[a-z0-9]+/g) ?? []).map((t) => (own(STOP_TYPOS, t) ? STOP_TYPOS[t] : t))

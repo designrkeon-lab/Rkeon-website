@@ -57,7 +57,11 @@
     "carrer": "career",
     "carrier": "career",
     "naukri": "job",
-    "pata": "address"
+    "pata": "address",
+    "sampark": "contact",
+    "dhundhna": "find",
+    "dhundna": "find",
+    "bina": "without"
   },
   "aliases": {
     "megafe-omega": ["megafe", "megafe omega", "megafe 3", "megafe omega 3 6 9"],
@@ -120,13 +124,13 @@
   },
   "aspects": [
     { "id": "rx", "pattern": "\\bprescriptions?\\b|\\brx\\b|\\botc\\b|\\bover the counter\\b|\\bwithout (?:a )?(?:doctor|prescription)\\b|\\bneed (?:a )?doctors? (?:note|slip)\\b" },
-    { "id": "similar", "pattern": "\\bsimilar\\b|\\brelated\\b|\\bsame (?:category|type|kind|range)\\b|\\b(?:more|something|others?) like (?:this|it|that)\\b|\\bother (?:options?|products?|ones?) (?:like|in)\\b" },
-    { "id": "price", "pattern": "\\bpric(?:e|es|ing)\\b|\\bcosts?\\b|\\bmrp\\b|\\brate\\b|\\bhow much\\b|\\bkitne (?:ka|ki|ke|rupees|rs|me)\\b|\\bkitna (?:ka|hai|h|padega)\\b|\\brupees\\b|\\brs\\b|\\bamount\\b" },
-    { "id": "pack", "pattern": "\\bpack(?:\\s*size|ing|aging)?\\b|\\bsizes?\\b|\\bquantity\\b|\\bvolume\\b|\\bhow many (?:ml|g|gm|grams?|tablets?|gummies|capsules|softgels)\\b|\\b(?:how (?:much|many)|kitn[ai]) ml\\b|\\bml\\b|\\bstrip size\\b" },
+    { "id": "similar", "pattern": "\\bsimilar\\b|\\brelated\\b|\\bsame (?:category|type|kind|range)\\b|\\b(?:more|something|others?) like (?:this|it|that)\\b|\\bother (?:options?|products?|ones?) (?:like|in)\\b|\\b(?:products?|something|anything|others?|ones?) like\\b" },
+    { "id": "price", "pattern": "\\bpric(?:e|es|ing)\\b|\\bcosts?\\b|\\bmrp\\b|\\brates?\\b|\\bhow much\\b|\\bkitne (?:ka|ki|ke|rupees|rs|me)\\b|\\bkitna (?:ka|hai|h|padega)\\b|\\brupees\\b|\\brs\\b|\\bamount\\b" },
+    { "id": "pack", "pattern": "\\bpack(?:\\s*size|ing|aging)?\\b|\\bsizes?\\b|\\bquantity\\b|\\bvolume\\b|\\bhow many (?:ml|g|gm|grams?|tablets?|gummies|capsules|softgels)\\b|\\b(?:how (?:much|many)|kitn[ai]) ml\\b|\\bml\\b|\\bstrip\\b|\\bhow many\\b|\\bkitne (?:hote|hain|milte|aate)\\b|\\bcount\\b" },
     { "id": "composition", "pattern": "\\bcompositions?\\b|\\bingredients?\\b|\\bcontains?\\b|\\bcontaining\\b|\\bsalts?\\b|\\bmolecules?\\b|\\bmade (?:up )?(?:of|from|with)\\b|\\bwhats? (?:is )?(?:in|inside)\\b|\\bcontents?\\b|\\bformula(?:tion)?\\b|\\bstrength\\b|\\bpercentage\\b|\\bisme kya\\b" },
-    { "id": "buy", "pattern": "\\bbuy\\b|\\bpurchase\\b|\\border (?:it|this|that|one|online)\\b|\\b(?:can|how|want to) (?:i )?order\\b|\\bavailab(?:le|ility)\\b|\\bin stock\\b|\\bstock\\b|\\bwhere (?:can|do|to) (?:i )?(?:get|find)\\b|\\badd (?:it |this )?to (?:my )?(?:bag|cart)\\b|\\bmilta\\b|\\bchahiye\\b" },
-    { "id": "form", "pattern": "\\b(?:dosage )?form\\b|\\bis (?:it|this|that) (?:an? )?(?:eye )?(?:drops?|tablets?|gel|ointment|capsules?|gumm(?:y|ies)|liquid|cream)\\b|\\btype of (?:medicine|product)\\b|\\bdrops? or (?:ointment|tablets?|gel)\\b" },
-    { "id": "use", "pattern": "\\bused? for\\b|\\buses? (?:of|for)\\b|\\buses\\b|\\bbenefits?\\b|\\bindications?\\b|\\bwhat (?:does|do|will) .* do\\b|\\bwhats? .* for\\b|\\bwhat .* for\\b|\\bkis (?:kaam|liye)\\b|\\bkya kaam\\b|\\bpurpose\\b|\\bhelps? (?:with|in)\\b|\\bis (?:it|this|that) for\\b|\\bfor what\\b|\\bkyu\\b" },
+    { "id": "buy", "pattern": "\\bbuy\\b|\\bpurchase\\b|\\border (?:it|this|that|one|online)\\b|\\b(?:can|how|want to) (?:i )?order\\b|\\bavailab(?:le|ility)\\b|\\bin stock\\b|\\bstock\\b|\\bwhere (?:can|do|to) (?:i )?(?:get|find)\\b|\\bhow (?:do|can|to) (?:i |we )?(?:order|get)\\b|\\badd (?:it |this )?to (?:my )?(?:bag|cart)\\b|\\bmilta\\b|(?<!info |details |detail |jankari )\\bchahiye\\b" },
+    { "id": "form", "pattern": "\\b(?:dosage )?form\\b|\\bis (?:it|this|that) (?:an? )?(?:eye )?(?:drops?|tablets?|gel|ointment|capsules?|gumm(?:y|ies)|liquid|cream)\\b|\\btype of (?:medicine|product)\\b|\\b(?:ointment|drops?|tablets?|gel|capsules?|cream) or (?:an? )?(?:ointment|drops?|tablets?|gel|capsules?|cream)\\b" },
+    { "id": "use", "pattern": "\\bused? for\\b|\\buses? (?:of|for)\\b|\\buses\\b|\\bbenefits?\\b|\\bindications?\\b|\\bwhat (?:does|do|will) .* do\\b|\\bwhats? .* for\\b|\\bwhat .* for\\b|\\bkis (?:kaam|liye)\\b|\\bkya kaam\\b|\\bpurpose\\b|\\bhelps? (?:with|in)\\b|\\bis (?:it|this|that) for\\b|\\bfor what\\b|\\bkyu\\b|\\bwhat for\\b|(?<!how to |can i |should i )\\buse(?: kya| hai| of)?$|\\bka use\\b" },
     { "id": "overview", "pattern": "\\btell me (?:more )?about\\b|\\bdetails?\\b|\\binfo(?:rmation)?\\b|\\bwhats? (?:is )?(?:this|it|that)$|\\babout (?:it|this|that)\\b|\\bke bare\\b" }
   ],
   "compare_words": "\\bcompare\\b|\\bcomparison\\b|\\bvs\\b|\\bversus\\b|\\bdifferen(?:ce|t)\\b|\\bbetter\\b|\\bbetween\\b|\\bor\\b|\\bfark\\b|\\bantar\\b",
@@ -134,14 +138,20 @@
   "other_one": "\\bother one\\b|\\bthe other\\b|\\bdusra\\b|\\bprevious one\\b|\\bfirst one\\b",
   "rules": [
     { "intent": "welcome", "all": ["^(?:hi+|hello+|hey+|hii+|namaste|namaskar|good (?:morning|afternoon|evening)|start|yo)(?: there| minerva| bro)?$"] },
-    { "intent": "main_menu", "all": ["^(?:main )?menu$|^(?:go )?back$|^options$|^help$"] },
+    { "intent": "main_menu", "all": ["^(?:(?:show|take|open|go)(?: me)?(?: to)?(?: the)? )?(?:main )?menu$|^(?:go )?back(?: to (?:the )?(?:start|menu|main menu))?$|^options$|^help$|^start again$"] },
     { "intent": "about", "all": ["^about(?: us)?$|\\b(?:about|who are|what is|whats|who is) (?:you|us|r ?keon|the company|your company|this company)(?: life sciences)?$"] },
     { "intent": "address", "all": ["\\bwhere (?:are|r) you(?: located| based)?$"] },
     { "intent": "track_order", "all": ["\\b(?:where|wheres|track|status|kahan)\\b.*\\b(?:order|parcel|package)\\b|\\b(?:order|parcel|package)\\b.*\\b(?:status|kahan|not (?:yet )?(?:received|arrived|delivered|come))\\b"] },
     { "intent": "how_to_buy", "all": ["^(?:how (?:to|can i|do i) (?:order|buy|place (?:an )?order)(?: online)?|(?:online )?order (?:kaise|kese) (?:karu|kare|karen|karein|hoga))$"] },
-    { "intent": "products", "all": ["^(?:what|which) products (?:do you (?:have|sell|make)|are there)$|^(?:show (?:me )?)?(?:your |all )?(?:products?|product range|product list)$"] },
+    { "intent": "products", "all": ["^(?:what|which|kaun kaun si|kaun si|kya kya)(?: all)?(?: (?:products?|medicines?|dawai|dawa))?(?: do (?:you|u)| you)? (?:sell|make|have|banate (?:ho|hain|hai)|bechte (?:ho|hain|hai)|are there)$|^(?:(?:show|see|share)(?: me)? )?(?:(?:your|all|the) )?(?:(?:product|medicine) )?(?:range|list|products?|medicines|catalogue|catalog)$"] },
+    { "intent": "about", "all": ["\\b(?:company|rkeon) (?:ke|k) (?:bare|baare)\\b"] },
+    { "intent": "directors", "all": ["\\bwho (?:is )?(?:the )?found(?:ed|er)\\b|\\b(?:the md|md of)\\b|^md$"] },
+    { "intent": "mission", "all": ["\\b(?:your|company|companys) vision\\b(?! (?:vitamins?|care|supplements?))"] },
+    { "intent": "trade", "all": ["\\bwholesale\\b|\\bdistributor\\w*|\\bstockist\\b|\\bfranchise\\b|\\bdealer(?:ship)?\\b"] },
+    { "intent": "how_to_buy", "all": ["\\bcheck ?out\\b"] },
+    { "intent": "hours", "all": ["\\bkitne baje\\b|\\b(?:office|aap log) .*\\b(?:khulta|khulte|khulti|band hota)\\b"] },
     { "intent": "hours", "all": ["\\b(?:office|business|working|opening) (?:timings?|hours)\\b"] },
-    { "intent": "thanks", "all": ["^(?:ok(?:ay)? )?(?:thanks?|thank you|thankyou|thx|ty|dhanyavad|shukriya|great|cool|bye|goodbye)(?: (?:so much|a lot|bro|minerva|you))*$"] },
+    { "intent": "thanks", "all": ["^(?:(?:ok|okay|great|cool|nice|awesome|perfect) )*(?:thanks?|thank (?:you|u)|thankyou|thx|ty|dhanyavad|shukriya|great|cool|bye|goodbye)(?: (?:so much|very much|a lot|you))*$"] },
     { "intent": "out_of_scope", "all": ["\\bweather\\b|\\bcricket\\b|\\bfootball\\b|\\bmovies?\\b|\\bsongs?\\b|\\bjokes?\\b|\\brecipe\\b|\\bstock market\\b|\\bshare price\\b|\\bbitcoin\\b|\\belection\\b|\\bprime minister\\b|\\bpresident of\\b|\\bpython\\b|\\bjavascript\\b|\\bhomework\\b|\\bpoem\\b|\\bflight\\b|\\bhotel\\b|\\bpizza\\b"] },
     { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b"] }
   ],
@@ -224,14 +234,14 @@
       "replies": ["Our milestones:\n{milestones}"],
       "repeat": "As mentioned, the story starts in {company.foundedYear} as Optho Remedies. The [About page](/about) has the timeline.",
       "buttons": ["mission", "directors", "about"],
-      "utterances": ["history", "your history", "milestones", "when was the company founded", "when did you start", "since when", "how old is the company", "established", "founded", "journey", "legacy", "timeline"],
+      "utterances": ["history", "your history", "milestones", "when was the company founded", "when did you start", "since when", "kab se", "company started", "how old is the company", "established", "founded", "journey", "legacy", "timeline"],
       "source": "catalog.milestones"
     },
     "mission": {
       "replies": ["**Vision:** {company.vision}\n**Mission:** {company.mission}"],
       "repeat": "As mentioned, our aim is quality eye care that is accessible and reasonably priced.",
       "buttons": ["about", "certifications", "main_menu"],
-      "utterances": ["mission", "vision statement", "mission and vision", "company vision", "your vision", "your goal", "values"],
+      "utterances": ["mission", "vision statement", "mission and vision", "company vision", "your goal", "values"],
       "source": "catalog.company.vision; catalog.company.mission"
     },
     "certifications": {
@@ -245,7 +255,7 @@
       "replies": ["Quality and R&D are described on the [Quality page](/quality). The site states: {accreditations}."],
       "repeat": "As mentioned, the details are on the [Quality page](/quality).",
       "buttons": ["certifications", "contact", "main_menu"],
-      "utterances": ["quality", "research and development", "manufacturing", "quality control", "sterile", "how are products made", "lab", "factory standards"],
+      "utterances": ["quality", "research and development", "manufacturing", "quality control", "sterile", "how are products made", "manufactured", "lab", "factory standards"],
       "source": "catalog.company.accreditations"
     },
     "directors": {
@@ -273,7 +283,7 @@
       "replies": ["You can reach us here, or use the [Contact page](/contact):\n• **Email:** {company.generalEmail}\n• **Careers:** {company.hrEmail}\n• **Address:** {company.headquarters}"],
       "repeat": "As mentioned, write to {company.generalEmail} or use the [Contact page](/contact).",
       "buttons": ["human", "main_menu"],
-      "utterances": ["contact", "contact us", "contact details", "reach you", "get in touch", "how to contact", "helpline", "support", "customer care"],
+      "utterances": ["contact", "contact us", "contact details", "reach out", "get in touch", "how to contact", "helpline", "support", "customer care"],
       "source": "catalog.company.generalEmail; catalog.company.hrEmail; catalog.company.headquarters"
     },
     "address": {
@@ -353,7 +363,7 @@
       "repeat": "As mentioned, no delivery time is stated on the site.",
       "buttons": ["delivery", "contact", "main_menu"],
       "handoff": { "category": "order", "reason": "Delivery time question: {text}" },
-      "utterances": ["delivery time", "how long delivery", "how many days delivery", "when will it arrive", "when will i get it", "dispatch time", "same day delivery", "kab aayega", "kitne din"],
+      "utterances": ["delivery time", "how long delivery", "how many days delivery", "when will it arrive", "when will i get it", "dispatch time", "same day delivery", "parcel reach", "many days", "kab aayega", "kitne din"],
       "source": "intents.delivery_time"
     },
     "returns": {
