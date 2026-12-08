@@ -52,7 +52,7 @@ export default function MinervaLauncher() {
       aria-label="Chat with Minerva"
       className="fixed bottom-4 right-4 z-40 flex items-center gap-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-plum focus-visible:ring-offset-2 md:bottom-6 md:right-6"
     >
-      <span className="hidden rounded-full border border-surface-border bg-white/95 px-4 py-2 text-left shadow-md backdrop-blur-sm sm:block">
+      <span className="hidden rounded-full border border-surface-border bg-white/95 px-4 py-2 text-left shadow-md backdrop-blur-sm xl:block">
         <span className="block text-sm font-semibold leading-tight text-ink-primary">Ask Minerva</span>
         <span className="block text-[11px] leading-tight text-ink-muted">Products, orders &amp; contact</span>
       </span>

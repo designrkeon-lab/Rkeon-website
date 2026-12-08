@@ -7,7 +7,7 @@
   isolation: isolate;
   background:
     radial-gradient(circle at 68% 82%, rgba(201, 168, 92, 0.95) 0%, rgba(201, 168, 92, 0) 58%),
-    radial-gradient(circle at 50% 55%, #f3e4ee 0%, #b76a9d 46%, #7a245e 100%);
+    radial-gradient(circle at 50% 55%, #ecd6e5 0%, #a4488a 45%, #6b1d52 100%);
   box-shadow:
     0 12px 36px rgba(122, 36, 94, 0.35),
     0 0 70px rgba(166, 135, 62, 0.5);
