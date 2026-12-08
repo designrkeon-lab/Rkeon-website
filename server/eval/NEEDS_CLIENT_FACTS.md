@@ -19,12 +19,14 @@ what Minerva could say **once the client confirms it**. Line numbers are as of b
 | Directors | Shri Rakesh Agarwal only (`src/data/rkeonData.ts:31`) | Tina also names Ridim Agarwal, Director | Add Ridim Agarwal? Supply approved bios. |
 | Order tracking | no tracking on the site | Tina linked `https://odrtrk.live` | Minerva hands off to Contact until you confirm the link. |
 
-## Problems found on the website itself (not changed)
+## Problems found on the website itself
 
-1. **Checkout sends the order nowhere.** `src/components/CartDrawer.tsx:52` to `:71` makes a random order ID on the
-   page; nothing is saved or emailed.
-2. **The shop grid's "Add to Bag" skips the prescription upload** that the product page requires for Rx items
-   (`src/pages/ShopPage.tsx:803`).
+1. **Not fixed: checkout sends the order nowhere.** `src/components/CartDrawer.tsx:52` to `:71` makes a random order
+   ID on the page; nothing is saved or emailed.
+2. **Not fixed: the uploaded prescription is never saved or sent.** The product page asks for the file
+   (`src/pages/ProductPage.tsx`), but it does not travel with the order, so nobody can check it.
+3. **Fixed: the shop grid's "Add to Bag" skipped the prescription upload.** For Rx items it now opens the product
+   page.
 
 ## Gaps (Minerva says it does not have this and offers Contact)
 

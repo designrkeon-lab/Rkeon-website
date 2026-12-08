@@ -228,6 +228,11 @@ export function ShopPage({ initialCategory = 'All', onNavigate, onViewProduct, c
 
   // ── Cart helpers ──────────────────────────────────────────────────────────
   function handleAddToCart(product: ProductItem, quantity = 1) {
+    // Rx products need a prescription upload, which lives on the product page.
+    if (product.prescriptionType === 'Rx · Prescription') {
+      onViewProduct(product.id);
+      return;
+    }
     onAddToCart(product, quantity);
     setJustAddedId(product.id);
     window.setTimeout(() => {
