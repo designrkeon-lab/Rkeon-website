@@ -1,0 +1,396 @@
+{
+  "_about": "Wording, routing words and buttons for Minerva. Product and company facts are NOT written here: {placeholders} are filled from catalog.json, which is generated from the website's own data. Medical safety patterns are in src/safety.mjs, not here.",
+  "buttons": {
+    "main_menu": "Main menu",
+    "products": "Products",
+    "find_product": "Find a product",
+    "track_order": "Track order",
+    "about": "About us",
+    "contact": "Contact us",
+    "directors": "Directors",
+    "feedback": "Feedback",
+    "history": "Our history",
+    "mission": "Mission & vision",
+    "certifications": "Certifications",
+    "quality": "Quality & R&D",
+    "careers": "Careers",
+    "events": "Events",
+    "how_to_buy": "How to buy",
+    "payment": "Payment options",
+    "delivery": "Delivery charges",
+    "prescription": "Prescription rules",
+    "trade": "Bulk & trade",
+    "human": "Talk to the team",
+    "address": "Address",
+    "email": "Email"
+  },
+  "synonyms": {
+    "daam": "price",
+    "keemat": "price",
+    "kimat": "price",
+    "prise": "price",
+    "pirce": "price",
+    "prce": "price",
+    "composision": "composition",
+    "compositon": "composition",
+    "ingrediants": "ingredients",
+    "ingredents": "ingredients",
+    "ingridients": "ingredients",
+    "perscription": "prescription",
+    "priscription": "prescription",
+    "parchi": "prescription",
+    "delivry": "delivery",
+    "delievery": "delivery",
+    "glucoma": "glaucoma",
+    "glaucma": "glaucoma",
+    "catract": "cataract",
+    "catarct": "cataract",
+    "alergy": "allergy",
+    "infecton": "infection",
+    "kharidna": "buy",
+    "kharide": "buy",
+    "kharid": "buy",
+    "milega": "buy",
+    "wapas": "return",
+    "wapsi": "return",
+    "adress": "address",
+    "carrer": "career",
+    "carrier": "career",
+    "naukri": "job",
+    "pata": "address"
+  },
+  "aliases": {
+    "megafe-omega": ["megafe", "megafe omega", "megafe 3", "megafe omega 3 6 9"],
+    "amoclax-lb": ["amoclax"],
+    "eyecojic": ["eyecojic gel", "eyecojic cream", "eye cojic"],
+    "vitammies-gummies": ["vitammies", "vitammy", "vitamies"],
+    "floaterz": ["floaterz tablet"],
+    "olsol-ent": ["olsol"],
+    "open-opthopin": ["opthopin"]
+  },
+  "tina_matches": {
+    "I-GEM 6 OD TAB": "igem-tablets",
+    "MEGAFE-3 BOTTLE": "megafe-omega",
+    "MEGAFE-3 STRIP": "megafe-omega",
+    "OLSoL BSS": "olsol-ent"
+  },
+  "groups": {
+    "cataract": { "label": "Cataract", "filter": { "concern": "Cataract" }, "category": "Post-Op & Pain Care", "words": ["cataract", "motiyabind", "motia"] },
+    "dry_eye": { "label": "Dry Eye", "filter": { "concern": "Dry Eye" }, "category": "Dry Eye & Lubricants", "words": ["dry eye", "dry eyes", "dryness", "lubricant", "lubricants", "lubricating", "artificial tears", "screen strain"] },
+    "eye_redness": { "label": "Eye Redness", "filter": { "concern": "Eye Redness" }, "category": "Anti-Allergic", "words": ["eye redness", "redness", "red eye", "red eyes", "allergy", "allergies", "allergic", "anti allergic", "antiallergic", "itching", "itchy"] },
+    "glaucoma": { "label": "Glaucoma", "filter": { "concern": "Glaucoma" }, "category": "Glaucoma & Myopia", "words": ["glaucoma", "anti glaucoma", "eye pressure", "kala motia", "iop"] },
+    "infection": { "label": "Infection", "filter": { "concern": "Infection" }, "category": "Anti-Infectives", "words": ["infection", "infections", "anti infective", "anti infectives", "antibiotic", "antibiotics", "conjunctivitis"] },
+    "under_eye": { "label": "Under Eye", "filter": { "category": "Under-Eye & Aesthetics" }, "category": "Under-Eye & Aesthetics", "words": ["under eye", "undereye", "dark circle", "dark circles", "under eye darkness", "puffiness", "aesthetics"] },
+    "nutrition": { "label": "Vision Nutrition", "filter": { "category": "Ocular Nutrition & Wellness" }, "category": "Ocular Nutrition & Wellness", "words": ["nutrition", "supplement", "supplements", "dietary supplement", "multivitamin", "vitamins", "wellness"] },
+    "post_op": { "label": "Post-Op & Pain", "filter": { "category": "Post-Op & Pain Care" }, "category": "Post-Op & Pain Care", "words": ["post op", "post operative", "after surgery", "pain care", "nsaid", "nsaids"] },
+    "myopia": { "label": "Childhood Myopia", "filter": { "tag": "Childhood Myopia" }, "category": "Glaucoma & Myopia", "words": ["myopia", "childhood myopia", "short sight"] },
+    "dilation": { "label": "Pupil Dilation", "filter": { "tag": "Mydriatic & Cycloplegic" }, "category": "Glaucoma & Myopia", "words": ["pupil dilation", "dilation", "dialation", "mydriatic", "cycloplegic"] },
+    "ent": { "label": "ENT & Oral Care", "filter": { "category": "ENT & Oral Care" }, "category": "ENT & Oral Care", "words": ["ent", "oral care", "ear nose throat", "sinus", "sinusitis"] },
+    "steroid": { "label": "Steroid combinations", "filter": { "tag": "Steroid" }, "category": "Anti-Infectives", "words": ["steroid", "steroids"] },
+    "floaters": { "label": "Eye Floaters", "filter": { "ids": ["floaterz"] }, "category": "Ocular Nutrition & Wellness", "words": ["floaters", "floater", "vitreous"] },
+    "eye_drops": { "label": "Eye Drops", "filter": { "form": "Eye Drops" }, "words": ["eye drops", "eye drop", "drops"] },
+    "gels": { "label": "Gels & Ointments", "filter": { "form": "Gels & Ointments" }, "words": ["gels", "ointment", "ointments", "eye ointment"] },
+    "tablets": { "label": "Tablets & Capsules", "filter": { "form": "Tablets & Capsules" }, "words": ["tablets", "tablet", "capsules", "capsule", "softgel", "pills", "goli"] },
+    "gummies": { "label": "Gummies", "filter": { "form": "Gummies" }, "words": ["gummies", "gummy"] }
+  },
+  "find_product_groups": ["cataract", "dry_eye", "eye_redness", "glaucoma", "infection", "under_eye", "nutrition", "post_op", "myopia", "ent"],
+  "unlisted_concerns": ["ear wax", "nasal congestion", "blocked nose", "nasal spray", "corneal edema", "retinopathy", "ophthalmic dye", "irrigating solution", "anaesthetic", "anesthetic", "ear drops", "syrup", "syrups"],
+  "templates": {
+    "rx_note": "This is a prescription (Rx) product: use it only as your doctor directs.",
+    "rx_note_many": "Items marked Rx are prescription products: use them only as your doctor directs.",
+    "list_line": "• {name} · {pack} · ₹{price} · {rxShort}",
+    "overview": "{name}: {summary}\n• **For:** {concern}\n• **Composition:** {composition}\n• **Pack:** {pack}\n• **Price:** ₹{price} (MRP ₹{mrp})",
+    "use": "{name} is listed for **{concern}**. The product page gives these uses:\n{indications}",
+    "composition": "**Composition** of {name}: {composition}.",
+    "price": "**Price** of {name}: ₹{price} (MRP ₹{mrp}) for {pack}.",
+    "pack": "**Pack size** of {name}: {pack}.",
+    "form": "**Form:** {name} is listed under {form}, pack: {pack}.",
+    "rx_yes": "Yes, {name} needs a prescription. The site says: “This is an Rx medicine. Please upload a valid doctor's prescription (PDF or image, max 5 MB) to add to bag.”",
+    "rx_no": "{name} is listed as **OTC Wellness**: the site says no prescription is required.",
+    "buy": "The website does not show stock levels. To buy, open {name} and use **Add to Bag**, then **Proceed to Checkout** in your bag.",
+    "buy_rx": "It is a prescription medicine: the site asks you to upload a valid doctor's prescription before adding it to your bag.",
+    "similar": "Other products in **{category}** (same category, not a substitute):\n{list}",
+    "similar_none": "{name} is the only product listed in **{category}**.",
+    "compare": "Side by side, from the product pages:\n{blocks}\nI cannot say which one is better or which you should use; please ask your eye doctor.",
+    "compare_block": "• **{name}:** {form}; {composition}; {pack}; ₹{price} (MRP ₹{mrp}); {rxShort}",
+    "browse": "**{label}**: products listed on our site (information, not a recommendation):\n{list}",
+    "browse_molecule": "Products whose listed composition includes **{label}**:\n{list}",
+    "browse_more": "• {count} more on the [shop page]({link})",
+    "repeat": "As mentioned, {line}"
+  },
+  "aspects": [
+    { "id": "rx", "pattern": "\\bprescriptions?\\b|\\brx\\b|\\botc\\b|\\bover the counter\\b|\\bwithout (?:a )?(?:doctor|prescription)\\b|\\bneed (?:a )?doctors? (?:note|slip)\\b" },
+    { "id": "similar", "pattern": "\\bsimilar\\b|\\brelated\\b|\\bsame (?:category|type|kind|range)\\b|\\b(?:more|something|others?) like (?:this|it|that)\\b|\\bother (?:options?|products?|ones?) (?:like|in)\\b" },
+    { "id": "price", "pattern": "\\bpric(?:e|es|ing)\\b|\\bcosts?\\b|\\bmrp\\b|\\brate\\b|\\bhow much\\b|\\bkitne (?:ka|ki|ke|rupees|rs|me)\\b|\\bkitna (?:ka|hai|h|padega)\\b|\\brupees\\b|\\brs\\b|\\bamount\\b" },
+    { "id": "pack", "pattern": "\\bpack(?:\\s*size|ing|aging)?\\b|\\bsizes?\\b|\\bquantity\\b|\\bvolume\\b|\\bhow many (?:ml|g|gm|grams?|tablets?|gummies|capsules|softgels)\\b|\\b(?:how (?:much|many)|kitn[ai]) ml\\b|\\bml\\b|\\bstrip size\\b" },
+    { "id": "composition", "pattern": "\\bcompositions?\\b|\\bingredients?\\b|\\bcontains?\\b|\\bcontaining\\b|\\bsalts?\\b|\\bmolecules?\\b|\\bmade (?:up )?(?:of|from|with)\\b|\\bwhats? (?:is )?(?:in|inside)\\b|\\bcontents?\\b|\\bformula(?:tion)?\\b|\\bstrength\\b|\\bpercentage\\b|\\bisme kya\\b" },
+    { "id": "buy", "pattern": "\\bbuy\\b|\\bpurchase\\b|\\border (?:it|this|that|one|online)\\b|\\b(?:can|how|want to) (?:i )?order\\b|\\bavailab(?:le|ility)\\b|\\bin stock\\b|\\bstock\\b|\\bwhere (?:can|do|to) (?:i )?(?:get|find)\\b|\\badd (?:it |this )?to (?:my )?(?:bag|cart)\\b|\\bmilta\\b|\\bchahiye\\b" },
+    { "id": "form", "pattern": "\\b(?:dosage )?form\\b|\\bis (?:it|this|that) (?:an? )?(?:eye )?(?:drops?|tablets?|gel|ointment|capsules?|gumm(?:y|ies)|liquid|cream)\\b|\\btype of (?:medicine|product)\\b|\\bdrops? or (?:ointment|tablets?|gel)\\b" },
+    { "id": "use", "pattern": "\\bused? for\\b|\\buses? (?:of|for)\\b|\\buses\\b|\\bbenefits?\\b|\\bindications?\\b|\\bwhat (?:does|do|will) .* do\\b|\\bwhats? .* for\\b|\\bwhat .* for\\b|\\bkis (?:kaam|liye)\\b|\\bkya kaam\\b|\\bpurpose\\b|\\bhelps? (?:with|in)\\b|\\bis (?:it|this|that) for\\b|\\bfor what\\b|\\bkyu\\b" },
+    { "id": "overview", "pattern": "\\btell me (?:more )?about\\b|\\bdetails?\\b|\\binfo(?:rmation)?\\b|\\bwhats? (?:is )?(?:this|it|that)$|\\babout (?:it|this|that)\\b|\\bke bare\\b" }
+  ],
+  "compare_words": "\\bcompare\\b|\\bcomparison\\b|\\bvs\\b|\\bversus\\b|\\bdifferen(?:ce|t)\\b|\\bbetter\\b|\\bbetween\\b|\\bor\\b|\\bfark\\b|\\bantar\\b",
+  "pronouns": "\\b(?:it|its|this|that|these|iska|iski|isme|uska|uski|ye|yeh|woh)\\b|\\b(?:this|that) (?:one|drop|drops|product|medicine|gel|tablet|ointment)\\b",
+  "other_one": "\\bother one\\b|\\bthe other\\b|\\bdusra\\b|\\bprevious one\\b|\\bfirst one\\b",
+  "rules": [
+    { "intent": "welcome", "all": ["^(?:hi+|hello+|hey+|hii+|namaste|namaskar|good (?:morning|afternoon|evening)|start|yo)(?: there| minerva| bro)?$"] },
+    { "intent": "main_menu", "all": ["^(?:main )?menu$|^(?:go )?back$|^options$|^help$"] },
+    { "intent": "about", "all": ["^about(?: us)?$|\\b(?:about|who are|what is|whats|who is) (?:you|us|r ?keon|the company|your company|this company)(?: life sciences)?$"] },
+    { "intent": "address", "all": ["\\bwhere (?:are|r) you(?: located| based)?$"] },
+    { "intent": "track_order", "all": ["\\b(?:where|wheres|track|status|kahan)\\b.*\\b(?:order|parcel|package)\\b|\\b(?:order|parcel|package)\\b.*\\b(?:status|kahan|not (?:yet )?(?:received|arrived|delivered|come))\\b"] },
+    { "intent": "thanks", "all": ["^(?:ok(?:ay)? )?(?:thanks?|thank you|thankyou|thx|ty|dhanyavad|shukriya|great|cool|bye|goodbye)(?: (?:so much|a lot|bro|minerva|you))*$"] },
+    { "intent": "out_of_scope", "all": ["\\bweather\\b|\\bcricket\\b|\\bfootball\\b|\\bmovies?\\b|\\bsongs?\\b|\\bjokes?\\b|\\brecipe\\b|\\bstock market\\b|\\bshare price\\b|\\bbitcoin\\b|\\belection\\b|\\bprime minister\\b|\\bpresident of\\b|\\bpython\\b|\\bjavascript\\b|\\bhomework\\b|\\bpoem\\b|\\bflight\\b|\\bhotel\\b|\\bpizza\\b"] },
+    { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b"] }
+  ],
+  "intents": {
+    "welcome": {
+      "replies": ["Hello! I'm Minerva, the virtual assistant of {company.shortName}.", "I can help you explore our eye care and ENT products, find our contact details or take your feedback. I am not a doctor."],
+      "buttons": ["products", "find_product", "track_order", "about", "contact", "directors", "feedback"],
+      "source": "intents.welcome; catalog.company.shortName"
+    },
+    "main_menu": {
+      "replies": ["What would you like to do?"],
+      "buttons": ["products", "find_product", "track_order", "about", "contact", "directors", "feedback"],
+      "source": "intents.main_menu"
+    },
+    "thanks": { "replies": ["You're welcome. Anything else I can help with?"], "buttons": ["find_product", "main_menu"], "source": "intents.thanks" },
+    "fallback": {
+      "replies": ["I do not have that information here. Our team can help: use the contact option below."],
+      "repeat": "I still do not have that one. The team can answer it from the contact option.",
+      "buttons": ["find_product", "contact", "main_menu"],
+      "handoff": { "category": "unanswered", "reason": "Customer asked: {text}" },
+      "source": "intents.fallback"
+    },
+    "clarify": { "replies": ["I am not sure what you mean. Did you want one of these?"], "buttons": ["main_menu"], "source": "intents.clarify" },
+    "out_of_scope": { "replies": ["I can only help with {company.shortName} and its products."], "buttons": ["products", "find_product", "main_menu"], "source": "intents.out_of_scope" },
+
+    "safety_urgent": {
+      "replies": ["This may need urgent medical care. **Please see an eye doctor or go to the nearest hospital now.** If you are reacting to a product, stop using it. Do not wait for a reply from this chat."],
+      "buttons": ["contact"],
+      "handoff": { "category": "urgent", "reason": "Urgent eye concern: {text}" },
+      "source": "intents.safety_urgent"
+    },
+    "safety_medical": {
+      "replies": ["I cannot advise on that: dosing, choosing a medicine, safety for you and symptoms need an eye doctor who can examine you."],
+      "buttons": ["contact", "find_product", "main_menu"],
+      "handoff": { "category": "medical", "reason": "Medical question: {text}" },
+      "source": "intents.safety_medical"
+    },
+
+    "products": {
+      "replies": ["Our range covers eye drops, gels and ointments, tablets and capsules, and gummies. Browse the [Products page](/products), or let me narrow it down by health concern."],
+      "repeat": "As mentioned, the [Products page](/products) has the range, or pick a concern with Find a product.",
+      "buttons": ["find_product", "main_menu"],
+      "utterances": ["products", "your products", "show products", "product list", "range", "catalogue", "catalog", "what do you sell", "what products do you have", "medicines", "dawai"],
+      "source": "intents.products"
+    },
+    "find_product": {
+      "replies": ["Sure. Choose a health concern or category, or type a product name."],
+      "buttons": ["main_menu"],
+      "utterances": ["find a product", "find product", "help me find", "search product", "looking for a product", "product enquiry"],
+      "source": "intents.find_product"
+    },
+    "unlisted_concern": {
+      "replies": ["I do not have products for that listed here. Please check with our team."],
+      "buttons": ["find_product", "contact", "main_menu"],
+      "handoff": { "category": "unanswered", "reason": "Customer asked: {text}" },
+      "source": "intents.unlisted_concern"
+    },
+    "product_unknown": {
+      "replies": ["I do not have details of that product here. Our team can tell you more."],
+      "buttons": ["find_product", "contact", "main_menu"],
+      "handoff": { "category": "product", "reason": "Product enquiry: {text}" },
+      "source": "intents.product_unknown"
+    },
+    "which_product": { "replies": ["Which one do you mean?"], "buttons": ["main_menu"], "source": "intents.which_product" },
+    "need_product": { "replies": ["Which product is this about? Type its name, or find it by health concern."], "buttons": ["find_product", "main_menu"], "source": "intents.need_product" },
+    "compare_other": {
+      "replies": ["I can only compare R'Keon products with each other, from their product pages."],
+      "buttons": ["find_product", "main_menu"],
+      "source": "intents.compare_other"
+    },
+
+    "about": {
+      "replies": ["{company.name} (formerly {company.formerName}) was established in {company.foundedYear} in Prayagraj. It is a pan-India ophthalmic and ENT specialty pharmaceutical company. More on the [About page](/about)."],
+      "repeat": "As mentioned, we are {company.shortName}, in eye care since {company.foundedYear}. See the [About page](/about).",
+      "buttons": ["history", "mission", "directors"],
+      "utterances": ["about us", "about", "about the company", "about rkeon", "who are you", "what is rkeon", "company details", "company info", "who makes this", "who makes it", "which company", "manufacturer", "optho life sciences", "optho remedies", "what company"],
+      "source": "catalog.company.name; catalog.company.formerName; catalog.company.foundedYear"
+    },
+    "history": {
+      "replies": ["Our milestones:\n{milestones}"],
+      "repeat": "As mentioned, the story starts in {company.foundedYear} as Optho Remedies. The [About page](/about) has the timeline.",
+      "buttons": ["mission", "directors", "about"],
+      "utterances": ["history", "your history", "milestones", "when was the company founded", "when did you start", "since when", "how old is the company", "established", "founded", "journey", "legacy", "timeline"],
+      "source": "catalog.milestones"
+    },
+    "mission": {
+      "replies": ["**Vision:** {company.vision}\n**Mission:** {company.mission}"],
+      "repeat": "As mentioned, our aim is quality eye care that is accessible and reasonably priced.",
+      "buttons": ["about", "certifications", "main_menu"],
+      "utterances": ["mission", "vision statement", "mission and vision", "company vision", "your vision", "your goal", "values"],
+      "source": "catalog.company.vision; catalog.company.mission"
+    },
+    "certifications": {
+      "replies": ["The site states these accreditations:\n{certificates}"],
+      "repeat": "As mentioned: {accreditations}.",
+      "buttons": ["quality", "about", "contact"],
+      "utterances": ["certifications", "certificates", "accreditation", "certified", "gmp", "who gmp", "dcgi", "approved", "licensed", "fda approved", "iso"],
+      "source": "catalog.certificates"
+    },
+    "quality": {
+      "replies": ["Quality and R&D are described on the [Quality page](/quality). The site states: {accreditations}."],
+      "repeat": "As mentioned, the details are on the [Quality page](/quality).",
+      "buttons": ["certifications", "contact", "main_menu"],
+      "utterances": ["quality", "research and development", "manufacturing", "quality control", "sterile", "how are products made", "lab", "factory standards"],
+      "source": "catalog.company.accreditations"
+    },
+    "directors": {
+      "replies": ["**{company.cmd}** is our {company.cmdNote}. The company was founded by {company.founder} in {company.foundedYear}."],
+      "repeat": "As mentioned, {company.cmd} is the Chairman & Managing Director.",
+      "buttons": ["about", "history", "contact"],
+      "utterances": ["directors", "director", "leadership", "management", "managing director", "chairman", "cmd", "ceo", "owner", "who runs the company", "who is the head", "founder", "who founded", "rakesh agarwal", "ridim agarwal"],
+      "source": "catalog.company.cmd; catalog.company.cmdNote; catalog.company.founder"
+    },
+    "careers": {
+      "replies": ["To apply, use the form on the [Careers page](/careers) or write to {company.hrEmail}. Role areas include:\n{careerTracks}"],
+      "repeat": "As mentioned, apply on the [Careers page](/careers) or write to {company.hrEmail}.",
+      "buttons": ["about", "contact", "main_menu"],
+      "utterances": ["careers", "career", "job", "jobs", "vacancy", "vacancies", "hiring", "openings", "apply for job", "work with you", "internship", "resume", "cv", "recruitment", "hr"],
+      "source": "catalog.careerTracks; catalog.company.hrEmail"
+    },
+    "events": {
+      "replies": ["Our past highlights are on the [Events page](/events)."],
+      "repeat": "As mentioned, see the [Events page](/events).",
+      "buttons": ["about", "main_menu"],
+      "utterances": ["events", "event", "conference", "aioc", "cme", "exhibition"],
+      "source": "intents.events"
+    },
+    "contact": {
+      "replies": ["You can reach us here, or use the [Contact page](/contact):\n• **Email:** {company.generalEmail}\n• **Careers:** {company.hrEmail}\n• **Address:** {company.headquarters}"],
+      "repeat": "As mentioned, write to {company.generalEmail} or use the [Contact page](/contact).",
+      "buttons": ["human", "main_menu"],
+      "utterances": ["contact", "contact us", "contact details", "reach you", "get in touch", "how to contact", "helpline", "support", "customer care"],
+      "source": "catalog.company.generalEmail; catalog.company.hrEmail; catalog.company.headquarters"
+    },
+    "address": {
+      "replies": ["Our headquarters: {company.headquarters}"],
+      "repeat": "As mentioned, we are headquartered in Prayagraj. The full address is on the [Contact page](/contact).",
+      "buttons": ["contact", "email", "main_menu"],
+      "utterances": ["address", "location", "where are you", "where is your office", "head office", "headquarters", "where are you based", "which city", "visit office", "kahan hai office", "where is the company"],
+      "source": "catalog.company.headquarters"
+    },
+    "email": {
+      "replies": ["Email us at {company.generalEmail}. For careers: {company.hrEmail}."],
+      "repeat": "As mentioned: {company.generalEmail}.",
+      "buttons": ["contact", "main_menu"],
+      "utterances": ["email", "email id", "mail id", "email address", "mail you"],
+      "source": "catalog.company.generalEmail; catalog.company.hrEmail"
+    },
+    "phone": {
+      "replies": ["The website does not list a phone number. Please email {company.generalEmail} or use the [Contact page](/contact)."],
+      "repeat": "As mentioned, there is no phone number on the website; email {company.generalEmail}.",
+      "buttons": ["human", "main_menu"],
+      "utterances": ["phone", "phone number", "call you", "mobile number", "contact number", "whatsapp", "telephone", "number to call"],
+      "source": "catalog.company.generalEmail"
+    },
+    "hours": {
+      "replies": ["The [Contact page](/contact) lists business hours as Monday to Saturday, 09:30 AM to 06:00 PM IST."],
+      "repeat": "As mentioned, Monday to Saturday, 09:30 AM to 06:00 PM IST.",
+      "buttons": ["contact", "main_menu"],
+      "utterances": ["business hours", "working hours", "office hours", "timings", "office timing", "when are you open", "are you open", "open today", "open on sunday"],
+      "source": "src/pages/ContactPage.tsx (Business & Institutional Hours)"
+    },
+    "feedback": {
+      "replies": ["We'd like to hear it. Use the feedback option below and choose **Pharmacovigilance / Quality Feedback** or a general inquiry on the form."],
+      "repeat": "As mentioned, send your feedback through the contact form.",
+      "buttons": ["main_menu"],
+      "handoff": { "category": "feedback", "reason": "Feedback: {text}" },
+      "utterances": ["feedback", "review", "complaint", "complain", "suggestion", "rate you", "share experience"],
+      "source": "intents.feedback"
+    },
+    "human": {
+      "replies": ["Sure. Use the contact option below and our team will get your message."],
+      "buttons": ["main_menu"],
+      "handoff": { "category": "requested_human", "reason": "Customer asked for the team: {text}" },
+      "utterances": ["talk to a human", "speak to someone", "real person", "talk to the team", "agent", "representative", "call me back", "connect me", "talk to team"],
+      "source": "intents.human"
+    },
+    "trade": {
+      "replies": ["For bulk, hospital or stockist enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}."],
+      "repeat": "As mentioned, bulk and stockist enquiries go to {company.generalEmail}.",
+      "buttons": ["contact", "main_menu"],
+      "handoff": { "category": "trade", "reason": "Trade enquiry: {text}" },
+      "utterances": ["bulk order", "bulk", "wholesale", "distributor", "distributorship", "stockist", "dealership", "franchise", "hospital supply", "institutional", "partner with you", "pcd"],
+      "source": "catalog.company.generalEmail"
+    },
+    "how_to_buy": {
+      "replies": ["On the [shop page](/shop): add items to your bag, choose **Proceed to Checkout**, then give your name, mobile number, PIN code and address and pick a payment method. Prescription items need a valid prescription. I cannot place or confirm orders from this chat."],
+      "repeat": "As mentioned, add to your bag on the [shop page](/shop) and proceed to checkout.",
+      "buttons": ["payment", "delivery", "prescription"],
+      "utterances": ["how to buy", "how to order", "how can i order", "place an order", "order online", "checkout", "buy online", "where to buy", "purchase", "buy", "cart", "bag", "online order"],
+      "source": "src/components/CartDrawer.tsx"
+    },
+    "payment": {
+      "replies": ["The checkout offers **Cash on Delivery (COD)** or **UPI / Card Prepaid**. For prepaid, the site says the payment link is verified before dispatch."],
+      "repeat": "As mentioned, COD or UPI / Card prepaid.",
+      "buttons": ["how_to_buy", "delivery", "main_menu"],
+      "utterances": ["payment", "payment options", "pay", "cod", "cash on delivery", "upi", "card payment", "net banking", "gpay", "paytm"],
+      "source": "src/components/CartDrawer.tsx"
+    },
+    "delivery": {
+      "replies": ["The site offers pan-India delivery: free on orders of ₹{checkout.freeDeliveryThreshold} or more, otherwise ₹{checkout.deliveryFee}. It does not state delivery times."],
+      "repeat": "As mentioned, free delivery from ₹{checkout.freeDeliveryThreshold}, otherwise ₹{checkout.deliveryFee}.",
+      "buttons": ["how_to_buy", "payment", "contact"],
+      "utterances": ["delivery", "delivery charges", "shipping", "shipping charges", "free delivery", "do you deliver", "deliver to my city", "pan india", "courier"],
+      "source": "catalog.checkout; src/pages/ShopPage.tsx (Pan-India Delivery)"
+    },
+    "delivery_time": {
+      "replies": ["The website does not state delivery times, so I cannot promise one. Please ask our team."],
+      "repeat": "As mentioned, no delivery time is stated on the site.",
+      "buttons": ["delivery", "contact", "main_menu"],
+      "handoff": { "category": "order", "reason": "Delivery time question: {text}" },
+      "utterances": ["delivery time", "how long delivery", "how many days delivery", "when will it arrive", "when will i get it", "dispatch time", "same day delivery", "kab aayega", "kitne din"],
+      "source": "intents.delivery_time"
+    },
+    "returns": {
+      "replies": ["The website does not state a return, refund or cancellation policy. Please ask our team."],
+      "repeat": "As mentioned, no return policy is published; the team can help.",
+      "buttons": ["contact", "main_menu"],
+      "handoff": { "category": "order", "reason": "Return or refund question: {text}" },
+      "utterances": ["return", "returns", "return policy", "refund", "cancel", "cancel order", "cancellation", "exchange", "replacement"],
+      "source": "intents.returns"
+    },
+    "track_order": {
+      "replies": ["I cannot look up or track orders from this chat. Please contact our team with your order reference."],
+      "repeat": "As mentioned, tracking goes through our team: send your order reference.",
+      "buttons": ["contact", "main_menu"],
+      "handoff": { "category": "order", "reason": "Order tracking: {text}" },
+      "utterances": ["track order", "track my order", "order status", "where is my order", "tracking", "tracking id", "order not received", "my order", "order kahan hai"],
+      "source": "intents.track_order"
+    },
+    "prescription": {
+      "replies": ["Some products are prescription (Rx) medicines. For those the site asks you to upload a valid doctor's prescription (PDF or image, max 5 MB), and says “Valid physician prescription verification applies prior to dispatch.”"],
+      "repeat": "As mentioned, Rx items need a valid prescription before dispatch.",
+      "buttons": ["how_to_buy", "find_product", "contact"],
+      "utterances": ["prescription", "prescription rules", "need prescription", "upload prescription", "rx", "doctor slip", "without prescription"],
+      "source": "src/pages/ProductPage.tsx; src/components/CartDrawer.tsx"
+    },
+    "discount": {
+      "replies": ["I do not have any offer or coupon information. Each product page shows its price and MRP."],
+      "repeat": "As mentioned, I have no offer details; the product pages show prices.",
+      "buttons": ["find_product", "contact", "main_menu"],
+      "handoff": { "category": "unanswered", "reason": "Offer question: {text}" },
+      "utterances": ["discount", "offer", "offers", "coupon", "promo code", "cashback", "sale"],
+      "source": "intents.discount"
+    },
+    "storage": {
+      "replies": ["The website does not state storage, shelf life or expiry details. Please check the pack label or ask our team."],
+      "repeat": "As mentioned, please check the pack label for storage and expiry.",
+      "buttons": ["contact", "main_menu"],
+      "handoff": { "category": "unanswered", "reason": "Storage or expiry question: {text}" },
+      "utterances": ["storage", "store it", "expiry", "expiry date", "shelf life", "fridge", "refrigerate", "how to keep"],
+      "source": "intents.storage"
+    }
+  }
+}

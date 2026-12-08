@@ -1,0 +1,407 @@
+// Minerva dialog engine: stateless intent-and-slot bot over data/intents.json and data/catalog.json.
+// respond({ text, button, state }) -> { messages: [{ text, source }], buttons, handoff?, state }
+// All conversation state is held by the client, so buttons clicked out of order can never break a session.
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { buildEntities } from './entities.mjs'
+import { compileUtterances, correct, matchLabel, normalize, rankIntents, tokenize, words } from './matcher.mjs'
+import { safetyLevel } from './safety.mjs'
+
+const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
+const read = (name) => JSON.parse(readFileSync(join(DATA, name), 'utf8'))
+export const loadData = () => ({ intents: read('intents.json'), catalog: read('catalog.json'), tina: read('tina_flow_map.json') })
+
+// Every product mention in reply text links to this path plus the product id. Change it here.
+export const PRODUCT_PATH = '/shop/'
+export const productPath = (id) => `${PRODUCT_PATH}${id}`
+const categoryPath = (c) => `/shop?category=${encodeURIComponent(c)}`
+
+const MIN_SCORE = 0.9
+const MARGIN = 0.35
+const LIST_MAX = 10
+const RECENT_MAX = 6
+const PRODUCT_ASPECTS = ['overview', 'use', 'composition', 'price', 'pack', 'form', 'rx', 'buy', 'similar']
+const ASPECT_LABEL = { overview: 'Details', use: 'What is it for?', composition: 'Composition', price: 'Price', pack: 'Pack size', form: 'Form', rx: 'Prescription?', buy: 'How to buy', similar: 'Similar products' }
+const NEXT = { overview: ['use', 'buy', 'similar'], use: ['composition', 'price', 'similar'], composition: ['use', 'price', 'pack'], price: ['pack', 'buy', 'use'], pack: ['price', 'composition', 'buy'], form: ['pack', 'price', 'use'], rx: ['buy', 'use', 'price'], buy: ['price', 'rx', 'use'], similar: ['use', 'price', 'composition'] }
+// Words in compositions that are not molecule names.
+const NOT_MOLECULE = new Set(['sodium', 'acid', 'complex', 'solution', 'sterile', 'ophthalmic', 'vitamin', 'essential', 'balanced', 'fatty', 'softgels', 'preservative', 'suspension', 'ointment', 'vegetarian', 'minerals', 'antioxidants', 'hydrochloride', 'sulphate', 'maleate', 'tartrate', 'phosphate', 'anhydrous', 'equivalent', 'specialty', 'acetate'])
+
+export function createDialog(data = loadData()) {
+  const { intents: spec, catalog, tina } = data
+  const { intents, groups, templates: T, synonyms = {}, buttons: labels = {} } = spec
+  const entities = buildEntities(catalog, spec, tina)
+  const { byId } = entities
+  const aspects = spec.aspects.map((a) => ({ id: a.id, re: new RegExp(a.pattern, 'i') }))
+  const rules = spec.rules.map((r) => ({ intent: r.intent, all: r.all.map((p) => new RegExp(p, 'i')) }))
+  const compareRe = new RegExp(spec.compare_words, 'i')
+  const pronounRe = new RegExp(spec.pronouns, 'i')
+  const otherRe = new RegExp(spec.other_one, 'i')
+  const utterances = compileUtterances(intents, synonyms)
+  const groupWords = Object.entries(groups)
+    .flatMap(([key, g]) => g.words.map((w) => ({ key, w: ` ${words(w).join(' ')} ` })))
+    .sort((a, b) => b.w.length - a.w.length)
+  const molecules = new Map()
+  for (const p of catalog.products)
+    for (const w of words(p.composition))
+      if (w.length >= 6 && !/\d/.test(w) && !NOT_MOLECULE.has(w)) molecules.set(w, [...new Set([...(molecules.get(w) ?? []), p.id])])
+
+  // Words the typo corrector may correct towards.
+  const vocab = new Set(
+    [
+      ...Object.values(intents).flatMap((i) => i.utterances ?? []),
+      ...Object.values(groups).flatMap((g) => g.words),
+      'price composition ingredients pack size prescription similar compare difference benefits details available purchase quantity pregnancy pregnant breastfeeding children contact lenses dosage substitute alternative recommend swelling burning itching redness surgery injury chemical sudden severe vision',
+    ].flatMap((s) => words(s)),
+  )
+  for (const m of molecules.keys()) vocab.add(m)
+
+  const has = (o, k) => typeof k === 'string' && o != null && Object.hasOwn(o, k)
+  const toButton = (b) => (typeof b === 'string' ? { label: has(labels, b) ? labels[b] : b, value: b } : b)
+  const rxShort = (p) => (p.prescriptionType.startsWith('Rx') ? 'Rx' : 'OTC')
+  const isRx = (p) => rxShort(p) === 'Rx'
+
+  // --- templating -------------------------------------------------------------------------------------------
+  const lists = {
+    milestones: () => catalog.milestones.map((m) => `• **${m.year}:** ${m.title}`).join('\n'),
+    certificates: () => catalog.certificates.map((c) => `• **${c.title}:** ${c.body}`).join('\n'),
+    careerTracks: () => catalog.careerTracks.map((c) => `• ${c.title} (${c.location})`).join('\n'),
+    accreditations: () => catalog.company.accreditations.join(', '),
+  }
+  const fill = (text) =>
+    text.replace(/\{(company|checkout)\.(\w+)\}|\{(\w+)\}/g, (m, scope, field, list) => {
+      if (scope) return String(catalog[scope][field])
+      return lists[list] ? lists[list]() : m
+    })
+  const sub = (template, values) => template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m))
+  const valuesOf = (p) => ({
+    name: p.brandName,
+    summary: p.summary,
+    concern: p.concern,
+    composition: p.composition,
+    pack: p.packSize,
+    price: p.price,
+    mrp: p.mrp,
+    form: p.dosageForm,
+    category: p.category,
+    rxShort: rxShort(p),
+    indications: p.indications.map((i) => `• ${i}`).join('\n'),
+  })
+  const listLines = (items) => items.map((p) => sub(T.list_line, valuesOf(p))).join('\n')
+  const productsIn = (g) =>
+    catalog.products.filter((p) => {
+      const f = g.filter
+      if (f.ids) return f.ids.includes(p.id)
+      if (f.concern) return p.healthConcerns.includes(f.concern)
+      if (f.category) return p.category === f.category
+      if (f.form) return p.dosageForm === f.form
+      return p.therapeuticTags.includes(f.tag)
+    })
+
+  // One product, one aspect: text built only from catalogue fields.
+  function productText(p, aspect) {
+    const v = valuesOf(p)
+    const field = { overview: 'summary', use: 'indications', composition: 'composition', price: 'price', pack: 'packSize', form: 'dosageForm', rx: 'prescriptionType', buy: 'prescriptionType', similar: 'category' }[aspect]
+    let text
+    if (aspect === 'rx') text = sub(isRx(p) ? T.rx_yes : T.rx_no, v)
+    else if (aspect === 'buy') text = sub(T.buy, v) + (isRx(p) ? ` ${T.buy_rx}` : '')
+    else if (aspect === 'similar') {
+      const others = catalog.products.filter((x) => x.category === p.category && x.id !== p.id)
+      text = others.length ? sub(T.similar, { ...v, list: listLines(others) }) : sub(T.similar_none, v)
+    } else text = sub(T[aspect], v)
+    return { text, source: `catalog.${p.id}.${field}` }
+  }
+
+  function withRxNote(messages, products) {
+    const rx = products.filter(isRx)
+    if (!rx.length) return messages
+    const last = messages[messages.length - 1]
+    // The prescription answer itself already says it.
+    last.text += `\n${rx.length === 1 && products.length === 1 ? T.rx_note : T.rx_note_many}`
+    return messages
+  }
+
+  const askButton = (id, aspect) => ({ label: ASPECT_LABEL[aspect], value: `ask:${aspect}:${id}` })
+
+  // --- replies ----------------------------------------------------------------------------------------------
+  function enter(id, { text = '', state = {}, key = '' } = {}) {
+    const intent = has(intents, id) ? intents[id] : intents.fallback
+    const intentId = has(intents, id) ? id : 'fallback'
+    const replies = intent.replies.map((r) => ({ text: fill(r), source: intent.source ?? `intents.${intentId}` }))
+    const out = {
+      messages: replies,
+      buttons: (intent.buttons ?? []).map(toButton),
+      state: keep(state, { intent: intentId }),
+      key: key || intentId,
+    }
+    if (intentId === 'find_product') {
+      out.state.slot = 'concern'
+      out.buttons = [...spec.find_product_groups.map((g) => ({ label: groups[g].label, value: `concern=${g}` })), toButton('main_menu')]
+    }
+    if (intent.handoff) out.handoff = { category: intent.handoff.category, reason: intent.handoff.reason.replace('{text}', text.slice(0, 160)) }
+    return out
+  }
+
+  const keep = (state, extra) => ({ product: state.product, previous: state.previous, ...extra })
+  const focus = (state, id) => ({ product: id, previous: state.product && state.product !== id ? state.product : state.previous })
+
+  function answerProducts(ids, asked, state) {
+    const products = ids.map((id) => byId.get(id)).slice(0, 3)
+    const list = asked.length ? asked.slice(0, 3) : ['overview']
+    const messages = products.flatMap((p) => list.map((a) => productText(p, a)))
+    // The Rx note once, at the end; not needed when the answer is already about the prescription.
+    if (!list.every((a) => a === 'rx')) withRxNote(messages, products)
+    const last = products[products.length - 1]
+    const aspect = list[list.length - 1]
+    return {
+      messages,
+      buttons: NEXT[aspect].filter((a) => !list.includes(a)).slice(0, 3).map((a) => askButton(last.id, a)),
+      state: { ...focus(state, last.id), intent: `product_${aspect}`, aspect },
+      key: `product:${products.map((p) => p.id).join('+')}:${list.join('+')}`,
+    }
+  }
+
+  function whichProduct(ids, asked, state) {
+    const options = ids.map((id) => byId.get(id))
+    const aspect = asked[0]
+    return {
+      messages: [{ text: `${fill(intents.which_product.replies[0])}\n${options.map((p) => `• ${p.brandName}`).join('\n')}`, source: 'catalog.brandName' }],
+      buttons: options.map((p) => ({ label: p.brandName, value: aspect ? `ask:${aspect}:${p.id}` : `product:${p.id}` })).slice(0, 5),
+      state: keep(state, { intent: 'which_product', aspect }),
+      key: 'which_product',
+    }
+  }
+
+  function compare(ids, state) {
+    const products = ids.slice(0, 3).map((id) => byId.get(id))
+    const messages = [{ text: sub(T.compare, { blocks: products.map((p) => sub(T.compare_block, valuesOf(p))).join('\n') }), source: products.map((p) => `catalog.${p.id}`).join('; ') }]
+    withRxNote(messages, products)
+    return {
+      messages,
+      buttons: products.map((p) => ({ label: p.brandName, value: `product:${p.id}` })),
+      state: { product: products[1]?.id, previous: products[0].id, intent: 'product_compare' },
+      key: `compare:${ids.join('+')}`,
+    }
+  }
+
+  function browse(products, { label, template, category, state, key }) {
+    const shown = products.slice(0, LIST_MAX)
+    let list = listLines(shown)
+    const link = category ? categoryPath(category) : '/shop'
+    if (products.length > shown.length) list += `\n${sub(T.browse_more, { count: products.length - shown.length, link })}`
+    const messages = [{ text: sub(template, { label, list }), source: shown.map((p) => `catalog.${p.id}`).join('; ') }]
+    if (products.some(isRx)) messages[0].text += `\n${T.rx_note_many}`
+    return {
+      messages,
+      buttons: [toButton('find_product'), toButton('contact'), toButton('main_menu')],
+      state: keep(state, { intent: 'browse', group: key }),
+      key: `browse:${key}`,
+    }
+  }
+
+  const browseGroup = (key, state) => {
+    const g = groups[key]
+    return browse(productsIn(g), { label: g.label, template: T.browse, category: g.category, state, key })
+  }
+
+  function safety(level, text, state, mentions) {
+    const out = enter(level === 'urgent' ? 'safety_urgent' : 'safety_medical', { text, state })
+    if (level === 'medical') {
+      const named = mentions.filter((m) => m.kind === 'product').map((m) => byId.get(m.ids[0]))
+      const rx = named.filter(isRx)
+      if (rx.length) out.messages[0].text += ` ${rx.map((p) => p.brandName).join(' and ')} ${rx.length > 1 ? 'are prescription products' : 'is a prescription product'}: your doctor's directions apply.`
+      const group = findGroup(text)
+      const category = group ? groups[group].category : named[0]?.category
+      if (category) out.messages[0].text += `\nFor information only, you can browse [${category} products](${categoryPath(category)}).`
+      out.state = { ...out.state, ...(named[0] ? focus(state, named[0].id) : {}) }
+    }
+    return out
+  }
+
+  function findGroup(text) {
+    const t = ` ${words(correct(text, vocab, synonyms)).join(' ')} `
+    return groupWords.find((g) => t.includes(g.w))?.key ?? null
+  }
+
+  const findAspects = (t) => {
+    // In the order asked.
+    const hits = aspects.map((a) => ({ id: a.id, at: t.search(a.re) })).filter((a) => a.at >= 0)
+    const ids = hits.sort((a, b) => a.at - b.at).map((a) => a.id)
+    // "details" adds nothing next to a specific question; "how much" is a price unless it is about ml.
+    let out = ids.length > 1 ? ids.filter((a) => a !== 'overview') : ids
+    if (out.includes('pack') && out.includes('price') && /\bhow much ml\b|\bkitn[ai] ml\b/.test(t)) out = out.filter((a) => a !== 'price')
+    if (out.includes('rx') && out.includes('buy')) out = out.filter((a) => a !== 'buy')
+    return out
+  }
+
+  function route(text, button, state) {
+    if (button) return press(button, state)
+    if (!text.trim()) return enter('main_menu', { state })
+
+    const typed = normalize(text)
+    const fixed = correct(text, vocab, synonyms)
+    // Names are found in the text as typed, so a typo corrector never turns a brand into a word.
+    const { mentions, rest } = entities.find(text, { knownWords: vocab })
+
+    // 1. Safety first, always: on the typed text and on the typo-corrected text.
+    const level = [safetyLevel(typed), safetyLevel(fixed)]
+    if (level.includes('urgent')) return safety('urgent', text, state, mentions)
+    if (level.includes('medical')) return safety('medical', text, state, mentions)
+
+    for (const r of rules) if (r.all.every((re) => re.test(typed))) return enter(r.intent, { text, state })
+
+    const found = mentions.filter((m) => m.kind !== 'missing')
+    const missing = mentions.filter((m) => m.kind === 'missing')
+    const restFixed = correct(rest, vocab, synonyms)
+    const asked = findAspects(restFixed)
+    const comparing = compareRe.test(restFixed)
+
+    // 2. Products named in the message.
+    if (found.length) {
+      const ids = [...new Set(found.filter((m) => m.kind === 'product').flatMap((m) => m.ids))]
+      const family = found.find((m) => m.kind === 'family')
+      if (comparing) {
+        if (ids.length >= 2) return compare(ids, state)
+        if (ids.length === 1 && state.product && state.product !== ids[0] && pronounRe.test(restFixed)) return compare([state.product, ids[0]], state)
+        if (family) return compare(family.ids, state)
+        if (missing.length) return enter('product_unknown', { text, state })
+        if (/\b(?:vs|versus|compare|than)\b/.test(restFixed)) return enter('compare_other', { text, state })
+      }
+      const wants = asked.length ? asked : state.intent === 'which_product' || state.intent === 'need_product' ? [state.aspect].filter(Boolean) : []
+      if (ids.length) return answerProducts(ids, wants, state)
+      if (family) return whichProduct(family.ids, wants, state)
+    }
+    if (missing.length) return enter('product_unknown', { text, state })
+
+    // A typed button label ("products", "price") acts like the button.
+    const label = matchLabel(text, screenButtons(state))
+    if (label) return press(label.value, state)
+
+    const t = ` ${words(restFixed).join(' ')} `
+    if (spec.unlisted_concerns.some((c) => t.includes(` ${c} `))) return enter('unlisted_concern', { text, state })
+
+    const ranked = rankIntents(tokenize(fixed, synonyms), utterances, state.intent)
+    const [best, second] = ranked
+    const group = findGroup(text)
+    const molecule = words(fixed).find((w) => molecules.has(w))
+    const refers = pronounRe.test(fixed) || otherRe.test(fixed)
+
+    // 3. Follow-ups about the product in focus: "its price", "and the pack size?", "that drop".
+    const productAspects = asked.filter((a) => PRODUCT_ASPECTS.includes(a))
+    if (otherRe.test(fixed) && state.previous) return answerProducts([state.previous], productAspects.length ? productAspects : [state.aspect].filter(Boolean), state)
+    if (state.product && productAspects.length && !molecule && (refers || (!group && words(text).length <= 6))) {
+      // A clear company or shop topic wins over a bare follow-up ("delivery charges?").
+      const topical = !refers && best && best.score >= 1.5 && !['how_to_buy', 'prescription'].includes(best.intent) && !best.tokens.has('price')
+      if (!topical) return answerProducts([state.product], productAspects, state)
+    }
+    if (state.product && refers && !group && (!best || best.score < MIN_SCORE)) return answerProducts([state.product], [], state)
+
+    // 4. Browsing by molecule, concern, category or form.
+    if (molecule) return browse(molecules.get(molecule).map((id) => byId.get(id)), { label: molecule[0].toUpperCase() + molecule.slice(1), template: T.browse_molecule, state, key: molecule })
+    // A pending Find-a-product question takes any group word.
+    if (group && (state.slot === 'concern' || !best || best.score < 2 || best.intent === 'products' || best.intent === 'find_product')) return browseGroup(group, state)
+
+    // 5. Company, shop and service topics.
+    if (best && best.score >= MIN_SCORE) {
+      if (second && second.score >= MIN_SCORE && best.score - second.score < MARGIN && !sameTokens(best, second)) return clarify([best.intent, second.intent], state)
+      return enter(best.intent, { text, state })
+    }
+    if (group) return browseGroup(group, state)
+
+    // 6. A product question with no product to attach it to.
+    if (productAspects.length && (words(text).length <= 8 || refers)) {
+      const out = enter('need_product', { state })
+      out.state.aspect = productAspects[0]
+      return out
+    }
+
+    // 7. A pending slot keeps the user in the flow.
+    if (state.slot === 'concern') {
+      const out = enter('find_product', { state })
+      out.messages = [{ text: 'Sorry, I did not catch that. Please choose a concern or category below, or type a product name.', source: 'intents.find_product' }]
+      out.key = 'reprompt'
+      return out
+    }
+    if (best) return clarify([best.intent], state)
+    return enter('fallback', { text, state })
+  }
+
+  // Two candidates that rest on the same words are one topic seen twice, not two readings.
+  const sameTokens = (a, b) => [...b.tokens].every((x) => a.tokens.has(x))
+
+  function clarify(ids, state) {
+    return {
+      messages: [{ text: intents.clarify.replies[0], source: 'intents.clarify' }],
+      buttons: [...new Set([...ids, 'main_menu'])].map(toButton).slice(0, 3),
+      state: keep(state, { intent: 'clarify' }),
+      key: 'clarify',
+    }
+  }
+
+  function screenButtons(state) {
+    if (state.slot === 'concern') return spec.find_product_groups.map((g) => ({ label: groups[g].label, value: `concern=${g}` }))
+    if (state.product && state.intent?.startsWith('product_')) return PRODUCT_ASPECTS.map((a) => askButton(state.product, a))
+    return (intents[state.intent]?.buttons ?? []).map(toButton)
+  }
+
+  function press(button, state) {
+    const [kind, a, b] = button.split(':')
+    if (kind === 'product' && byId.has(a)) return answerProducts([a], [], state)
+    if (kind === 'ask' && PRODUCT_ASPECTS.includes(a) && byId.has(b)) return answerProducts([b], [a], state)
+    const [slot, value] = button.split('=')
+    if (slot === 'concern' && has(groups, value)) return browseGroup(value, state)
+    if (has(intents, button)) return enter(button, { state })
+    return enter('fallback', { text: button, state })
+  }
+
+  // The client holds the state; take only known values from it.
+  function cleanState(s) {
+    const out = { recent: [] }
+    if (!s || typeof s !== 'object') return out
+    if (typeof s.intent === 'string' && (has(intents, s.intent) || s.intent === 'browse' || /^product_[a-z]+$/.test(s.intent))) out.intent = s.intent
+    if (s.slot === 'concern') out.slot = 'concern'
+    for (const k of ['product', 'previous']) if (byId.has(s[k])) out[k] = s[k]
+    if (PRODUCT_ASPECTS.includes(s.aspect)) out.aspect = s.aspect
+    if (Array.isArray(s.recent)) out.recent = s.recent.filter((x) => typeof x === 'string' && x.length <= 120).slice(-RECENT_MAX)
+    return out
+  }
+
+  // A shorter reply only for a literal re-ask: the same product and aspect, or the same topic.
+  function repeated(out) {
+    const [kind, ids, asked] = out.key.split(':')
+    if (kind === 'product' && !ids.includes('+') && !asked.includes('+')) {
+      const p = byId.get(ids)
+      const v = valuesOf(p)
+      const line = {
+        overview: `${p.brandName} is for ${p.concern} (₹${v.price}).`,
+        use: `${p.brandName} is listed for ${p.concern}.`,
+        composition: `${p.brandName} contains ${p.composition}.`,
+        price: `${p.brandName} is ₹${v.price} (MRP ₹${v.mrp}).`,
+        pack: `${p.brandName} comes as ${p.packSize}.`,
+        form: `${p.brandName} is listed under ${p.dosageForm}.`,
+        rx: `${p.brandName} is ${isRx(p) ? 'a prescription (Rx) product' : 'OTC, with no prescription required'}.`,
+        buy: `add ${p.brandName} to your bag from its page.`,
+        similar: `the other ${p.category} products are listed above.`,
+      }[asked]
+      const messages = [{ text: sub(T.repeat, { line }), source: out.messages[0].source }]
+      if (isRx(p) && asked !== 'rx') messages[0].text += `\n${T.rx_note}`
+      return messages
+    }
+    if (kind === 'browse') return [{ text: sub(T.repeat, { line: 'that list is above. Tap Find a product to choose another concern.' }), source: 'intents.templates.repeat' }]
+    const short = intents[out.key]?.repeat
+    return short ? [{ text: fill(short), source: intents[out.key].source }] : null
+  }
+
+  function respond({ text = '', button = '', state: raw } = {}) {
+    const state = cleanState(raw)
+    const out = route(String(text ?? '').slice(0, 500), String(button ?? '').slice(0, 100), state)
+    if (state.recent.includes(out.key)) out.messages = repeated(out) ?? out.messages
+    out.state.recent = [...state.recent.filter((k) => k !== out.key), out.key].slice(-RECENT_MAX)
+    delete out.key
+    // One post-processing step for every outgoing message. Button labels are not touched.
+    out.messages = out.messages.map((m) => ({ ...m, text: entities.linkNames(m.text, productPath) }))
+    return out
+  }
+
+  return { respond, entities, intentCount: Object.keys(intents).length, data }
+}

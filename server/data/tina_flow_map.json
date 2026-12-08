@@ -1,0 +1,147 @@
+{
+  "_source": "Walked live on rkeon.com widget (Tina by Gravitas AI) on 2026-11-25, fresh session per path. Reply texts are verbatim; product data should be cross-checked against the WooCommerce export.",
+  "bot": {"name": "Tina", "client": "RekonLifeSciences", "avatar_note": "Minerva keeps the same look (orb bottom-right)"},
+  "welcome": {
+    "intent": "RekonLifeSciences_Welcome",
+    "messages": [
+      "Hello! I am Tina, your digital assistant at Rkeon Life Sciences.",
+      "I can help you with the product enquiries at Rkeon Life Sciences, explore different product categories, our contact details or if you wish to leave us a Feedback."
+    ],
+    "buttons": ["Products", "Track Order", "About Us", "Contact Us", "Feedback", "Directors"]
+  },
+  "products": {
+    "intent": "RekonLifeSciences_Products",
+    "slot": "product (category)",
+    "prompt": "Can you tell me what health issue you're facing? I can help with products for concerns like eye care, cataracts, nasal congestion, and more.",
+    "fallback_on_invalid_input": "I couldn't understand that. Please select a valid option.",
+    "result_message": "Here are the products available.",
+    "result_card": "title, product page URL (subtitle), image URL",
+    "categories": {
+      "Cataract": [["CATLON", "https://rkeon.com/product/catlon-eye-drop/", "https://rkeon.com/wp-content/uploads/2024/09/Catlon-Eye-Drop-1.png"]],
+      "Glaucoma": [
+        ["BRIMONID", "https://rkeon.com/product/BRIMONID/", "https://rkeon.com/wp-content/uploads/2024/09/Brimonid-1.png"],
+        ["BRIMOTIM +", "https://rkeon.com/product/brimotim/", "https://rkeon.com/wp-content/uploads/2024/09/a8b09c37765f471d9dce42c27321088b-2.png"],
+        ["GLUDROP", "https://rkeon.com/product/GLUDROP/", "https://rkeon.com/wp-content/uploads/2024/09/Gludrop.png"],
+        ["TRAVOSOFT", "https://rkeon.com/product/travosoft/", "https://rkeon.com/wp-content/uploads/2024/09/f578bb2d016a4f56a862377874730ba9.png"],
+        ["TRAVOPROST DUO", "https://rkeon.com/product/travoprost-duo/", "https://rkeon.com/wp-content/uploads/2024/09/Travosoft.png"]
+      ],
+      "Redness Of Eye": [
+        ["ZOLINE", "https://rkeon.com/product/zoline/", "https://rkeon.com/wp-content/uploads/2024/09/Zolin.png"],
+        ["ZOLINE PLUS", "https://rkeon.com/product/zoline-plus/", "https://rkeon.com/wp-content/uploads/2024/09/Zolin-plus.png"]
+      ],
+      "Retinopathy Of Prematurity": [["TROPHTHA-P SEMI", "https://rkeon.com/product/trophtha-p-semi/", "https://rkeon.com/wp-content/uploads/2024/09/Troptha-P-Semi.png"]],
+      "Under Eye Darkness": [["EYECOJIC", "https://rkeon.com/product/eyecojic-gel/", "https://rkeon.com/wp-content/uploads/2024/09/1.png"]],
+      "Corneal Edema": [
+        ["SOCL-5", "https://rkeon.com/product/socl-5-eye-drop/", "https://rkeon.com/wp-content/uploads/2024/09/SoCl-5-Eye-Drop.png"],
+        ["SOCL-6 OINT", "https://rkeon.com/product/socl-6-eye-ointment/", "https://rkeon.com/wp-content/uploads/2024/09/SoCl-6-Eye-Ointment.png"]
+      ],
+      "Infection": [
+        ["AMOCLAX LB", "https://rkeon.com/product/amoclax-lb/", "https://rkeon.com/wp-content/uploads/2024/09/Amoclax-LB-1-1.png"],
+        ["CINFAX", "https://rkeon.com/product/CINFAX/", "https://rkeon.com/wp-content/uploads/2024/09/Cinfax-1.png"],
+        ["CINFAX TABS.", "https://rkeon.com/product/CINFAX-TABS/", "https://rkeon.com/wp-content/uploads/2024/09/Cinfax-Tabs.png"],
+        ["CLOVIR OINT", "https://rkeon.com/product/CLOVIR-OINT/", "https://rkeon.com/wp-content/uploads/2024/09/Clovir-Oint.png"],
+        ["CORTIMYCIN OINT.", "https://rkeon.com/product/CORTIMYCIN/", "https://rkeon.com/wp-content/uploads/2024/09/Cortimycin.png"],
+        ["GATIFAX- HS", "https://rkeon.com/product/GATIFAX-HS/", "https://rkeon.com/wp-content/uploads/2024/09/Gatifax-HS.png"],
+        ["MIGHTY MOX", "https://rkeon.com/product/mighty-mox/", "https://rkeon.com/wp-content/uploads/2024/09/Mighty-mox.png"],
+        ["MIGHTY MOX OINT", "https://rkeon.com/product/Mightymox-Oint/", "https://rkeon.com/wp-content/uploads/2024/09/Mightymox-Oint.png"],
+        ["MIGHTY MOX-DX", "https://rkeon.com/product/Mightymox-DX/", "https://rkeon.com/wp-content/uploads/2024/09/Mightymox-DX.png"],
+        ["MIGHTY MOX-KT", "https://rkeon.com/product/Mightymox-KT/", "https://rkeon.com/wp-content/uploads/2024/09/Mightymox-KT.png"]
+      ],
+      "Multivitamin, Multimineral": [
+        ["CARO-Z TABS", "https://rkeon.com/product/CARO-Z/", "https://rkeon.com/wp-content/uploads/2024/09/Caro-Z-2.png"],
+        ["EYECOVIT", "https://rkeon.com/product/EYECOVIT/", "https://rkeon.com/wp-content/uploads/2024/09/Eyecovit.png"],
+        ["I-GEM 6 OD TAB", "https://rkeon.com/product/i-gem/", "https://rkeon.com/wp-content/uploads/2024/09/1.jpg"],
+        ["MEGAFE-3 BOTTLE", "https://rkeon.com/product/MEGAFE-3/", "https://rkeon.com/wp-content/uploads/2024/09/2-1-1.jpg"],
+        ["MEGAFE-3 STRIP", "https://rkeon.com/product/MEGAFE-3-strip/", "https://rkeon.com/wp-content/uploads/2024/09/Megafe-3.png"],
+        ["VITAMMIES GUMMIES", "https://rkeon.com/product/vitammies-gummies/", "https://rkeon.com/wp-content/uploads/2024/09/1-1.jpg"],
+        ["VITAMMIES GUMMIES MINI", "https://rkeon.com/product/vitammies-gummies-mini/", "https://rkeon.com/wp-content/uploads/2024/09/3.jpg"]
+      ],
+      "Dry Eye Diseases": [
+        ["CCS", "https://rkeon.com/product/CCS/", "https://rkeon.com/wp-content/uploads/2024/09/ccs.png"],
+        ["CCS GEL", "https://rkeon.com/product/CCS-GEL/", "https://rkeon.com/wp-content/uploads/2024/09/CCS-Gel.png"],
+        ["CCS PLUS", "https://rkeon.com/product/CCS-plus/", "https://rkeon.com/wp-content/uploads/2024/09/Copy-of-CCS-Plus.png"],
+        ["CCS ULTRA", "https://rkeon.com/product/CCS-ultra/", "https://rkeon.com/wp-content/uploads/2024/09/CCS-Ultra.png"],
+        ["HYDROUS", "https://rkeon.com/product/HYDROUS/", "https://rkeon.com/wp-content/uploads/2024/09/Group-4-1.png"],
+        ["HYDROUS T", "https://rkeon.com/product/HYDROUS-t/", "https://rkeon.com/wp-content/uploads/2024/09/Hydrous-T.png"],
+        ["HYPROGEL OINT", "https://rkeon.com/product/HYPROGEL/", "https://rkeon.com/wp-content/uploads/2024/09/Hyprogel.png"]
+      ],
+      "Sterile Ophthalmic Irrigating Solution": [["OLSoL BSS", "https://rkeon.com/product/Olsol/", "https://rkeon.com/wp-content/uploads/2024/09/Olsol.png"]],
+      "Occular Allergy": [
+        ["OLWAYS", "https://rkeon.com/product/Olways/", "https://rkeon.com/wp-content/uploads/2024/09/Olways.png"],
+        ["OLWAYS OK", "https://rkeon.com/product/Olways-OK/", "https://rkeon.com/wp-content/uploads/2024/09/Olways-OK.png"]
+      ],
+      "Ophthalmic Dye": [["RX BLUE", "https://rkeon.com/product/rx-blue/", "https://rkeon.com/wp-content/uploads/2024/09/Rx-Blue-1.png"]],
+      "Ear Wax": [
+        ["CLINCARB", "https://rkeon.com/product/CLINCARB/", "https://rkeon.com/wp-content/uploads/2024/09/Clincarb.png"],
+        ["CLINWAX EAR DROPS", "https://rkeon.com/product/CLINWAX/", "https://rkeon.com/wp-content/uploads/2024/09/Copy-of-Clinwax.png"]
+      ],
+      "Nasal Congestion": [
+        ["FLUTICA NOSE", "https://rkeon.com/product/Fluticanose/", "https://rkeon.com/wp-content/uploads/2024/09/Fluticanose.png"],
+        ["FLUTICA NOSE-AZ", "https://rkeon.com/product/flutica-nose-az-spray/", "https://rkeon.com/wp-content/uploads/2024/09/Flutica-Nose-AZ-Spray.png"],
+        ["OXYMET NASAL SPRAY", "https://rkeon.com/product/Oxymet/", "https://rkeon.com/wp-content/uploads/2024/09/Oxymet.png"],
+        ["SALINE NASAL SPRAY", "https://rkeon.com/product/saline-nasal-solution/", "https://rkeon.com/wp-content/uploads/2024/09/1-1.png"]
+      ],
+      "Pain & Swelling Of Eye": [
+        ["ANADASE", "https://rkeon.com/product/anadase-tablets/", "https://rkeon.com/wp-content/uploads/2024/09/Anadase-Tablets-1.png"],
+        ["BROMIFAX", "https://rkeon.com/product/BROMIFAX", "https://rkeon.com/wp-content/uploads/2024/09/Bromifax-2.png"],
+        ["BROMIFEN", "https://rkeon.com/product/BROMIFEN/", "https://rkeon.com/wp-content/uploads/2024/09/Bromifax-3.png"],
+        ["FLURCURE", "https://rkeon.com/product/FLURCURE/", "https://rkeon.com/wp-content/uploads/2024/09/Flurcure.png"],
+        ["FLUROSOFT", "https://rkeon.com/product/FLUROSOFT/", "https://rkeon.com/wp-content/uploads/2024/09/Flurosoft.png"],
+        ["GATIFAX-F", "https://rkeon.com/product/GATIFAX-F/", "https://rkeon.com/wp-content/uploads/2024/09/Gatifax-HS-1.png"],
+        ["PREDNOL-LS.", "https://rkeon.com/product/Prednol-oint/", "https://rkeon.com/wp-content/uploads/2024/09/Prednol-oint.png"],
+        ["PREDSOFT", "https://rkeon.com/product/Predsoft/", "https://rkeon.com/wp-content/uploads/2024/09/Predsoft.png"],
+        ["RETINEP", "https://rkeon.com/product/Retinep/", "https://rkeon.com/wp-content/uploads/2024/09/Retinep.png"]
+      ],
+      "Childhood Myopia": [["ATROSOFT", "https://rkeon.com/product/atrosoft/", "https://rkeon.com/wp-content/uploads/2024/09/Atrosoft-1.png"]],
+      "Pupil Dialation": [
+        ["HA2", "https://rkeon.com/product/ha2-eye-drop/", "https://rkeon.com/wp-content/uploads/2024/09/HA2-Eye-Drop.png"],
+        ["OPEN", "https://rkeon.com/product/Open/", "https://rkeon.com/wp-content/uploads/2024/09/Open.png"],
+        ["OPTHOPIN", "https://rkeon.com/product/Opthopin/", "https://rkeon.com/wp-content/uploads/2024/09/Opthopin.png"],
+        ["OPTHOPIN-LS", "https://rkeon.com/product/Opthopin-LS/", "https://rkeon.com/wp-content/uploads/2024/09/Opthopin-LS.png"],
+        ["TROPHTHA", "https://rkeon.com/product/trophtha", "https://rkeon.com/wp-content/uploads/2024/09/Troptha.png"],
+        ["TROPHTHA-P", "https://rkeon.com/product/trophtha-p", "https://rkeon.com/wp-content/uploads/2024/09/Troptha-P.png"]
+      ],
+      "Ocular Anesthetics.": "NOT CAPTURED: the existing bot answered 'I couldn't understand that. Please select a valid option.' for this button (its button label has a trailing period). Products must come from the WooCommerce export or the client."
+    }
+  },
+  "about_us": {
+    "intent": "RekonLifeSciences_AboutUs",
+    "message": "Optho Life Sciences is a pan-India ophthalmic specialty pharmaceutical company with a clear mission to bring global innovation to Indian eye health.",
+    "follow_up_buttons": [["Product Enquiry", "Directors", "Feedback"], ["Contact Us", "Main Menu"]],
+    "note": "Only the first message was captured; check the client for the full text."
+  },
+  "contact_us": {
+    "intent": "RekonLifeSciences_ContactUs",
+    "message": "Please select the below options to know more",
+    "buttons": ["Location", "Phone"],
+    "location": "B-19, Sector 1 Noida- 201301 (U.P.) [+ embedded Google Map of 'Optho LifeSciences Pvt. Ltd']",
+    "phone": "You can Call Us at: (+91)204154884. For More Details Mail Us at: info@optholifesciences.com",
+    "after_buttons": ["Products", "Contact Us", "Directors", "About Us", "Main menu"]
+  },
+  "directors": {
+    "intent": "RekonLifeSciences_Directors",
+    "message": "Please click below to know more.",
+    "buttons": ["Rakesh Agarwal", "Ridim Agarwal"],
+    "profiles": {
+      "Rakesh Agarwal": {"title": "Managing Director", "image": "https://rkeon.com/wp-content/uploads/2024/08/Mask-group-6.png", "bio_note": "Bio text captured verbatim by the bot; ask the client for approved copy before reuse."},
+      "Ridim Agarwal": {"title": "Director", "image": "https://rkeon.com/wp-content/uploads/2024/08/Mask-group-7.png", "bio_note": "Same note."}
+    },
+    "after_buttons": ["Products", "Contact Us", "About Us", "Feedback", "Main Menu"]
+  },
+  "feedback": {
+    "intent": "RekonLifeSciences_Feedback",
+    "message": "Please click here (Google reviews link for 'Optho LifeSciences Pvt. Ltd') to share your reviews or to provide your feedback.",
+    "buttons": ["Main Menu"]
+  },
+  "track_order": {
+    "intent": "RekonLifeSciences_TrackOrder",
+    "message": "Please click here to track your order.",
+    "link": "https://odrtrk.live"
+  },
+  "quirks_in_existing_bot": [
+    "Session breaks if buttons are clicked out of order: backend returned HTTP 500 / 'couldn't understand'.",
+    "Cataract card rendered 5 duplicate copies of CATLON in the UI.",
+    "Ocular Anesthetics button is non-functional.",
+    "Company named as both 'Rkeon Life Sciences' and 'Optho Life Sciences' in replies."
+  ]
+}
