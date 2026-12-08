@@ -358,7 +358,7 @@ export function createDialog(data = loadData()) {
 
     // "<another name> price", "<another name> drops": say we do not have it, never answer with our products.
     const strange = words(restFixed).some(isUnknown)
-    if (strange && productAspects.length && !group && !molecule && !refers && !(best && best.score >= MIN_SCORE)) return enter('product_unknown', { text, state })
+    if (strange && productAspects.length && formOnly && !molecule && !refers && !(best && best.score >= MIN_SCORE)) return enter('product_unknown', { text, state })
 
     // "Who makes these?" with no product in focus is a question about the company.
     if (!state.product && productAspects[0] === 'maker') return enter('about', { text, state })
@@ -374,6 +374,9 @@ export function createDialog(data = loadData()) {
     if (molecule) return browse(molecules.get(molecule).map((id) => byId.get(id)), { label: molecule[0].toUpperCase() + molecule.slice(1), template: T.browse_molecule, state, key: molecule })
     // A pending Find-a-product question takes any group word.
     if (group && (state.slot === 'concern' || !best || best.score < 2 || best.intent === 'products' || best.intent === 'find_product')) return browseGroup(group, state)
+
+    // "Can I buy a <thing we have never heard of>" is not a question about how to order.
+    if (best?.intent === 'how_to_buy' && strange && /\bbuy\b|\bsell\b/.test(restFixed)) return enter('product_unknown', { text, state })
 
     // 5. Company, shop and service topics. "Do you sell <something we have never heard of>" is not a range question.
     if (best?.intent === 'products' && tokenize(fixed, synonyms).some((w) => !utterances.vocab.has(w))) return enter('fallback', { text, state })
