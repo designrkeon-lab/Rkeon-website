@@ -8,8 +8,7 @@
     "start": "node src/index.mjs",
     "dev": "node --watch src/index.mjs",
     "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test",
-    "eval": "node eval/run.mjs",
-    "smoke": "node eval/smoke.mjs"
+    "eval": "node eval/run.mjs"
   },
   "dependencies": {
     "nodemailer": "^10.6.4"
