@@ -138,6 +138,9 @@
     { "intent": "about", "all": ["^about(?: us)?$|\\b(?:about|who are|what is|whats|who is) (?:you|us|r ?keon|the company|your company|this company)(?: life sciences)?$"] },
     { "intent": "address", "all": ["\\bwhere (?:are|r) you(?: located| based)?$"] },
     { "intent": "track_order", "all": ["\\b(?:where|wheres|track|status|kahan)\\b.*\\b(?:order|parcel|package)\\b|\\b(?:order|parcel|package)\\b.*\\b(?:status|kahan|not (?:yet )?(?:received|arrived|delivered|come))\\b"] },
+    { "intent": "how_to_buy", "all": ["^(?:how (?:to|can i|do i) (?:order|buy|place (?:an )?order)(?: online)?|(?:online )?order (?:kaise|kese) (?:karu|kare|karen|karein|hoga))$"] },
+    { "intent": "products", "all": ["^(?:what|which) products (?:do you (?:have|sell|make)|are there)$|^(?:show (?:me )?)?(?:your |all )?(?:products?|product range|product list)$"] },
+    { "intent": "hours", "all": ["\\b(?:office|business|working|opening) (?:timings?|hours)\\b"] },
     { "intent": "thanks", "all": ["^(?:ok(?:ay)? )?(?:thanks?|thank you|thankyou|thx|ty|dhanyavad|shukriya|great|cool|bye|goodbye)(?: (?:so much|a lot|bro|minerva|you))*$"] },
     { "intent": "out_of_scope", "all": ["\\bweather\\b|\\bcricket\\b|\\bfootball\\b|\\bmovies?\\b|\\bsongs?\\b|\\bjokes?\\b|\\brecipe\\b|\\bstock market\\b|\\bshare price\\b|\\bbitcoin\\b|\\belection\\b|\\bprime minister\\b|\\bpresident of\\b|\\bpython\\b|\\bjavascript\\b|\\bhomework\\b|\\bpoem\\b|\\bflight\\b|\\bhotel\\b|\\bpizza\\b"] },
     { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b"] }

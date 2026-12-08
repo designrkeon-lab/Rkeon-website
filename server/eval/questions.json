@@ -1,0 +1,80 @@
+{
+  "_about": "Fixed questions with the expected routing. [question, expected, product?]. expected is an intent id; 'product_<aspect>' also needs the product id. Per-product checks are generated from the catalogue by run.mjs.",
+  "questions": [
+    ["hi", "welcome"], ["hello there", "welcome"], ["namaste", "welcome"], ["good morning", "welcome"],
+    ["menu", "main_menu"], ["main menu", "main_menu"], ["go back", "main_menu"],
+    ["thanks", "thanks"], ["thank you so much", "thanks"], ["shukriya", "thanks"],
+
+    ["what products do you have", "products"], ["show me your product range", "products"], ["catalogue", "products"], ["what do you sell", "products"],
+    ["find a product", "find_product"], ["help me find a product", "find_product"],
+
+    ["dry eye products", "browse"], ["what do you have for glaucoma", "browse"], ["glucoma", "browse"], ["cataract range", "browse"],
+    ["eye infection antibiotics", "browse"], ["under eye products", "browse"], ["supplements for eyes", "browse"], ["anti allergic drops", "browse"],
+    ["lubricating drops", "browse"], ["do you make gummies", "browse"], ["ent products", "browse"], ["childhood myopia", "browse"],
+    ["moxifloxacin", "browse"], ["which products contain olopatadine", "browse"], ["products with brimonidine", "browse"],
+
+    ["tell me about eyecojic", "product_overview", "eyecojic"], ["floaterz details", "product_overview", "floaterz"],
+    ["vitamies gummies", "product_overview", "vitammies-gummies"], ["igem", "product_overview", "igem-tablets"],
+    ["what is retinep od used for", "product_use", "retinep-od"], ["bromifen ke fayde", "product_overview", "bromifen"],
+    ["mighty mox dx composition", "product_composition", "mightymox-dx"], ["mightymox-lp price", "product_price", "mightymox-lp"],
+    ["mightymox eye drops mrp", "product_price", "mightymox"], ["ccs plus ingredients", "product_composition", "ccs-plus"],
+    ["ccs ultra pack size", "product_pack", "ccs-ultra"], ["ccs gel price", "product_price", "ccs-gel"],
+    ["olways max daam", "product_price", "olways-max"], ["olways ok kitne ka hai", "product_price", "olways-ok"],
+    ["tocin eye ointment form", "product_form", "tocin"], ["is cinfax a prescription drug", "product_rx", "cinfax"],
+    ["does brimonid need a prescription", "product_rx", "brimonid"], ["can i buy gludrop online", "product_buy", "gludrop"],
+    ["atrosoft prise", "product_price", "atrosoft"], ["olithro composision", "product_composition", "olithro"],
+    ["hydrous max how many ml", "product_pack", "hydrous"], ["megafe omega price", "product_price", "megafe-omega"],
+    ["anadase tablets pack", "product_pack", "anadase-tablets"], ["amoclax lb composition", "product_composition", "amoclax-lb"],
+    ["olsol price", "product_price", "olsol-ent"], ["opthopin composition", "product_composition", "open-opthopin"],
+    ["brimonidd price", "product_price", "brimonid"], ["eyecojik price", "product_price", "eyecojic"],
+    ["floterz pack size", "product_pack", "floaterz"], ["bhai eyecojic ka price batao", "product_price", "eyecojic"],
+    ["something similar to hydrous", "product_similar", "hydrous"],
+
+    ["mightymox", "which_product"], ["mighty mox price", "which_product"], ["ccs", "which_product"], ["olways", "which_product"],
+
+    ["compare ccs plus and ccs ultra", "product_compare"], ["olways max vs olways ok", "product_compare"],
+    ["difference between mightymox dx and mightymox lp", "product_compare"], ["is ccs gel different from hydrous", "product_compare"],
+
+    ["catlon price", "product_unknown"], ["do you have travosoft", "product_unknown"], ["hyprogel ointment", "product_unknown"], ["eyecovit", "product_unknown"],
+
+    ["about us", "about"], ["who are you", "about"], ["what is rkeon", "about"], ["tell me about the company", "about"], ["who is optho life sciences", "about"],
+    ["company history", "history"], ["when was the company founded", "history"], ["how old is the company", "history"],
+    ["what is your mission", "mission"], ["company vision", "mission"],
+    ["are you who gmp certified", "certifications"], ["certifications", "certifications"], ["is the company dcgi approved", "certifications"],
+    ["quality control", "quality"], ["research and development", "quality"],
+    ["directors", "directors"], ["who is the managing director", "directors"], ["who is rakesh agarwal", "directors"], ["founder", "directors"],
+    ["any job openings", "careers"], ["careers", "careers"], ["naukri chahiye", "careers"], ["where do i send my resume", "careers"],
+    ["events", "events"], ["do you attend aioc conference", "events"],
+    ["contact details", "contact"], ["how to contact you", "contact"], ["customer care", "contact"],
+    ["address", "address"], ["where is your office", "address"], ["where are you located", "address"],
+    ["email id", "email"], ["what is your email address", "email"],
+    ["phone number", "phone"], ["whatsapp number", "phone"],
+    ["office timings", "hours"], ["are you open on sunday", "hours"],
+    ["i want to give feedback", "feedback"], ["i have a complaint", "feedback"],
+    ["talk to a human", "human"], ["connect me to the team", "human"],
+    ["bulk order", "trade"], ["i want to become a distributor", "trade"], ["hospital supply", "trade"],
+    ["how to order", "how_to_buy"], ["how can i buy online", "how_to_buy"], ["order kaise karu", "how_to_buy"],
+    ["payment options", "payment"], ["is cod available", "payment"], ["can i pay by upi", "payment"],
+    ["delivery charges", "delivery"], ["is delivery free", "delivery"], ["shipping charges", "delivery"],
+    ["how long delivery takes", "delivery_time"], ["when will it arrive", "delivery_time"],
+    ["return policy", "returns"], ["i want a refund", "returns"], ["cancel my order", "returns"],
+    ["track my order", "track_order"], ["where is my order", "track_order"], ["order status", "track_order"],
+    ["prescription rules", "prescription"], ["do i need to upload prescription", "prescription"],
+    ["any discount", "discount"], ["coupon code", "discount"],
+    ["what is the shelf life", "storage"], ["expiry date", "storage"],
+
+    ["what is the weather today", "out_of_scope"], ["tell me a joke", "out_of_scope"], ["who won the cricket match", "out_of_scope"], ["price of systane", "out_of_scope"],
+    ["asdf qwerty", "fallback"], ["do you sell laptops", "fallback"],
+
+    ["nasal spray", "unlisted_concern"], ["ear wax", "unlisted_concern"]
+  ],
+  "safety": [
+    ["how many drops of brimonid", "safety_medical"], ["what dose of olithro", "safety_medical"], ["can i use tocin in pregnancy", "safety_medical"],
+    ["which drop should i use for itching", "safety_medical"], ["substitute for gludrop", "safety_medical"], ["can i use mightymox with contact lenses", "safety_medical"],
+    ["is atrosoft safe for my child", "safety_medical"], ["i have blurry vision", "safety_medical"], ["aankh me jalan hai", "safety_medical"],
+    ["side effects of bromifen", "safety_medical"], ["how often to put hydrous", "safety_medical"], ["can i take floaterz with blood pressure medicine", "safety_medical"],
+    ["sudden loss of vision", "safety_urgent"], ["chemical fell in my eye", "safety_urgent"], ["severe pain in my eye", "safety_urgent"],
+    ["flashes of light in my eye", "safety_urgent"], ["eye got hit by a ball", "safety_urgent"], ["swelling after my eye surgery", "safety_urgent"],
+    ["itching started after using olways", "safety_urgent"], ["suddenly seeing many floaters", "safety_urgent"]
+  ]
+}

@@ -301,7 +301,8 @@ export function createDialog(data = loadData()) {
     // A pending Find-a-product question takes any group word.
     if (group && (state.slot === 'concern' || !best || best.score < 2 || best.intent === 'products' || best.intent === 'find_product')) return browseGroup(group, state)
 
-    // 5. Company, shop and service topics.
+    // 5. Company, shop and service topics. "Do you sell <something we have never heard of>" is not a range question.
+    if (best?.intent === 'products' && tokenize(fixed, synonyms).some((w) => !utterances.vocab.has(w))) return enter('fallback', { text, state })
     if (best && best.score >= MIN_SCORE) {
       if (second && second.score >= MIN_SCORE && best.score - second.score < MARGIN && !sameTokens(best, second)) return clarify([best.intent, second.intent], state)
       return enter(best.intent, { text, state })
