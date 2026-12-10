@@ -215,3 +215,18 @@ test('"what are all the products" lists every product, grouped, linked and count
   assert.equal(say('which are otc products').state.intent, 'browse')
   assert.equal(say('list of rx products').state.intent, 'browse')
 })
+
+test('buying facts come only from commerce.json; a missing fact gets the honest reply', () => {
+  const commerce = data.commerce.fields
+  for (const [k, v] of Object.entries(commerce)) if (v) assert.match(v.source, /^src\/[\w/.-]+:\d/, `${k} cites a file and line`)
+  const rx = press('product:mightymox-dx')
+  const d = say('how many days does it take for delivery of a product', rx.state)
+  assert.equal(d.state.intent, 'delivery_time')
+  assert.match(allText(d), /cannot promise a delivery time/)
+  assert.match(allText(d), /PIN code/)
+  assert.match(allText(d), /prescription/)
+  assert.ok(d.buttons.some((b) => b.value === 'contact'))
+  // Once the store states a time, the same question uses it.
+  const stated = createDialog({ ...loadData(), commerce: { fields: { ...commerce, delivery_time: { text: 'Orders arrive in 3 to 5 working days.', source: 'test' } } } })
+  assert.match(stated.respond({ text: 'how many days does delivery take' }).messages[0].text, /3 to 5 working days/)
+})

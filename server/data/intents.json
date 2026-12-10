@@ -129,7 +129,8 @@
     "all_line": "• {name} · {form} · {rxShort}",
     "all_more": "Tap a category below for the rest, or see everything on the [Products page](/products).",
     "all_end": "See them all on the [Products page](/products).",
-    "repeat": "As mentioned, {line}"
+    "repeat": "As mentioned, {line}",
+    "not_stated": "The website does not state this yet."
   },
   "aspects": [
     { "id": "rx", "pattern": "\\bprescriptions?\\b|\\brx\\b|\\botc\\b|\\bover the counter\\b|\\bwithout (?:a )?(?:doctor|prescription)\\b|\\bneed (?:a )?doctors? (?:note|slip)\\b" },
@@ -167,6 +168,8 @@
     { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b|\\balphagan\\b|\\blumigan\\b|\\bxalatan\\b|\\btravatan\\b|\\bvigamox\\b|\\bmoxicip\\b|\\bzymar\\b|\\bnevanac\\b|\\bpatanol\\b|\\bpataday\\b|\\btobrex\\b|\\btobradex\\b|\\bpred forte\\b|\\blotemax\\b|\\bacular\\b|\\brestasis\\b|\\boptive\\b|\\bgenteal\\b|\\bhylo\\b|\\btears naturale\\b|\\baugmentin\\b|\\bazithral\\b|\\bcalpol\\b|\\bsaridon\\b|\\bvolini\\b|\\bdigene\\b|\\bvicks\\b|\\blenskart\\b|\\binsulin\\b"] }
   ],
   "topic_rules": [
+    {"intent":"samples","pattern":"\\bsamples?\\b"},
+    {"intent":"publications","pattern":"\\bmagazines?\\b|\\bstudy material\\w*|\\bblogs?\\b|\\bliterature\\b|\\bresearch papers?\\b|\\barticles?\\b"},
     {"intent":"price_status","pattern":"\\bcheap\\w*|\\bcost(?:liest|ly)\\b|\\bexpensive\\b|\\bbest value\\b|\\baffordable\\b|\\b(?:under|below|less than|within) (?:rs\\.? ?|₹ ?)?\\d+|\\b(?:price|rate|mrp) ?(?:list|contract|card)s?\\b|\\b(?:prices?|rates?|mrps?) (?:of|for) (?:all|every|your)\\b|\\ball (?:prices|rates|mrps)\\b"},
     {"intent":"products","pattern":"\\bhow many (?:products|items|medicines)\\b|\\b(?:all|total|full|entire|complete|whole|saare?|sabhi|sare) (?:the |your |of your |of the )?(?:products|items|medicines|range|catalogue|catalog|product list)\\b|\\bwhat (?:are )?all (?:the )?(?:products|items|medicines)\\b|\\bproducts? catalog(?:ue)?\\b|\\bwhat all (?:do |does )?(?:you|u|rkeon)\\b.*\\b(?:sell|have|make|offer)\\b|\\bshow (?:me )?everything\\b|\\bcomplete list\\b|\\bfull list\\b"},
     {"intent":"returns","pattern":"\\brefund\\w*|\\bmoney back\\b|\\bdamaged\\b|\\bdefective\\b|\\bpaise? wapas\\b|\\b(?:replace|exchange) (?:it|the|my|this)\\b"},
@@ -311,6 +314,21 @@
       "utterances": ["careers", "career", "job", "jobs", "vacancy", "vacancies", "hiring", "openings", "apply for job", "work with you", "internship", "resume", "cv", "recruitment", "hr"],
       "source": "catalog.careerTracks; catalog.company.hrEmail"
     },
+    "samples": {
+      "replies": ["The website does not state a samples policy yet. Our trade team can help: use the Contact option and say which products you are asking about."],
+      "repeat": "As mentioned, samples go through our trade team.",
+      "buttons": ["contact", "trade", "main_menu"],
+      "handoff": { "category": "trade", "reason": "Samples request: {text}" },
+      "utterances": ["samples", "free samples", "physician samples", "sample pack"],
+      "source": "commerce.json (samples: not stated)"
+    },
+    "publications": {
+      "replies": ["The site has [Magazine](/magazine), [Study Material](/study-material) and [Blogs](/blogs) pages. Each currently says its content is coming soon."],
+      "repeat": "As mentioned, the Magazine, Study Material and Blogs pages say content is coming soon.",
+      "buttons": ["events", "about", "main_menu"],
+      "utterances": ["magazine", "study material", "blogs", "blog", "articles", "cme resources", "literature"],
+      "source": "src/pages/MagazinePage.tsx:10; src/pages/StudyMaterialPage.tsx:10; src/pages/BlogsPage.tsx:10"
+    },
     "events": {
       "replies": ["For events, conferences, seminars or exhibitions, see our past highlights on the [Events page](/events)."],
       "repeat": "As mentioned, see the [Events page](/events).",
@@ -369,57 +387,63 @@
       "source": "intents.human"
     },
     "trade": {
-      "replies": ["For wholesale, bulk or large-quantity purchases, including clinic, hospital, medical store or stockist enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}."],
+      "replies": ["For wholesale, bulk, distributor, stockist, export, hospital or clinic supply and partnership enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}. The website does not state a minimum order, distributor terms or export markets yet."],
       "repeat": "As mentioned, bulk and stockist enquiries go to {company.generalEmail}.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "trade", "reason": "Trade enquiry: {text}" },
       "utterances": ["bulk order", "bulk", "wholesale", "distributor", "distributorship", "stockist", "dealership", "franchise", "hospital supply", "institutional", "partner with you", "pcd"],
-      "source": "catalog.company.generalEmail"
+      "source": "catalog.company.generalEmail; commerce.json (minimum_order, export: not stated)"
     },
     "how_to_buy": {
-      "replies": ["To order on the website, go to the [shop page](/shop): add items to your bag, choose **Proceed to Checkout**, then give your name, mobile number, PIN code and address and pick a payment method. Prescription items need a valid prescription. I cannot place or confirm orders from this chat."],
+      "replies": ["How to order on the website.\n{commerce.ordering} {commerce.rx_dispatch} I cannot place or confirm orders from this chat."],
       "repeat": "As mentioned, add to your bag on the [shop page](/shop) and proceed to checkout.",
       "buttons": ["payment", "delivery", "prescription"],
       "utterances": ["how to buy", "how to order", "how can i order", "place an order", "order online", "checkout", "buy online", "where to buy", "purchase", "buy", "cart", "bag", "online order"],
-      "source": "src/components/CartDrawer.tsx"
+      "source": "commerce.json (ordering, rx_dispatch)"
     },
     "payment": {
-      "replies": ["The checkout offers **Cash on Delivery (COD)** or **UPI / Card Prepaid**. For prepaid, the site says the payment link is verified before dispatch."],
+      "replies": ["{commerce.payment_methods}"],
       "repeat": "As mentioned, COD or UPI / Card prepaid.",
       "buttons": ["how_to_buy", "delivery", "main_menu"],
       "utterances": ["payment", "payment options", "pay", "cod", "cash on delivery", "upi", "card payment", "net banking", "gpay", "paytm"],
-      "source": "src/components/CartDrawer.tsx"
+      "source": "commerce.json (payment_methods)"
     },
     "delivery": {
-      "replies": ["Shipping and delivery charges: the site offers pan-India delivery. Your bag shows any delivery charge before you check out. It does not state delivery times."],
-      "repeat": "As mentioned, the bag shows any delivery charge before checkout.",
+      "replies": ["Shipping and delivery charges.\n{commerce.delivery_area} {commerce.delivery_charges} The website does not state delivery times, so I cannot promise one."],
+      "repeat": "As mentioned, delivery is pan-India and the bag shows any charge before checkout.",
       "buttons": ["how_to_buy", "payment", "contact"],
       "utterances": ["delivery", "delivery charges", "shipping", "shipping charges", "free delivery", "do you deliver", "deliver to my city", "pan india", "courier"],
-      "source": "catalog.checkout; src/pages/ShopPage.tsx (Pan-India Delivery)"
+      "source": "commerce.json (delivery_area, delivery_charges)"
     },
     "delivery_time": {
-      "replies": ["The website does not state delivery times, so I cannot promise one. Please ask our team."],
+      "commerce": "delivery_time",
+      "stated": ["{commerce.delivery_time}\n• {commerce.delivery_area}\n• {commerce.rx_dispatch}"],
+      "replies": ["I cannot promise a delivery time: the website does not state one yet. What the site does state:\n• {commerce.delivery_area}\n• {commerce.checkout_details}\n• {commerce.rx_dispatch}\nFor an estimate for your PIN code, contact our team. To order, use the [shop page](/shop)."],
       "repeat": "As mentioned, no delivery time is stated on the site.",
-      "buttons": ["delivery", "contact", "main_menu"],
+      "buttons": ["contact", "how_to_buy", "delivery"],
       "handoff": { "category": "order", "reason": "Delivery time question: {text}" },
       "utterances": ["delivery time", "how long delivery", "how many days delivery", "when will it arrive", "when will i get it", "dispatch time", "same day delivery", "parcel reach", "many days", "kab aayega", "kitne din"],
-      "source": "intents.delivery_time"
+      "source": "commerce.json (delivery_time: not stated; delivery_area, checkout_details, rx_dispatch)"
     },
     "returns": {
-      "replies": ["The website does not state a return, refund, replacement or cancellation policy. Please ask our team."],
+      "commerce": "returns",
+      "stated": ["{commerce.returns}"],
+      "replies": ["The website does not state a return, refund, replacement or cancellation policy yet. If a product arrived damaged, leaking, expired or wrong, please tell our team through the Contact option with your order reference."],
       "repeat": "As mentioned, no return policy is published; the team can help.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "order", "reason": "Return or refund question: {text}" },
       "utterances": ["return", "returns", "return policy", "refund", "cancel", "cancel order", "cancellation", "exchange", "replacement"],
-      "source": "intents.returns"
+      "source": "commerce.json (returns: not stated)"
     },
     "track_order": {
-      "replies": ["I cannot look up or track orders from this chat. Please contact our team with your order reference."],
+      "commerce": "tracking",
+      "stated": ["{commerce.tracking}"],
+      "replies": ["I cannot look up or track orders from this chat, and the website does not state a tracking page yet. Please contact our team with your order reference."],
       "repeat": "As mentioned, tracking goes through our team: send your order reference.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "order", "reason": "Order tracking: {text}" },
       "utterances": ["track order", "track my order", "order status", "where is my order", "tracking", "tracking id", "order not received", "my order", "order kahan hai"],
-      "source": "intents.track_order"
+      "source": "commerce.json (tracking: not stated)"
     },
     "prescription": {
       "replies": ["Some products are prescription (Rx) medicines. For those the site asks you to upload a valid doctor's prescription (PDF or image, max 5 MB), and says “Valid physician prescription verification applies prior to dispatch.”"],

@@ -10,7 +10,13 @@ import { safetyLevel } from './safety.mjs'
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
 const read = (name) => JSON.parse(readFileSync(join(DATA, name), 'utf8'))
-export const loadData = () => ({ intents: read('intents.json'), catalog: read('catalog.json'), tina: read('tina_flow_map.json'), pricing: read('pricing.json') })
+export const loadData = () => ({
+  intents: read('intents.json'),
+  catalog: read('catalog.json'),
+  tina: read('tina_flow_map.json'),
+  pricing: read('pricing.json'),
+  commerce: read('commerce.json'),
+})
 
 // Every product mention in reply text links to this path plus the product id. Change it here.
 export const PRODUCT_PATH = '/shop/'
@@ -35,7 +41,7 @@ const NEXT = { overview: ['use', 'buy', 'similar'], use: ['composition', 'price'
 const NOT_MOLECULE = new Set(['sodium', 'acid', 'complex', 'solution', 'sterile', 'ophthalmic', 'vitamin', 'essential', 'balanced', 'fatty', 'softgels', 'preservative', 'suspension', 'ointment', 'vegetarian', 'minerals', 'antioxidants', 'hydrochloride', 'sulphate', 'maleate', 'tartrate', 'phosphate', 'anhydrous', 'equivalent', 'specialty', 'acetate'])
 
 export function createDialog(data = loadData()) {
-  const { intents: spec, catalog, tina, pricing = { showPrice: false, showMrp: false, overrides: {} } } = data
+  const { intents: spec, catalog, tina, pricing = { showPrice: false, showMrp: false, overrides: {} }, commerce = { fields: {} } } = data
   const { intents, groups, templates: T, synonyms = {}, buttons: labels = {} } = spec
   const entities = buildEntities(catalog, spec, tina)
   const { byId } = entities
@@ -88,7 +94,8 @@ export function createDialog(data = loadData()) {
     accreditations: () => catalog.company.accreditations.join(', '),
   }
   const fill = (text) =>
-    text.replace(/\{(company)\.(\w+)\}|\{(\w+)\}/g, (m, scope, field, list) => {
+    text.replace(/\{(company|commerce)\.(\w+)\}|\{(\w+)\}/g, (m, scope, field, list) => {
+      if (scope === 'commerce') return commerce.fields[field]?.text ?? T.not_stated
       if (scope) return String(catalog[scope][field])
       return lists[list] ? lists[list]() : m
     })
@@ -157,7 +164,9 @@ export function createDialog(data = loadData()) {
   function enter(id, { text = '', state = {}, key = '' } = {}) {
     const intent = has(intents, id) ? intents[id] : intents.fallback
     const intentId = has(intents, id) ? id : 'fallback'
-    const replies = intent.replies.map((r) => ({ text: fill(r), source: intent.source ?? `intents.${intentId}` }))
+    // Buying topics: the stated reply once commerce.json has the fact, the honest one until then.
+    const stated = intent.commerce && commerce.fields[intent.commerce]
+    const replies = (stated ? intent.stated : intent.replies).map((r) => ({ text: fill(r), source: stated ? `commerce.json (${commerce.fields[intent.commerce].source})` : intent.source ?? `intents.${intentId}` }))
     const out = {
       messages: replies,
       buttons: (intent.buttons ?? []).map(toButton),

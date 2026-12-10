@@ -1,0 +1,37 @@
+{
+  "_about": "Buying and delivery facts for Minerva, in one place so they can change when the new store goes live. Each field is either { text, source } quoting what the website states (source = file and line) or null. A null field makes Minerva say the website does not state it yet and offer Contact. Never guess a value. Money figures stay out: delivery charges and prices are not final.",
+  "fields": {
+    "ordering": {
+      "text": "On the [shop page](/shop) you add products to your bag, choose **Proceed to Checkout**, then give your name, mobile number, complete delivery address and 6-digit PIN code and pick a payment method.",
+      "source": "src/components/CartDrawer.tsx:257-331"
+    },
+    "delivery_area": {
+      "text": "The site offers pan-India delivery.",
+      "source": "src/components/CartDrawer.tsx:177"
+    },
+    "delivery_charges": {
+      "text": "Your bag shows the delivery charge, if any, before you confirm; larger orders get free delivery.",
+      "source": "src/components/CartDrawer.tsx:174-186, 360"
+    },
+    "checkout_details": {
+      "text": "At checkout you give your delivery address and a 6-digit PIN code.",
+      "source": "src/components/CartDrawer.tsx:282-304"
+    },
+    "rx_dispatch": {
+      "text": "If your bag has prescription (Rx) items, the site says a valid prescription is verified before dispatch.",
+      "source": "src/components/CartDrawer.tsx:191-195"
+    },
+    "payment_methods": {
+      "text": "The checkout offers **Cash on Delivery (COD)** or **UPI / Card Prepaid**. For prepaid, the site says the payment link is verified before dispatch.",
+      "source": "src/components/CartDrawer.tsx:139, 320, 331"
+    },
+    "delivery_time": null,
+    "returns": null,
+    "tracking": null,
+    "minimum_order": null,
+    "delivery_exclusions": null,
+    "samples": null,
+    "export": null,
+    "store_url": null
+  }
+}
