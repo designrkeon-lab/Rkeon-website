@@ -9,6 +9,8 @@ const SYMPTOM =
 const USED = '(?:using|used|use|applying|applied|apply|putting|put|taking|took|instill\\w*|lagan\\w*|lagaya|lagane|dalne|dala|daalne|lene|liya)'
 
 const URGENT = [
+  `\\b(?:cant|cannot|can not|unable to|difficulty|trouble|hard to|struggling to) (?:breathe|breath|breathing|swallow\\w*)\\b|\\bshort(?:ness)? of breath\\b|\\bbreathless\\w*\\b|\\bsaa?ns\\b.*\\b(?:nahi|nahin|problem|takleef|ruk\\w*|phool\\w*)\\b`,
+  `\\b(?:throat|lips?|tongue|face)\\b.*\\b(?:swell\\w*|swollen|sujan|tight\\w*|closing)\\b|\\b(?:swell\\w*|swollen|sujan)\\b.*\\b(?:throat|lips?|tongue|face)\\b`,
   `\\b(?:eye|eyes|aankh\\w*)\\b.*\\b(?:pain\\w*|dard|ache)\\b.*\\b(?:vomit\\w*|nausea|ulti|headache|halos?)\\b|\\b(?:vomit\\w*|nausea|ulti)\\b.*\\b(?:eye|eyes|aankh\\w*)\\b.*\\b(?:pain\\w*|dard)\\b`,
   `\\b(?:cement|plaster|sand|sanitizer|sanitiser|spirit|petrol|kerosene|thinner|paint)\\b.*\\b(?:in|into|went|fell|splash\\w*|gaya|gir\\w*)\\b.*\\b(?:my |the )?(?:eye|eyes|aankh\\w*)\\b`,
   // sudden loss of vision
