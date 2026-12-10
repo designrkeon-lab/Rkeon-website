@@ -238,7 +238,7 @@ else {
     )
   const vague = tunable.filter((t) => t.result.vague)
   console.log(`\nvague flags (${vague.length})`)
-  for (const t of vague.slice(0, 20)) console.log(`  "${t.item.q}" -> ${t.result.got}: ${plain(t.first).slice(0, 80).replace(/\n/g, ' ')}`)
+  for (const t of vague.slice(0, Number(process.env.VAGUE || 20))) console.log(`  "${t.item.q}" -> ${t.result.got}: ${plain(t.first).slice(0, 80).replace(/\n/g, ' ')}`)
 }
 
 const met = (s, bar) =>

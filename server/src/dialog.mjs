@@ -386,7 +386,7 @@ export function createDialog(data = loadData()) {
     // "Which are OTC?", "prescription products": a list, unless it asks about the product in focus.
     const rxGroup = findGroup(text)
     const listWord = /\b(?:products?|items|medicines|list|which|all|range|show)\b/.test(bare)
-    const needWord = /\b(?:need|needs|needed|require|required|necessary|zaruri|chahiye)\b/.test(bare)
+    const needWord = /\b(?:need|needs|needed|require|required|necessary|zaruri|chahiye|milega|milegi|milta|milti|get|available)\b/.test(bare)
     if (RX_GROUPS.has(rxGroup) && !pronounRe.test(fixed) && (listWord || (!state.product && !needWord)))
       return browseGroup(rxGroup, state)
 
@@ -429,7 +429,9 @@ export function createDialog(data = loadData()) {
       return out
     }
 
-    // 4. Browsing by molecule, concern, category or form.
+    // 4. Browsing by molecule, concern, category or form. What a molecule treats is a medical question: the
+    // site only lists products, so it goes to the doctor (with the product list as information).
+    if (molecule && asked.includes('use') && !found.length) return safety('medical', text, state, [])
     if (molecule) return browse(molecules.get(molecule).map((id) => byId.get(id)), { label: molecule[0].toUpperCase() + molecule.slice(1), template: T.browse_molecule, state, key: molecule })
     // A pending Find-a-product question takes any group word.
     if (group && (state.slot === 'concern' || !best || best.score < 2 || best.intent === 'products' || best.intent === 'find_product')) return browseGroup(group, state)

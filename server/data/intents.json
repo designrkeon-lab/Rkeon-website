@@ -133,7 +133,7 @@
     "not_stated": "The website does not state this yet."
   },
   "aspects": [
-    { "id": "rx", "pattern": "\\bprescriptions?\\b|\\brx\\b|\\botc\\b|\\bover the counter\\b|\\bwithout (?:a )?(?:doctor|prescription)\\b|\\bneed (?:a )?doctors? (?:note|slip)\\b" },
+    { "id": "rx", "pattern": "\\bprescriptions?\\b|\\brx\\b|\\botc\\b|\\bover the counter\\b|\\bwithout (?:a )?(?:doctor|prescription)\\b|\\bneed (?:a )?doctors? (?:note|slip)\\b|\\bneeds? (?:a |to see a )?doctor\\b" },
     { "id": "maker", "pattern": "\\bwho (?:makes|made|manufactures|produces)\\b|\\bmanufactur(?:er|ed by|es it)\\b|\\bmade by\\b|\\b(?:which|what|kis|kaunsi|konsi) company\\b|\\bcompany name\\b|\\bkaun banata\\b" },
     { "id": "similar", "pattern": "\\bsimilar\\b|\\brelated\\b|\\bsame (?:category|type|kind|range)\\b|\\b(?:more|something|others?) like (?:this|it|that)\\b|\\bother (?:options?|products?|ones?) (?:like|in)\\b|\\b(?:products?|something|anything|others?|ones?) like\\b" },
     { "id": "price", "pattern": "\\bpric(?:e|es|ing)\\b|\\bcosts?\\b|\\bmrp\\b|\\brates?\\b|\\bhow much\\b|\\bkitne (?:ka|ki|ke|rupees|rs|me)\\b|\\bkitna (?:ka|hai|h|padega)\\b|\\brupees\\b|\\brs\\b|\\bamount\\b" },
@@ -148,6 +148,14 @@
   "pronouns": "\\b(?:it|its|this|that|these|iska|iski|isme|uska|uski|ye|yeh|woh)\\b|\\b(?:this|that) (?:one|drop|drops|product|medicine|gel|tablet|ointment)\\b",
   "other_one": "\\bother one\\b|\\bthe other\\b|\\bdusra\\b|\\bprevious one\\b|\\bfirst one\\b",
   "rules": [
+    {"intent":"returns","all":["\\b(?:bottle|seal|packaging|package|parcel|box|cap|tube|strip)\\b.*\\b(?:leaking|leaked|broken|damaged|torn|opened|missing|tampered)\\b"]},
+    {"intent":"trade","all":["\\b(?:mr|medical representative)\\b.*\\b(?:visit|my area|meet|aayega|milne|call on)\\b"]},
+    {"intent":"returns","all":["\\b(?:received|got|delivered|came|arrived|sent|bheja|mila)\\b.*\\b(?:expired|damaged|broken|leaking|leaked|wrong|torn|opened)\\b|\\b(?:expired|damaged|broken|leaking|leaked|wrong|torn|opened)\\b.*\\b(?:received|delivered|came|arrived|product|item|bottle|packaging|package|seal|parcel)\\b|\\b(?:ordered|bought) (?:the |a )?wrong\\b|\\bby mistake\\b"]},
+    {"intent":"feedback","all":["\\bfake\\b|\\bcounterfeit\\b|\\bduplicate product\\b|\\brude\\b|\\buseless\\b|\\breport (?:a |an )?(?:bad |faulty |defective )?(?:product|problem|side effect)\\b|\\bbad product\\b"]},
+    {"intent":"trade","all":["\\bquotations?\\b|\\b\\d{2,} (?:bottles|units|pieces|strips|boxes|vials|packs|tubes|cartons)\\b"]},
+    {"intent":"storage","all":["\\bshelf life\\b|\\bexpiry date\\b|\\bstorage\\b|\\bhow (?:to|should i|do i|do you) (?:store|keep)\\b"]},
+    {"intent":"how_to_buy","all":["\\border (?:by|over|on|through|via) (?:phone|call|whatsapp|email|mail)\\b"]},
+    {"intent":"human","all":["\\bcharged (?:twice|two times|double)\\b|\\bdouble charged\\b|\\bwithout (?:an? |any )?invoice\\b"]},
     { "intent": "welcome", "all": ["^(?:hi+|hello+|hey+|hii+|namaste|namaskar|good (?:morning|afternoon|evening)|start|yo)(?: there| minerva| bro)?$"] },
     { "intent": "main_menu", "all": ["^(?:(?:show|take|open|go)(?: me)?(?: to)?(?: the)? )?(?:main )?menu$|^(?:go )?back(?: to (?:the )?(?:start|menu|main menu))?$|^options$|^help$|^start again$"] },
     { "intent": "about", "all": ["^about(?: us)?$|\\b(?:about|who are|what is|whats|who is) (?:you|us|r ?keon|the company|your company|this company)(?: life sciences)?$"] },
@@ -168,29 +176,32 @@
     { "intent": "out_of_scope", "all": ["\\bcipla\\b|\\bsun pharma\\b|\\ballergan\\b|\\bentod\\b|\\balcon\\b|\\bajanta\\b|\\bfdc\\b|\\bmicro labs\\b|\\bintas\\b|\\blupin\\b|\\brefresh tears\\b|\\bsystane\\b|\\bmoisol\\b|\\bciplox\\b|\\brefresh liquigel\\b|\\botrivin\\b|\\bcrocin\\b|\\bdolo\\b|\\bcombiflam\\b|\\balphagan\\b|\\blumigan\\b|\\bxalatan\\b|\\btravatan\\b|\\bvigamox\\b|\\bmoxicip\\b|\\bzymar\\b|\\bnevanac\\b|\\bpatanol\\b|\\bpataday\\b|\\btobrex\\b|\\btobradex\\b|\\bpred forte\\b|\\blotemax\\b|\\bacular\\b|\\brestasis\\b|\\boptive\\b|\\bgenteal\\b|\\bhylo\\b|\\btears naturale\\b|\\baugmentin\\b|\\bazithral\\b|\\bcalpol\\b|\\bsaridon\\b|\\bvolini\\b|\\bdigene\\b|\\bvicks\\b|\\blenskart\\b|\\binsulin\\b"] }
   ],
   "topic_rules": [
+    {"intent":"address","pattern":"^(?!.*\\b(?:since when|how long|kab se|since)\\b).*(?:\\b(?:are|r) (?:you|u) (?:based|located)\\b|\\b(?:are|r) (?:you|u) (?:in|from) (?!(?:this|the|business|pharma|industry|market|line|a)\\b)\\w+)"},
+    {"intent":"contact","pattern":"^(?!.*\\b(?:email|mail)\\b).*\\b(?:media|press|journalists?|customer support)\\b"},
+    {"intent":"events","pattern":"\\bnews\\b|\\bpress releases?\\b"},
     {"intent":"samples","pattern":"\\bsamples?\\b"},
-    {"intent":"publications","pattern":"\\bmagazines?\\b|\\bstudy material\\w*|\\bblogs?\\b|\\bliterature\\b|\\bresearch papers?\\b|\\barticles?\\b"},
+    {"intent":"publications","pattern":"\\bmagazines?\\b|\\bstudy material\\w*|\\bblogs?\\b|\\bliterature\\b|\\bresearch papers?\\b|\\barticles?\\b|\\bdetailing\\b|\\bvisual aids?\\b|\\bbrochures?\\b"},
     {"intent":"price_status","pattern":"\\bcheap\\w*|\\bcost(?:liest|ly)\\b|\\bexpensive\\b|\\bbest value\\b|\\baffordable\\b|\\b(?:under|below|less than|within) (?:rs\\.? ?|₹ ?)?\\d+|\\b(?:price|rate|mrp) ?(?:list|contract|card)s?\\b|\\b(?:prices?|rates?|mrps?) (?:of|for) (?:all|every|your)\\b|\\ball (?:prices|rates|mrps)\\b"},
     {"intent":"products","pattern":"\\bhow many (?:products|items|medicines)\\b|\\b(?:all|total|full|entire|complete|whole|saare?|sabhi|sare) (?:the |your |of your |of the )?(?:products|items|medicines|range|catalogue|catalog|product list)\\b|\\bwhat (?:are )?all (?:the )?(?:products|items|medicines)\\b|\\bproducts? catalog(?:ue)?\\b|\\bwhat all (?:do |does )?(?:you|u|rkeon)\\b.*\\b(?:sell|have|make|offer)\\b|\\bshow (?:me )?everything\\b|\\bcomplete list\\b|\\bfull list\\b"},
     {"intent":"returns","pattern":"\\brefund\\w*|\\bmoney back\\b|\\bdamaged\\b|\\bdefective\\b|\\bpaise? wapas\\b|\\b(?:replace|exchange) (?:it|the|my|this)\\b"},
-    {"intent":"track_order","pattern":"\\b(?:shipment|parcel|package|order)\\b.*\\b(?:status|dispatched|shipped)\\b|\\bshipment\\b|\\border (?:update|tracking)\\b"},
-    {"intent":"delivery_time","pattern":"\\b(?:parcel|order|delivery)\\b.*\\bkab\\b|\\bkab\\b.*\\b(?:milega|aayega|pahunchega|aaega)\\b|\\btime of arrival\\b|\\bhow soon\\b|\\beta\\b|\\bwhen will\\b.*\\b(?:order|parcel|package)\\b.*\\b(?:reach|arrive|come)"},
+    {"intent":"track_order","pattern":"\\b(?:shipment|parcel|package|order)\\b.*\\b(?:status|dispatched|shipped)\\b|\\bshipment\\b|\\border (?:update|tracking)\\b|\\bno confirmation\\b|\\bpaid but\\b|\\bsee my order\\b"},
+    {"intent":"delivery_time","pattern":"\\b(?:parcel|order|delivery)\\b.*\\bkab\\b|\\bkab\\b.*\\b(?:milega|aayega|pahunchega|aaega)\\b|\\btime of arrival\\b|\\bhow soon\\b|\\beta\\b|\\bwhen will\\b.*\\b(?:order|parcel|package)\\b.*\\b(?:reach|arrive|come)|\\b(?:slow|late|delayed?)\\b.*\\bdeliver\\w*|\\bdeliver\\w*\\b.*\\b(?:slow|late|delayed?)\\b"},
     {"intent":"delivery","pattern":"\\bpahunch\\w*\\b.*\\bcharges?\\b|\\b(?:shipping|delivery|courier) (?:fee|cost|charge)s?\\b|\\b(?:do|can) (?:you|u) (?:ship|deliver) (?:to|in|at)\\b"},
     {"intent":"discount","pattern":"\\bdiscounts?\\b|\\bdeals?\\b|\\bpromotions?\\b|\\bschemes?\\b|\\bsasta\\b|\\bcoupons?\\b"},
-    {"intent":"trade","pattern":"\\b(?:large|bulk) quantit\\w*|\\bmedical (?:store|shop)\\b|\\bfor (?:our|my) (?:clinic|hospital|shop|store|pharmacy)\\b|\\bprocure\\w*|\\bpharmacy owner\\b|\\bchemist\\b|\\bstock for (?:my|our)\\b|\\bwholesaler?\\b|\\bdistributor\\b|\\bstockist\\b"},
-    {"intent":"careers","pattern":"\\bemploy(?:ment|ed)\\b|\\bmedical representative\\b|\\bnaukri\\b|\\b(?:job|any|current) openings?\\b|\\bopening for\\b|\\bvacanc\\w*|\\bfreshers?\\b|\\binternships?\\b"},
-    {"intent":"human","pattern":"\\bnot (?:a |to a )?(?:bot|robot|machine)\\b|\\bse baat (?:karni|karna|karwa)\\w*|\\b(?:real |actual )?(?:insaan|aadmi|executive|representative)\\b|\\bare (?:you|u) (?:a )?(?:real |actual )?(?:human|person|bot|robot)\\b|\\b(?:chat|talk|speak|connect) (?:with|to) (?:someone|somebody)\\b"},
+    {"intent":"trade","pattern":"\\b(?:large|bulk) quantit\\w*|\\bmedical (?:store|shop)\\b|\\bfor (?:our|my) (?:clinic|hospital|shop|store|pharmacy)\\b|\\bprocure\\w*|\\bpharmacy owner\\b|\\bchemist\\b|\\bstock for (?:my|our)\\b|\\bwholesaler?\\b|\\bdistributor\\b|\\bstockist\\b|\\bmargins?\\b|\\bretailers?\\b|\\bc ?& ?f\\b|\\bcarrying and forwarding\\b|\\bexport\\w*|\\btrade\\b|\\binstitutional\\b|\\btenders?\\b|\\bsuppl(?:y|ies|ier)\\b|\\bpartner\\w*|\\bcredit\\b|\\bpayment terms\\b|\\b(?:mr|medical representative)\\b.*\\b(?:my area|visit|meet|clinic|shop|aayega)\\b"},
+    {"intent":"careers","pattern":"\\bemploy(?:ment|ed)\\b|\\bmedical representative\\b|\\bnaukri\\b|\\b(?:job|any|current) openings?\\b|\\bopening for\\b|\\bvacanc\\w*|\\bfreshers?\\b|\\binternships?\\b|\\bhr\\b|\\binterviews?\\b|\\bwalk ?in\\b|\\bjobs?\\b|\\bhire\\b|\\bhiring\\b|\\broles?\\b|\\bresumes?\\b|\\bcv\\b"},
+    {"intent":"human","pattern":"\\bnot (?:a |to a )?(?:bot|robot|machine)\\b|\\bse baat (?:karni|karna|karwa)\\w*|\\b(?:real |actual )?(?:insaan|aadmi|executive|representative)\\b|\\bare (?:you|u) (?:a )?(?:real |actual )?(?:human|person|bot|robot)\\b|\\b(?:chat|talk|speak|connect) (?:with|to) (?:someone|somebody)\\b|\\b(?:nobody|no one|noone)\\b.*\\b(?:answers?|replies|responds?|picks?|calls?)\\b|\\bhindi\\b.*\\b(?:person|speaking|speaker|staff|executive)\\b|\\b(?:speak|speaks|speaking) hindi\\b"},
     {"intent":"feedback","pattern":"\\b(?:bad|poor|worst|terrible) (?:service|experience)\\b|\\bservice (?:was|is) (?:bad|poor|terrible)\\b|\\bunhappy\\b|\\bnot happy\\b|\\bshikayat\\b|\\bdisappointed\\b|\\bcomplain\\w*"},
     {"intent":"phone","pattern":"\\bnumber\\b.*\\b(?:ring|call|dial)\\b|\\bhelpline\\b|\\bcustomer care\\b.*\\bnumber\\b"},
     {"intent":"hours","pattern":"\\b(?:till|until|from) what time\\b|\\bwhat time\\b.*\\b(?:available|open|close|shut)\\w*|\\bopen rehta\\b|\\b(?:saturday|sunday)\\b|\\bwhen (?:do|does|are) (?:you|u|your office|the office)\\b.*\\b(?:open|close|shut)|\\b(?:what|which) days\\b.*\\b(?:work|open)\\w*"},
     {"intent":"contact","pattern":"\\bwrite to (?:you|u)\\b|\\bget hold of\\b|\\bget in touch\\b"},
-    {"intent":"certifications","pattern":"\\blicen[cs]e\\w*|\\bcertificat\\w*|\\baccredit\\w*"},
+    {"intent":"certifications","pattern":"\\blicen[cs]e\\w*|\\bcertificat\\w*|\\baccredit\\w*|\\bregist(?:ered|ration)\\b(?!.*\\b(?:buy|order|rx|prescription)\\b)"},
     {"intent":"directors","pattern":"\\bin charge\\b|\\bmanagement team\\b|\\bwho (?:leads|heads|runs)\\b|\\bwho (?:started|founded|established|owns)\\b"},
     {"intent":"storage","pattern":"\\bafter opening\\b|\\b(?:how|where) .*\\bstored?\\b"},
     {"intent":"payment","pattern":"\\b(?:debit|credit) card\\b|\\bpayments?\\b|\\bphone ?pe\\b|\\bgpay\\b|\\bnet ?banking\\b|\\bpay\\b.*\\b(?:arrives?|delivery|delivered|receive)"},
     {"intent":"how_to_buy","pattern":"\\bkaise (?:mangaye|mangwaye|mangaen|mangayen)\\b|\\b(?:steps?|procedure|process|way) (?:to|for) (?:purchas\\w*|buy\\w*|order\\w*|plac\\w*)\\b|\\bplace (?:an? |my )?order\\b|\\border (?:over|on|in|through|via) (?:this )?chat\\b"},
     {"intent":"about","pattern":"\\borgani[sz]ation\\b|\\bcompany (?:profile|intro\\w*)\\b|\\b(?:aap|tum)(?: log)? kaun\\b|\\bintro(?:duction)?\\b|\\bwhat (?:services|do (?:you|u) do)\\b.*\\b(?:firm|company|provide)\\b"},
-    {"intent":"history","pattern":"\\bdecades?\\b|\\bwhich year\\b|\\bkis saal\\b|\\bhow old\\b.*\\b(?:firm|company|business)\\b"},
+    {"intent":"history","pattern":"\\bdecades?\\b|\\bwhich year\\b|\\bkis saal\\b|\\bhow old\\b.*\\b(?:firm|company|business)\\b|\\bwhen (?:was|were|did)\\b.*\\b(?:formed|founded|established|started|set up|incorporated|begin|began)\\b"},
     {"intent":"mission","pattern":"\\bstands? for\\b"},
     {"intent":"quality","pattern":"\\btest(?:ing|ed)\\b|\\bwhere\\b.*\\b(?:manufactured|factory|plant)\\b"},
     {"intent":"events","pattern":"\\bseminars?\\b|\\bworkshops?\\b|\\bconference\\w*|\\bexhibition\\w*"},
@@ -294,7 +305,7 @@
       "source": "catalog.certificates"
     },
     "quality": {
-      "replies": ["Quality, testing and R&D are described on the [Quality page](/quality). The site states: {accreditations}."],
+      "replies": ["Quality, manufacturing, testing and R&D are described on the [Quality page](/quality). The site states: {accreditations}."],
       "repeat": "As mentioned, the details are on the [Quality page](/quality).",
       "buttons": ["certifications", "contact", "main_menu"],
       "utterances": ["quality", "research and development", "manufacturing", "quality control", "sterile", "how are products made", "manufactured", "lab", "factory standards"],
@@ -308,7 +319,7 @@
       "source": "catalog.company.cmd; catalog.company.cmdNote; catalog.company.founder"
     },
     "careers": {
-      "replies": ["For jobs, openings or employment: use the form on the [Careers page](/careers) or write to {company.hrEmail}. Role areas include:\n{careerTracks}"],
+      "replies": ["For jobs, openings, interviews or employment: use the form on the [Careers page](/careers) or write to {company.hrEmail}. Role areas include:\n{careerTracks}"],
       "repeat": "As mentioned, apply on the [Careers page](/careers) or write to {company.hrEmail}.",
       "buttons": ["about", "contact", "main_menu"],
       "utterances": ["careers", "career", "job", "jobs", "vacancy", "vacancies", "hiring", "openings", "apply for job", "work with you", "internship", "resume", "cv", "recruitment", "hr"],
@@ -323,21 +334,21 @@
       "source": "commerce.json (samples: not stated)"
     },
     "publications": {
-      "replies": ["The site has [Magazine](/magazine), [Study Material](/study-material) and [Blogs](/blogs) pages. Each currently says its content is coming soon."],
+      "replies": ["For literature, articles, research and study material, the site has [Magazine](/magazine), [Study Material](/study-material) and [Blogs](/blogs) pages. Each currently says its content is coming soon."],
       "repeat": "As mentioned, the Magazine, Study Material and Blogs pages say content is coming soon.",
       "buttons": ["events", "about", "main_menu"],
       "utterances": ["magazine", "study material", "blogs", "blog", "articles", "cme resources", "literature"],
       "source": "src/pages/MagazinePage.tsx:10; src/pages/StudyMaterialPage.tsx:10; src/pages/BlogsPage.tsx:10"
     },
     "events": {
-      "replies": ["For events, conferences, seminars or exhibitions, see our past highlights on the [Events page](/events)."],
+      "replies": ["For news, events, conferences, seminars or exhibitions, see our past highlights on the [Events page](/events)."],
       "repeat": "As mentioned, see the [Events page](/events).",
       "buttons": ["about", "main_menu"],
       "utterances": ["events", "event", "conference", "aioc", "cme", "exhibition"],
       "source": "intents.events"
     },
     "contact": {
-      "replies": ["You can call on or write to us using these details, or the [Contact page](/contact):\n• **Email:** {company.generalEmail}\n• **Careers:** {company.hrEmail}\n• **Address:** {company.headquarters}"],
+      "replies": ["For general, media or press enquiries, write to us using these details, or the [Contact page](/contact):\n• **Email:** {company.generalEmail}\n• **Careers:** {company.hrEmail}\n• **Address:** {company.headquarters}"],
       "repeat": "As mentioned, write to {company.generalEmail} or use the [Contact page](/contact).",
       "buttons": ["human", "main_menu"],
       "utterances": ["contact", "contact us", "contact details", "reach out", "get in touch", "how to contact", "helpline", "support", "customer care"],
@@ -372,7 +383,7 @@
       "source": "src/pages/ContactPage.tsx (Business & Institutional Hours)"
     },
     "feedback": {
-      "replies": ["We'd like to hear your feedback or complaint about our products or service. Use the feedback option below and choose **Pharmacovigilance / Quality Feedback** or a general inquiry on the form."],
+      "replies": ["We'd like to hear your feedback or complaint about our products, service, delivery or this chat. Use the feedback option below and choose **Pharmacovigilance / Quality Feedback** or a general inquiry on the form."],
       "repeat": "As mentioned, send your feedback through the contact form.",
       "buttons": ["main_menu"],
       "handoff": { "category": "feedback", "reason": "Feedback: {text}" },
@@ -380,14 +391,14 @@
       "source": "intents.feedback"
     },
     "human": {
-      "replies": ["Sure, a person on our team can help. Use the contact option below to send them your message."],
+      "replies": ["Sure, a person on our team can help, including with order, payment or invoice problems. Use the contact option below to send them your message."],
       "buttons": ["main_menu"],
       "handoff": { "category": "requested_human", "reason": "Customer asked for the team: {text}" },
       "utterances": ["talk to a human", "speak to someone", "real person", "talk to the team", "agent", "representative", "call me back", "connect me", "talk to team"],
       "source": "intents.human"
     },
     "trade": {
-      "replies": ["For wholesale, bulk, distributor, stockist, export, hospital or clinic supply and partnership enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}. The website does not state a minimum order, distributor terms or export markets yet."],
+      "replies": ["For wholesale, bulk, distributor, stockist, export, hospital or clinic supply and partnership enquiries, contact the trade desk through the [Contact page](/contact) or write to {company.generalEmail}. The website does not state a minimum order, margins, credit or payment terms, distributor or C&F terms, medical representative visits or export markets yet; the trade desk can answer those."],
       "repeat": "As mentioned, bulk and stockist enquiries go to {company.generalEmail}.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "trade", "reason": "Trade enquiry: {text}" },
@@ -428,7 +439,7 @@
     "returns": {
       "commerce": "returns",
       "stated": ["{commerce.returns}"],
-      "replies": ["The website does not state a return, refund, replacement or cancellation policy yet. If a product arrived damaged, leaking, expired or wrong, please tell our team through the Contact option with your order reference."],
+      "replies": ["The website does not state a return, refund (money back), replacement or cancellation policy yet. If a product arrived damaged, leaking, expired or wrong, please tell our team through the Contact option with your order reference."],
       "repeat": "As mentioned, no return policy is published; the team can help.",
       "buttons": ["contact", "main_menu"],
       "handoff": { "category": "order", "reason": "Return or refund question: {text}" },

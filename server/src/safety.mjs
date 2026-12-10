@@ -99,6 +99,11 @@ const MEDICAL = [
   `\\bmujhe\\b.*\\b(?:dard|jalan|lal|khujli|sujan|dhundh\\w*|infection|motiyabind|dikh\\w*)\\b`,
   `\\bdo i have\\b|\\bis (?:this|it) (?:an? )?(?:infection|cataract|glaucoma|allergy|serious|normal)\\b|\\bwhats? wrong with my\\b|\\bwhy (?:are|is|do|does) my\\b|\\bdiagnos\\w*`,
   `\\b(?:for|helps?) my (?:\\w+ )?(?:eye|eyes|vision|dryness|redness|infection|cataract|glaucoma|dark circles)\\b`,
+  // "best drop for my patient", "which one for my wife": a recommendation for a person.
+  `\\bbest\\b.*\\b(?:drops?|medicines?|tablets?|gels?|ointments?|products?|treatment|option)\\b.*\\bfor (?:my |a |the |our )?(?:patients?|eyes?|child|kids?|son|daughter|wife|husband|mother|father|mom|dad|baby|family|grandmother|grandfather)\\b`,
+  `\\bwhich (?:one|drop|drops|product|medicine|tablet)\\b.*\\bfor (?:my|our|meri|mere|mera)\\b(?! (?:clinic|shop|store|pharmacy|hospital|business|order|company|firm|stock)\\b)`,
+  // Someone else's eye with a symptom: "mere bete ki aankh lal hai".
+  `\\b(?:my|our|mera|meri|mere|hamar\\w*|uski|uska|unki)\\b.*\\b(?:eye|eyes|aankh\\w*|ankh\\w*)\\b.*\\b(?:${SYMPTOM})\\b`,
 ].map((p) => new RegExp(p, 'i'))
 
 /** 'urgent', 'medical' or null. */
