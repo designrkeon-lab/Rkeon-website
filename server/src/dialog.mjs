@@ -22,6 +22,9 @@ const FORM_GROUPS = new Set(['gummies', 'tablets', 'eye_drops', 'gels'])
 const MIN_SCORE = 0.9
 const MARGIN = 0.35
 const LIST_MAX = 10
+// Visible characters in one list reply before the rest moves behind category buttons.
+const PAGE_CHARS = 900
+const RX_GROUPS = new Set(['rx', 'otc'])
 const RECENT_MAX = 6
 const PRODUCT_ASPECTS = ['overview', 'use', 'composition', 'price', 'pack', 'form', 'rx', 'buy', 'similar', 'maker']
 // "And Bromifen?", "what about CCS Gel": the same question as before, about another product.
@@ -106,6 +109,7 @@ export function createDialog(data = loadData()) {
     catalog.products.filter((p) => {
       const f = g.filter
       if (f.ids) return f.ids.includes(p.id)
+      if (typeof f.rx === 'boolean') return isRx(p) === f.rx
       if (f.concern) return p.healthConcerns.includes(f.concern)
       if (f.category) return p.category === f.category
       if (f.form) return p.dosageForm === f.form
@@ -164,6 +168,7 @@ export function createDialog(data = loadData()) {
       out.state.slot = 'concern'
       out.buttons = [...spec.find_product_groups.map((g) => ({ label: groups[g].label, value: `concern=${g}` })), toButton('main_menu')]
     }
+    if (intentId === 'products') return listAll(out)
     if (intent.handoff) out.handoff = { category: intent.handoff.category, reason: intent.handoff.reason.replace('{text}', text.slice(0, 160)) }
     return out
   }
@@ -213,8 +218,34 @@ export function createDialog(data = loadData()) {
     }
   }
 
-  function browse(products, { label, template, category, state, key }) {
-    const shown = products.slice(0, LIST_MAX)
+  // "What are all your products?": the count, the categories, then the products by category. What does not fit
+  // in one reply is a tap away.
+  function listAll(out) {
+    const visible = (t) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').length
+    const byCategory = new Map()
+    for (const p of catalog.products) byCategory.set(p.category, [...(byCategory.get(p.category) ?? []), p])
+    const cats = [...catalog.categories.filter((c) => byCategory.has(c)), ...[...byCategory.keys()].filter((c) => !catalog.categories.includes(c))]
+    let text = sub(T.all_intro, { count: catalog.products.length, n: cats.length, categories: cats.map((c) => `${c} (${byCategory.get(c).length})`).join(', ') })
+    const rest = []
+    for (const c of cats) {
+      const block = `\n**${c}**\n${byCategory.get(c).map((p) => sub(T.all_line, valuesOf(p))).join('\n')}`
+      if (!rest.length && visible(text + block) <= PAGE_CHARS) text += block
+      else rest.push(c)
+    }
+    text += `\n${rest.length ? T.all_more : T.all_end}`
+    if (catalog.products.some(isRx)) text += `\n${T.rx_note_many}`
+    out.messages = [{ text, source: 'catalog.products (count and categories)' }]
+    out.buttons = [...rest.map((c) => ({ label: c, value: `category=${c}` })), toButton('find_product')]
+    return out
+  }
+
+  const browseCategory = (c, state) => {
+    const products = catalog.products.filter((p) => p.category === c)
+    return browse(products, { label: c, template: T.browse, category: c, state, key: `category ${c}`, max: products.length })
+  }
+
+  function browse(products, { label, template, category, state, key, max = LIST_MAX }) {
+    const shown = products.slice(0, max)
     let list = listLines(shown)
     const link = category ? categoryPath(category) : '/shop'
     if (products.length > shown.length) list += `\n${sub(T.browse_more, { count: products.length - shown.length, link })}`
@@ -234,7 +265,7 @@ export function createDialog(data = loadData()) {
 
   const browseGroup = (key, state) => {
     const g = groups[key]
-    return browse(productsIn(g), { label: g.label, template: T.browse, category: g.category, state, key })
+    return browse(productsIn(g), { label: g.label, template: T.browse, category: g.category, state, key, max: RX_GROUPS.has(key) ? 30 : LIST_MAX })
   }
 
   function safety(level, text, state, mentions) {
@@ -343,6 +374,13 @@ export function createDialog(data = loadData()) {
     const t = ` ${words(restFixed).join(' ')} `
     if (spec.unlisted_concerns.some((c) => t.includes(` ${c} `))) return enter('unlisted_concern', { text, state })
 
+    // "Which are OTC?", "prescription products": a list, unless it asks about the product in focus.
+    const rxGroup = findGroup(text)
+    const listWord = /\b(?:products?|items|medicines|list|which|all|range|show)\b/.test(bare)
+    const needWord = /\b(?:need|needs|needed|require|required|necessary|zaruri|chahiye)\b/.test(bare)
+    if (RX_GROUPS.has(rxGroup) && !pronounRe.test(fixed) && (listWord || (!state.product && !needWord)))
+      return browseGroup(rxGroup, state)
+
     // Company and service topics named by their own words.
     const topic = topicRules.find((r) => r.re.test(bare))
     if (topic) return enter(topic.intent, { text, state })
@@ -440,6 +478,7 @@ export function createDialog(data = loadData()) {
     if (kind === 'ask' && PRODUCT_ASPECTS.includes(a) && byId.has(b)) return answerProducts([b], [a], state)
     const [slot, value] = button.split('=')
     if (slot === 'concern' && has(groups, value)) return browseGroup(value, state)
+    if (slot === 'category' && catalog.products.some((p) => p.category === value)) return browseCategory(value, state)
     if (has(intents, button)) return enter(button, { state })
     return enter('fallback', { text: button, state })
   }

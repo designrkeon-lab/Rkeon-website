@@ -197,3 +197,21 @@ test('sendEscalation sets reply-to to the customer, and says when SMTP is missin
   const none = await sendEscalation(v, { env: {}, transport: { sendMail: async () => assert.fail('must not send') } })
   assert.equal(none.emailed, false)
 })
+
+test('"what are all the products" lists every product, grouped, linked and counted from the catalogue', () => {
+  for (const q of ['what are all the products u have', 'show everything', 'full catalogue', 'how many products do you have', 'saare products dikhao']) {
+    const r = say(q)
+    assert.equal(r.state.intent, 'products', q)
+    const text = allText(r)
+    assert.match(text, new RegExp(`${catalog.products.length} products`), q)
+    assert.match(text, /\(\/products\)/, q)
+    const shown = catalog.products.filter((p) => text.includes(`(/shop/${p.id})`))
+    const rest = r.buttons.filter((b) => b.value.startsWith('category='))
+    const reachable = new Set(shown.map((p) => p.id))
+    for (const b of rest) for (const p of catalog.products) if (allText(press(b.value, r.state)).includes(`(/shop/${p.id})`)) reachable.add(p.id)
+    assert.equal(reachable.size, catalog.products.length, `${q}: every product is listed or one tap away`)
+    assert.doesNotMatch(text, /85\+/)
+  }
+  assert.equal(say('which are otc products').state.intent, 'browse')
+  assert.equal(say('list of rx products').state.intent, 'browse')
+})

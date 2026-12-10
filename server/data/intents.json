@@ -95,6 +95,8 @@
     "eye_drops": { "label": "Eye Drops", "filter": { "form": "Eye Drops" }, "words": ["eye drops", "eye drop", "drops"] },
     "gels": { "label": "Gels & Ointments", "filter": { "form": "Gels & Ointments" }, "words": ["gels", "ointment", "ointments", "eye ointment"] },
     "tablets": { "label": "Tablets & Capsules", "filter": { "form": "Tablets & Capsules" }, "words": ["tablets", "tablet", "capsules", "capsule", "softgel", "pills", "goli"] },
+    "otc": {"label":"OTC (no prescription needed)","filter":{"rx":false},"words":["otc","over the counter","non prescription","no prescription","without prescription","wellness products","otc products"]},
+    "rx": {"label":"Prescription (Rx)","filter":{"rx":true},"words":["rx products","rx only","prescription products","prescription only","prescription medicines","prescription drugs","prescription items","rx medicines","rx drops"]},
     "gummies": { "label": "Gummies", "filter": { "form": "Gummies" }, "words": ["gummies", "gummy"] }
   },
   "find_product_groups": ["cataract", "dry_eye", "eye_redness", "glaucoma", "infection", "under_eye", "nutrition", "post_op", "myopia", "ent"],
@@ -123,6 +125,10 @@
     "browse": "**{label}**: products listed on our site (information, not a recommendation):\n{list}",
     "browse_molecule": "Products whose listed composition includes **{label}**:\n{list}",
     "browse_more": "• {count} more on the [shop page]({link})",
+    "all_intro": "We list **{count} products** in {n} categories: {categories}.",
+    "all_line": "• {name} · {form} · {rxShort}",
+    "all_more": "Tap a category below for the rest, or see everything on the [Products page](/products).",
+    "all_end": "See them all on the [Products page](/products).",
     "repeat": "As mentioned, {line}"
   },
   "aspects": [
@@ -162,6 +168,7 @@
   ],
   "topic_rules": [
     {"intent":"price_status","pattern":"\\bcheap\\w*|\\bcost(?:liest|ly)\\b|\\bexpensive\\b|\\bbest value\\b|\\baffordable\\b|\\b(?:under|below|less than|within) (?:rs\\.? ?|₹ ?)?\\d+|\\b(?:price|rate|mrp) ?(?:list|contract|card)s?\\b|\\b(?:prices?|rates?|mrps?) (?:of|for) (?:all|every|your)\\b|\\ball (?:prices|rates|mrps)\\b"},
+    {"intent":"products","pattern":"\\bhow many (?:products|items|medicines)\\b|\\b(?:all|total|full|entire|complete|whole|saare?|sabhi|sare) (?:the |your |of your |of the )?(?:products|items|medicines|range|catalogue|catalog|product list)\\b|\\bwhat (?:are )?all (?:the )?(?:products|items|medicines)\\b|\\bproducts? catalog(?:ue)?\\b|\\bwhat all (?:do |does )?(?:you|u|rkeon)\\b.*\\b(?:sell|have|make|offer)\\b|\\bshow (?:me )?everything\\b|\\bcomplete list\\b|\\bfull list\\b"},
     {"intent":"returns","pattern":"\\brefund\\w*|\\bmoney back\\b|\\bdamaged\\b|\\bdefective\\b|\\bpaise? wapas\\b|\\b(?:replace|exchange) (?:it|the|my|this)\\b"},
     {"intent":"track_order","pattern":"\\b(?:shipment|parcel|package|order)\\b.*\\b(?:status|dispatched|shipped)\\b|\\bshipment\\b|\\border (?:update|tracking)\\b"},
     {"intent":"delivery_time","pattern":"\\b(?:parcel|order|delivery)\\b.*\\bkab\\b|\\bkab\\b.*\\b(?:milega|aayega|pahunchega|aaega)\\b|\\btime of arrival\\b|\\bhow soon\\b|\\beta\\b|\\bwhen will\\b.*\\b(?:order|parcel|package)\\b.*\\b(?:reach|arrive|come)"},
