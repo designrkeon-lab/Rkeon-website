@@ -1,5 +1,5 @@
 {
-  "_generated": "From src/data/rkeonData.ts by server/scripts/export-catalog.mjs. Do not edit. Price and MRP are left out on purpose.",
+  "_generated": "From src/data/rkeonData.ts and src/components/CartDrawer.tsx by server/scripts/export-catalog.mjs. Do not edit.",
   "products": [
     {
       "id": "vitammies-gummies",
@@ -20,7 +20,9 @@
         "Helps protect young eyes from prolonged digital screen exposure",
         "100% vegetarian formulation with essential ocular micronutrients"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 468,
+      "mrp": 550
     },
     {
       "id": "eyecojic",
@@ -40,7 +42,9 @@
         "Depuffs tired morning eyes and softens fine dehydration lines",
         "Gentle non-greasy absorption safe around the orbital rim"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 395,
+      "mrp": 450
     },
     {
       "id": "floaterz",
@@ -60,7 +64,9 @@
         "Protects vitreous collagen fibers against oxidative stress",
         "Supports overall retinal and microvascular eye wellness"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 420,
+      "mrp": 475
     },
     {
       "id": "igem-tablets",
@@ -80,7 +86,9 @@
         "Nutritional support for age-related macular health",
         "Neutralizes photo-oxidative free radicals in retinal tissue"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 345,
+      "mrp": 390
     },
     {
       "id": "megafe-omega",
@@ -101,7 +109,9 @@
         "Improves tear-film lipid stability in chronic dry eye",
         "Supports ocular surface comfort alongside lubricating drops"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 360,
+      "mrp": 410
     },
     {
       "id": "ccs-plus",
@@ -122,7 +132,9 @@
         "Relieves dry, burning, and fatigued eyes",
         "Supports corneal hydration and age-related ocular comfort"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 249,
+      "mrp": 275
     },
     {
       "id": "ccs-ultra",
@@ -143,7 +155,9 @@
         "Fast-acting soothing relief for environmental and digital dry eye",
         "Gentle vanishing-preservative comfort for frequent daily use"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 215,
+      "mrp": 240
     },
     {
       "id": "ccs-gel",
@@ -164,7 +178,9 @@
         "Mild to moderate dry eye syndrome",
         "Overnight corneal surface lubrication (CCS Gel 1%)"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 155,
+      "mrp": 175
     },
     {
       "id": "hydrous",
@@ -185,7 +201,9 @@
         "Moderate to severe dry eye disease (Hydrous Max)",
         "Post-refractive and post-cataract ocular hydration"
       ],
-      "prescriptionType": "OTC Wellness"
+      "prescriptionType": "OTC Wellness",
+      "price": 265,
+      "mrp": 295
     },
     {
       "id": "retinep-od",
@@ -206,7 +224,9 @@
         "Post-cataract surgical pain and inflammation",
         "Once-daily (Retinep OD 0.3%) compliance for surgical recovery"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 405,
+      "mrp": 445
     },
     {
       "id": "bromifen",
@@ -227,7 +247,9 @@
         "Ocular inflammation following cataract extraction",
         "Rapid relief of post-surgical pain and swelling"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 225,
+      "mrp": 255
     },
     {
       "id": "olways-max",
@@ -248,7 +270,9 @@
         "Seasonal and perennial allergic conjunctivitis",
         "Rapid mast-cell stabilization for persistent eye itching"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 285,
+      "mrp": 299
     },
     {
       "id": "olways-ok",
@@ -270,7 +294,9 @@
         "Acute allergic conjunctivitis with redness and chemosis",
         "Vernal keratoconjunctivitis symptomatic relief"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 170,
+      "mrp": 179
     },
     {
       "id": "mightymox",
@@ -291,7 +317,9 @@
         "Acute bacterial conjunctivitis and blepharitis",
         "Pre- and post-operative ophthalmic prophylaxis"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 145,
+      "mrp": 165
     },
     {
       "id": "mightymox-dx",
@@ -313,7 +341,9 @@
         "Post-operative bacterial prophylaxis with inflammation control",
         "Steroid-responsive ocular inflammatory conditions"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 158,
+      "mrp": 178
     },
     {
       "id": "mightymox-lp",
@@ -336,7 +366,9 @@
         "Post-cataract and refractive surgery management",
         "External ocular inflammation in steroid-sensitive patients"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 195,
+      "mrp": 220
     },
     {
       "id": "mightymox-p-kt",
@@ -360,7 +392,9 @@
         "Deep anterior segment inflammation control (-P)",
         "Steroid-free post-procedural pain and infection prophylaxis (-KT)"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 185,
+      "mrp": 210
     },
     {
       "id": "olithro",
@@ -381,7 +415,9 @@
         "Bacterial conjunctivitis and chronic blepharitis",
         "Overnight antimicrobial ocular surface protection"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 129,
+      "mrp": 138
     },
     {
       "id": "tocin",
@@ -402,7 +438,9 @@
         "Bacterial conjunctivitis, keratitis, and eyelid infections",
         "Gentle pediatric and adult external ocular antimicrobial care"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 98,
+      "mrp": 112
     },
     {
       "id": "cinfax",
@@ -423,7 +461,9 @@
         "Bacterial conjunctivitis and corneal ulcers",
         "Accessible everyday primary ophthalmic antimicrobial therapy"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 17,
+      "mrp": 20
     },
     {
       "id": "brimonid",
@@ -444,7 +484,9 @@
         "Primary open-angle glaucoma management",
         "Monotherapy or adjunctive IOP reduction in ocular hypertension"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 180,
+      "mrp": 191
     },
     {
       "id": "gludrop",
@@ -465,7 +507,9 @@
         "Chronic open-angle glaucoma",
         "Ocular hypertension and aphakic glaucoma"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 78,
+      "mrp": 90
     },
     {
       "id": "atrosoft",
@@ -485,7 +529,9 @@
         "Childhood progressive myopia management under specialist care",
         "Minimal photophobia and near-blur side-effect profile"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 209,
+      "mrp": 219
     },
     {
       "id": "open-opthopin",
@@ -504,7 +550,9 @@
         "Diagnostic pupil dilation and pediatric cycloplegic refraction (Open)",
         "Anterior uveitis and amblyopia penalization (Opthopin)"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 115,
+      "mrp": 130
     },
     {
       "id": "anadase-tablets",
@@ -525,7 +573,9 @@
         "Post-operative pain, trauma, and inflammatory edema",
         "Short-term relief of acute ENT and surgical tissue swelling"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 189,
+      "mrp": 209
     },
     {
       "id": "amoclax-lb",
@@ -546,7 +596,9 @@
         "Acute otitis media, sinusitis, and ENT bacterial infections",
         "Pre- and post-surgical systemic infection prophylaxis"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 239,
+      "mrp": 250
     },
     {
       "id": "olsol-ent",
@@ -565,7 +617,9 @@
         "Clinical outpatient ophthalmic and ENT symptomatic relief",
         "WHO-GMP validated sterile dropper presentation"
       ],
-      "prescriptionType": "Rx · Prescription"
+      "prescriptionType": "Rx · Prescription",
+      "price": 193,
+      "mrp": 210
     }
   ],
   "company": {
@@ -776,5 +830,9 @@
       "subtitle": "MightyMox, Tocin & Cinfax",
       "category": "Anti-Infectives"
     }
-  ]
+  ],
+  "checkout": {
+    "freeDeliveryThreshold": 499,
+    "deliveryFee": 49
+  }
 }

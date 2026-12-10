@@ -49,7 +49,7 @@ for (const preParse of [false, true]) {
       assert.equal(r.status, 200)
       assert.match(r.headers.get('content-type'), /application\/json/)
       const turn = await r.json()
-      assert.match(turn.messages[0].text, /being finalised/)
+      assert.match(turn.messages[0].text, /₹395/)
       assert.ok(Array.isArray(turn.buttons))
       assert.equal(turn.state.product, 'eyecojic')
 

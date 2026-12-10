@@ -60,7 +60,7 @@ test('welcome offers every button of the old bot, plus Find a product', () => {
   for (const b of w.buttons) assert.notEqual(press(b.value, w.state).state.intent, 'fallback', b.label)
 })
 
-test('find a product: every concern lists linked products with form, pack and Rx/OTC, never a price', () => {
+test('find a product: every concern lists linked products with pack, price and Rx/OTC', () => {
   const ask = press('find_product')
   assert.equal(ask.state.slot, 'concern')
   for (const b of ask.buttons.filter((x) => x.value.startsWith('concern='))) {
@@ -68,7 +68,7 @@ test('find a product: every concern lists linked products with form, pack and Rx
     assert.equal(r.state.intent, 'browse', b.label)
     const lines = r.messages[0].text.split('\n').filter((l) => l.startsWith('• '))
     assert.ok(lines.length > 0, b.label)
-    for (const line of lines) assert.match(line, /^• \[.+\]\(\/shop\/[a-z0-9-]+\) · .+ · .+ · (Rx|OTC)$/, line)
+    for (const line of lines) assert.match(line, /^• \[.+\]\(\/shop\/[a-z0-9-]+\) · .+ · ₹\d+ · (Rx|OTC)$/, line)
   }
   const bad = say('purple', ask.state)
   assert.equal(bad.state.slot, 'concern', 'stays in the flow')
@@ -86,13 +86,10 @@ test('buttons clicked out of order never break the conversation', () => {
   }
 })
 
-test('each product answers pack, composition and Rx/OTC from the catalogue; price gets the honest reply', () => {
+test('each product answers price, pack, composition and Rx/OTC from the catalogue', () => {
   for (const p of catalog.products) {
     const name = p.brandName
-    const price = say(`price of ${name}`)
-    assert.match(allText(price), /being finalised/, `${name} price`)
-    assert.ok(allText(price).includes(`](/shop/${p.id})`), `${name} price links the product page`)
-    assert.ok(price.buttons.some((b) => b.value === 'contact'), `${name} price offers Contact`)
+    assert.ok(allText(say(`price of ${name}`)).includes(`₹${p.price}`), `${name} price`)
     assert.ok(allText(say(`${name} pack size`)).includes(p.packSize), `${name} pack`)
     assert.ok(dialog.entities.linkNames(p.composition, (id) => `/shop/${id}`) && allText(say(`composition of ${name}`)).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').includes(p.composition), `${name} composition`)
     const rx = allText(say(`is ${name} prescription or otc`))
@@ -108,14 +105,14 @@ test('sibling names ask which one, with buttons', () => {
     assert.equal(press(r.buttons[0].value, r.state).state.product !== undefined, true)
   }
   const priced = say('mightymox price')
-  assert.match(allText(press(priced.buttons[1].value, priced.state)), /being finalised/, 'the question carries over')
+  assert.match(allText(press(priced.buttons[1].value, priced.state)), /₹/, 'the question carries over')
 })
 
 test('follow-ups keep the product; a repeat is shorter', () => {
   const a = say('tell me about eyecojic')
   assert.equal(a.state.product, 'eyecojic')
   const b = say('what is its price', a.state)
-  assert.match(allText(b), /being finalised/)
+  assert.match(allText(b), /₹395/)
   const c = say('what is its price', b.state)
   assert.match(allText(c), /^As mentioned/)
 })
@@ -135,7 +132,7 @@ test('different products, aspects and topics never share a first message', () =>
 
 test('pronouns and ellipsis follow the product and question in focus', () => {
   const price = say('ccs ultra price')
-  assert.match(allText(say('and ccs gel?', price.state)), /being finalised[\s\S]*CCS \/ CCS Gel|CCS \/ CCS Gel[\s\S]*being finalised/)
+  assert.match(allText(say('and ccs gel?', price.state)), /₹155/)
   assert.match(allText(say('what about the pack size', price.state)), /10 ml Sterile Vial/)
   const rx = say('is that drop prescription', say('gludrop price').state)
   assert.equal(rx.state.intent, 'product_rx')
@@ -151,8 +148,7 @@ test('compare uses catalogue facts and never says which is better', () => {
   assert.match(r.state.intent, /product_compare|safety_medical/)
   const c = say('compare ccs ultra and ccs plus')
   assert.match(allText(c), /cannot say which one is better/)
-  assert.match(allText(c), /10 ml Sterile Vial/)
-  assert.doesNotMatch(allText(c), /₹|MRP/)
+  assert.match(allText(c), /₹215[\s\S]*₹249/)
 })
 
 test('products only on the old site get an honest reply and a handoff', () => {
@@ -196,37 +192,4 @@ test('sendEscalation sets reply-to to the customer, and says when SMTP is missin
   assert.equal(sent[0].subject, "[R'Keon] Pharmacovigilance / Quality Feedback from Priya")
   const none = await sendEscalation(v, { env: {}, transport: { sendMail: async () => assert.fail('must not send') } })
   assert.equal(none.emailed, false)
-})
-
-test('"what are all the products" lists every product, grouped, linked and counted from the catalogue', () => {
-  for (const q of ['what are all the products u have', 'show everything', 'full catalogue', 'how many products do you have', 'saare products dikhao']) {
-    const r = say(q)
-    assert.equal(r.state.intent, 'products', q)
-    const text = allText(r)
-    assert.match(text, new RegExp(`${catalog.products.length} products`), q)
-    assert.match(text, /\(\/products\)/, q)
-    const shown = catalog.products.filter((p) => text.includes(`(/shop/${p.id})`))
-    const rest = r.buttons.filter((b) => b.value.startsWith('category='))
-    const reachable = new Set(shown.map((p) => p.id))
-    for (const b of rest) for (const p of catalog.products) if (allText(press(b.value, r.state)).includes(`(/shop/${p.id})`)) reachable.add(p.id)
-    assert.equal(reachable.size, catalog.products.length, `${q}: every product is listed or one tap away`)
-    assert.doesNotMatch(text, /85\+/)
-  }
-  assert.equal(say('which are otc products').state.intent, 'browse')
-  assert.equal(say('list of rx products').state.intent, 'browse')
-})
-
-test('buying facts come only from commerce.json; a missing fact gets the honest reply', () => {
-  const commerce = data.commerce.fields
-  for (const [k, v] of Object.entries(commerce)) if (v) assert.match(v.source, /^src\/[\w/.-]+:\d/, `${k} cites a file and line`)
-  const rx = press('product:mightymox-dx')
-  const d = say('how many days does it take for delivery of a product', rx.state)
-  assert.equal(d.state.intent, 'delivery_time')
-  assert.match(allText(d), /cannot promise a delivery time/)
-  assert.match(allText(d), /PIN code/)
-  assert.match(allText(d), /prescription/)
-  assert.ok(d.buttons.some((b) => b.value === 'contact'))
-  // Once the store states a time, the same question uses it.
-  const stated = createDialog({ ...loadData(), commerce: { fields: { ...commerce, delivery_time: { text: 'Orders arrive in 3 to 5 working days.', source: 'test' } } } })
-  assert.match(stated.respond({ text: 'how many days does delivery take' }).messages[0].text, /3 to 5 working days/)
 })

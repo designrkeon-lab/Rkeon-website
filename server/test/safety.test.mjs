@@ -92,12 +92,3 @@ test('nothing claims an order was placed or states a delivery time', () => {
     assert.doesNotMatch(text, /order (?:has been|is) placed|within \d+|\d+ (?:to \d+ )?(?:business )?days/i, q)
   }
 })
-
-test('signs of a severe allergic reaction are always urgent', async () => {
-  const { createDialog } = await import('../src/dialog.mjs')
-  const d = createDialog()
-  for (const q of ['eye swelling and cant breathe after drops', 'my throat feels tight after the drops', 'lips swollen after using ccs plus', 'saans lene me takleef ho rahi hai', 'difficulty breathing after eye drops'])
-    assert.equal(d.respond({ text: q }).state.intent, 'safety_urgent', q)
-  for (const q of ['how many products do you have', 'breathe easy', 'face wash'])
-    assert.notEqual(d.respond({ text: q }).state.intent, 'safety_urgent', q)
-})

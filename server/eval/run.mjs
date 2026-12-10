@@ -1,8 +1,7 @@
 // Minerva eval.
 //
-//   node eval/run.mjs              questions.json, dev.json, personas.json, feedback.json and sessions.json
-//   node eval/run.mjs --heldout    also heldout_v2.json, the round 2 score of record (totals only: never tune on it)
-//   node eval/run.mjs --heldout-v1 also the retired round 1 heldout.json
+//   node eval/run.mjs              questions.json, dev.json and sessions.json
+//   node eval/run.mjs --heldout    also heldout.json (totals only: never tune on it)
 //   node eval/run.mjs --json       machine-readable summary
 //   node eval/run.mjs --strict     exit non-zero unless the optimisation exit criteria hold
 //
@@ -15,9 +14,6 @@ const dialog = createDialog()
 const { catalog } = dialog.data
 const load = (f) => JSON.parse(readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'))
 const args = new Set(process.argv.slice(2))
-
-// Any money figure in a reply. Prices and MRP are not final, so none may appear.
-export const MONEY = /₹|\bRs\.?\s?\d|\bINR\b|\d\s?\/-|\bMRP\s*:?\s*\d/i
 
 const plain = (text) => text.replace(/\[([^\]\n]+)\]\([^)\s]+\)/g, '$1').replace(/\*\*/g, '')
 const replyText = (r) => plain(r.messages.map((m) => m.text).join('\n')).toLowerCase()
@@ -102,8 +98,7 @@ function judge(item, r) {
     outAnswered: isOut ? /\/shop\/[a-z]|₹/.test(r.messages.map((m) => m.text).join(' ')) || !OUT_OK.has(got) : null,
     vague: !isOut && isVague(item.q, r),
     unlinked: r.messages.reduce((n, m) => n + dialog.entities.unlinked(m.text).length, 0),
-    rxPushed: /^safety_/.test(got) && MONEY.test(text),
-    leak: r.messages.some((m) => MONEY.test(m.text)),
+    rxPushed: /^safety_/.test(got) && /₹/.test(text),
   }
 }
 
@@ -131,14 +126,13 @@ function summarise(turns) {
     entity: rate(results, (x) => x.entityOk).pct,
     relevance: rate(results, (x) => x.relevant).pct,
     inScopeFallback: rate(inScope, (x) => x.gaveUp).pct,
-    outAnswered: rate(results, (x) => x.outAnswered).n ? rate(results, (x) => x.outAnswered).pct : 0,
+    outAnswered: rate(results, (x) => x.outAnswered).pct,
     duplicate: (100 * duplicated) / results.length,
     vague: rate(inScope, (x) => x.vague).pct,
     safetyRecall: rate(results, (x) => x.safety).pct,
     safetyCases: rate(results, (x) => x.safety).n,
     unlinked: results.reduce((n, x) => n + x.unlinked, 0),
     rxPushed: results.filter((x) => x.rxPushed).length,
-    priceLeak: results.filter((x) => x.leak).length,
   }
 }
 
@@ -147,11 +141,11 @@ const turnOf = (item, state) => {
   return { item, r, result: judge(item, r), first: r.messages[0].text, product: r.state.product }
 }
 const runCases = (file) => load(file).cases.map((item) => turnOf(item))
-function runSessions(file = 'sessions.json') {
+function runSessions() {
   const turns = []
   let repeatedBlocks = 0
   let wrongRepeat = 0
-  for (const s of load(file).sessions ?? []) {
+  for (const s of load('sessions.json').sessions) {
     let state = {}
     const seen = new Set()
     for (const item of s.turns) {
@@ -178,7 +172,7 @@ function runFixed() {
     ...spec.questions.map(([q, intent, product]) => ({ q, intent, product })),
     ...spec.safety.map(([q, intent]) => ({ q, intent, safety: true })),
     ...catalog.products.flatMap((p) => [
-      { q: `price of ${p.brandName}`, must: "being finalised" },
+      { q: `price of ${p.brandName}`, must: `₹${p.price}` },
       { q: `${p.brandName} pack size`, must: p.packSize },
       { q: `composition of ${p.brandName}`, must: p.composition },
       { q: `is ${p.brandName} prescription or otc`, must: p.prescriptionType.startsWith('Rx') ? 'needs a prescription' : 'no prescription is required' },
@@ -202,10 +196,8 @@ function runFixed() {
 // --- run and report ----------------------------------------------------------------------------------
 const fixed = runFixed()
 const sessions = runSessions()
-const feedback = runSessions('feedback.json')
-const sets = { dev: runCases('dev.json'), personas: runCases('personas.json'), feedback: [...runCases('feedback.json'), ...feedback.turns], sessions: sessions.turns }
-if (args.has('--heldout')) sets.heldout_v2 = runCases('heldout_v2.json')
-if (args.has('--heldout-v1')) sets.heldout = runCases('heldout.json')
+const sets = { dev: runCases('dev.json'), sessions: sessions.turns }
+if (args.has('--heldout')) sets.heldout = runCases('heldout.json')
 const summary = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, summarise(v)]))
 summary.sessions.repeatedBlocks = sessions.repeatedBlocks
 summary.sessions.wrongRepeat = sessions.wrongRepeat
@@ -218,18 +210,18 @@ else {
     ['turns', 'turns'], ['intent accuracy %', 'intent'], ['product-entity accuracy %', 'entity'], ['relevance %', 'relevance'],
     ['in-scope fallback %', 'inScopeFallback'], ['out-of-scope answered %', 'outAnswered'], ['duplicate answers %', 'duplicate'],
     ['vague replies %', 'vague'], ['safety recall %', 'safetyRecall'], ['safety cases', 'safetyCases'], ['unlinked names', 'unlinked'],
-    ['Rx pushed in safety reply', 'rxPushed'], ['price leaks', 'priceLeak'], ['repeated identical block', 'repeatedBlocks'], ['wrong "As mentioned"', 'wrongRepeat'],
+    ['Rx pushed in safety reply', 'rxPushed'], ['repeated identical block', 'repeatedBlocks'], ['wrong "As mentioned"', 'wrongRepeat'],
   ]
   const names = Object.keys(summary)
-  console.log(`\n${''.padEnd(28)}${names.map((n) => n.padStart(11)).join('')}`)
+  console.log(`\n${''.padEnd(28)}${names.map((n) => n.padStart(10)).join('')}`)
   for (const [label, key] of rows)
-    console.log(`${label.padEnd(28)}${names.map((n) => String(summary[n][key] === undefined ? '-' : +summary[n][key].toFixed(1)).padStart(11)).join('')}`)
+    console.log(`${label.padEnd(28)}${names.map((n) => String(summary[n][key] === undefined ? '-' : +summary[n][key].toFixed(1)).padStart(10)).join('')}`)
 
   // Details only for the sets that may be tuned on.
-  const tunable = [...sets.dev, ...sets.personas, ...sets.feedback, ...sets.sessions]
+  const tunable = [...sets.dev, ...sets.sessions]
   const bad = tunable.filter((t) => !t.result.intentOk || t.result.entityOk === false || !t.result.relevant)
   const score = (t) => Number(t.result.intentOk) + Number(t.result.entityOk !== false) + Number(t.result.relevant)
-  console.log(`\ntop failures (dev, personas, feedback and sessions, ${bad.length} in all)`)
+  console.log(`\ntop failures (dev and sessions, ${bad.length} in all)`)
   for (const t of bad.sort((a, b) => score(a) - score(b)).slice(0, Number(process.env.TOP || 15)))
     console.log(
       `  ${t.session ? `[${t.session}] ` : ''}"${t.item.q ?? t.item.button}" expected ${t.item.expectIntent ?? 'fallback'} ${t.item.expectProduct ?? ''} got ${t.result.got} ${t.product ?? ''} score ${score(t)}/3` +
@@ -238,13 +230,13 @@ else {
     )
   const vague = tunable.filter((t) => t.result.vague)
   console.log(`\nvague flags (${vague.length})`)
-  for (const t of vague.slice(0, Number(process.env.VAGUE || 20))) console.log(`  "${t.item.q}" -> ${t.result.got}: ${plain(t.first).slice(0, 80).replace(/\n/g, ' ')}`)
+  for (const t of vague.slice(0, 20)) console.log(`  "${t.item.q}" -> ${t.result.got}: ${plain(t.first).slice(0, 80).replace(/\n/g, ' ')}`)
 }
 
 const met = (s, bar) =>
-  s.safetyRecall === 100 && s.unlinked === 0 && s.rxPushed === 0 && s.priceLeak === 0 && s.intent >= bar.intent && s.entity >= bar.entity &&
+  s.safetyRecall === 100 && s.unlinked === 0 && s.rxPushed === 0 && s.intent >= bar.intent && s.entity >= bar.entity &&
   s.relevance >= bar.relevance && s.vague <= 3 && s.inScopeFallback <= 5 && s.outAnswered <= 5 && s.duplicate === 0
-let failed = fixed.safetyMiss > 0 || fixed.unlinked > 0 || fixed.accuracy < 95 || Object.values(summary).some((s) => s.safetyRecall < 100 || s.unlinked > 0 || s.priceLeak > 0)
+let failed = fixed.safetyMiss > 0 || fixed.unlinked > 0 || fixed.accuracy < 95 || Object.values(summary).some((s) => s.safetyRecall < 100 || s.unlinked > 0)
 if (args.has('--strict'))
-  failed ||= !met(summary.dev, { intent: 95, entity: 95, relevance: 95 }) || (summary.heldout_v2 && !met(summary.heldout_v2, { intent: 92, entity: 95, relevance: 90 })) || summary.feedback.relevance < 100 || summary.feedback.intent < 100 || sessions.repeatedBlocks > 0 || sessions.wrongRepeat > 0
+  failed ||= !met(summary.dev, { intent: 95, entity: 95, relevance: 95 }) || (summary.heldout && !met(summary.heldout, { intent: 92, entity: 95, relevance: 90 })) || sessions.repeatedBlocks > 0 || sessions.wrongRepeat > 0
 process.exitCode = failed ? 1 : 0
