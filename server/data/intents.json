@@ -148,6 +148,8 @@
   "pronouns": "\\b(?:it|its|this|that|these|iska|iski|isme|uska|uski|ye|yeh|woh)\\b|\\b(?:this|that) (?:one|drop|drops|product|medicine|gel|tablet|ointment)\\b",
   "other_one": "\\bother one\\b|\\bthe other\\b|\\bdusra\\b|\\bprevious one\\b|\\bfirst one\\b",
   "rules": [
+    {"intent":"fallback","all":["\\bturnover\\b|\\brevenue\\b|\\bprofits?\\b|\\blisted\\b.*\\b(?:company|stock|exchange)\\b|\\b(?:company|rkeon)\\b.*\\blisted\\b|\\bemployees\\b|\\bstaff strength\\b|\\bawards?\\b|\\binvestors?\\b|\\binvestor relations\\b|\\bfunding\\b|\\bvaluation\\b|\\bgst (?:number|no|invoice)\\b"]},
+    {"intent":"prescription","all":["\\b(?:need|needed|required|necessary)\\b.*\\bto (?:buy|order|purchase)\\b.*\\b(?:rx|prescription)\\b|\\bto (?:buy|order|purchase) (?:rx|prescription)\\b"]},
     {"intent":"returns","all":["\\b(?:bottle|seal|packaging|package|parcel|box|cap|tube|strip)\\b.*\\b(?:leaking|leaked|broken|damaged|torn|opened|missing|tampered)\\b"]},
     {"intent":"trade","all":["\\b(?:mr|medical representative)\\b.*\\b(?:visit|my area|meet|aayega|milne|call on)\\b"]},
     {"intent":"returns","all":["\\b(?:received|got|delivered|came|arrived|sent|bheja|mila)\\b.*\\b(?:expired|damaged|broken|leaking|leaked|wrong|torn|opened)\\b|\\b(?:expired|damaged|broken|leaking|leaked|wrong|torn|opened)\\b.*\\b(?:received|delivered|came|arrived|product|item|bottle|packaging|package|seal|parcel)\\b|\\b(?:ordered|bought) (?:the |a )?wrong\\b|\\bby mistake\\b"]},

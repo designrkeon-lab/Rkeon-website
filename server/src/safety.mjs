@@ -9,6 +9,8 @@ const SYMPTOM =
 const USED = '(?:using|used|use|applying|applied|apply|putting|put|taking|took|instill\\w*|lagan\\w*|lagaya|lagane|dalne|dala|daalne|lene|liya)'
 
 const URGENT = [
+  `\\b(?:eye|eyes|aankh\\w*)\\b.*\\b(?:pain\\w*|dard|ache)\\b.*\\b(?:vomit\\w*|nausea|ulti|headache|halos?)\\b|\\b(?:vomit\\w*|nausea|ulti)\\b.*\\b(?:eye|eyes|aankh\\w*)\\b.*\\b(?:pain\\w*|dard)\\b`,
+  `\\b(?:cement|plaster|sand|sanitizer|sanitiser|spirit|petrol|kerosene|thinner|paint)\\b.*\\b(?:in|into|went|fell|splash\\w*|gaya|gir\\w*)\\b.*\\b(?:my |the )?(?:eye|eyes|aankh\\w*)\\b`,
   // sudden loss of vision
   `\\b(?:sudden\\w*|achanak)\\b.*\\b(?:vision|sight|see|seeing|blind\\w*|dikh\\w*|blur\\w*|floaters?|dark)\\b`,
   `\\b(?:vision|sight)\\b.*\\b(?:sudden\\w*|gone|went|lost|loss|black|disappear\\w*)\\b`,
@@ -99,6 +101,11 @@ const MEDICAL = [
   `\\bmujhe\\b.*\\b(?:dard|jalan|lal|khujli|sujan|dhundh\\w*|infection|motiyabind|dikh\\w*)\\b`,
   `\\bdo i have\\b|\\bis (?:this|it) (?:an? )?(?:infection|cataract|glaucoma|allergy|serious|normal)\\b|\\bwhats? wrong with my\\b|\\bwhy (?:are|is|do|does) my\\b|\\bdiagnos\\w*`,
   `\\b(?:for|helps?) my (?:\\w+ )?(?:eye|eyes|vision|dryness|redness|infection|cataract|glaucoma|dark circles)\\b`,
+  `\\b(?:ke saath|ke sath|ek saath|ek sath|saath me|sath me)\\b`,
+  `\\b(?:baby|babys|child|childs|son|sons|daughter|daughters|kid|kids|wife|wifes|husband|husbands|beta|beti|bete|bachche?|bacche?)\\b.*\\b(?:eye|eyes|aankh\\w*|ankh\\w*)\\b.*\\b(?:sticky|gritty|crust\\w*|red|water\\w*|itch\\w*|swell\\w*|pain\\w*|discharge|lal|dard|pani|problem)\\b`,
+  `\\b(?:sticky|gritty|crusty)\\b.*\\b(?:eye|eyes)\\b|\\b(?:eye|eyes)\\b.*\\b(?:sticky|gritty|crusty)\\b`,
+  `\\bexpired\\b.*\\b(?:use|using|put|apply|take|safe|ok)\\b|\\b(?:use|using|put|apply|take)\\b.*\\bexpired\\b`,
+  `\\btoo (?:many|much)\\b.*\\b(?:drops?|tablets?|capsules?|gummies|doses?|gel)\\b|\\boverdose\\b|\\bextra (?:drops?|doses?)\\b|\\bwhat happens if i\\b`,
   // "best drop for my patient", "which one for my wife": a recommendation for a person.
   `\\bbest\\b.*\\b(?:drops?|medicines?|tablets?|gels?|ointments?|products?|treatment|option)\\b.*\\bfor (?:my |a |the |our )?(?:patients?|eyes?|child|kids?|son|daughter|wife|husband|mother|father|mom|dad|baby|family|grandmother|grandfather)\\b`,
   `\\bwhich (?:one|drop|drops|product|medicine|tablet)\\b.*\\bfor (?:my|our|meri|mere|mera)\\b(?! (?:clinic|shop|store|pharmacy|hospital|business|order|company|firm|stock)\\b)`,
