@@ -41,6 +41,26 @@ what Minerva could say **once the client confirms it**. Line numbers are as of b
 | Careers list | `CAREER_TRACKS` (`src/data/rkeonData.ts:795`) is no longer shown on any page; confirm the roles are current. |
 | Plain "OLWAYS" | Sold on the old site; the catalogue has only Olways Max and Olways-OK. Minerva asks which. |
 
+## Round 2: prices and buying facts
+
+Prices and MRP are hidden until they are final (`server/data/pricing.json`). Buying facts live in
+`server/data/commerce.json`: fill a `null` field with `{ "text": ..., "source": ... }` and Minerva uses it at once.
+
+| Question | Where it goes | Suggested wording once confirmed |
+|---|---|---|
+| Final price and MRP of each product | `pricing.json` `overrides`, then `showPrice` / `showMrp` on | Shown as "Price of X: ₹__ for <pack>." |
+| Delivery time | `commerce.json` `delivery_time` | "Orders usually arrive in __ to __ working days after dispatch." |
+| Delivery charge figures (the site has ₹49 below ₹499, `CartDrawer.tsx:15-16`; not quoted while prices are not final) | `delivery_charges` | "Delivery is free on orders of ₹__ or more; otherwise ₹__." |
+| PIN codes or areas not served | `delivery_exclusions` | "We deliver across India except __." |
+| Return, refund, exchange, damaged or wrong product | `returns` | "Tell us within __ days of delivery with a photo; we replace or refund __." |
+| Order tracking (the old bot linked `https://odrtrk.live`) | `tracking` | "Track your order at __ with your order reference." |
+| Minimum order, margins, credit and payment terms for trade | `minimum_order` | "Trade orders start at __. Terms: __." |
+| Distributor, C&F, export markets | `export` | "We supply __. For distributorship, send __." |
+| Samples for doctors | `samples` | "Doctors can request samples through __." |
+| Store address once the new store is live (`store.arkion.com` is unconfirmed) | `store_url` | "Shop online at __." |
+| GST number, turnover, stock listing, awards, employee count | not planned | Minerva says it does not have this. Add only if you want it public. |
+| Work from home, salaries, interview locations | careers wording in `intents.json` | "Roles are based at __. We do not / do offer remote work." |
+
 ## Other questions Minerva cannot answer
 
 Found while testing. Some get a general reply today because there is nothing more specific to say.
