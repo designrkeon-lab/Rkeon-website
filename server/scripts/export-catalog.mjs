@@ -1,7 +1,7 @@
 // Writes server/data/catalog.json from src/data/rkeonData.ts, the website's own data file, so Minerva cannot
 // drift from the site. Run: npm run build:catalog (from the repo root).
 import { build } from 'esbuild'
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -21,9 +21,9 @@ const PRODUCT_FIELDS = [
   'summary',
   'indications',
   'prescriptionType',
-  'price',
-  'mrp',
 ]
+// Deliberately not exported: price and mrp. They are not final and must never reach the bot.
+// The delivery figures in the cart are not exported either; see server/data/commerce.json.
 
 async function loadSiteData() {
   const out = await build({
@@ -37,21 +37,10 @@ async function loadSiteData() {
   return import(`data:text/javascript;base64,${code}`)
 }
 
-// The delivery figures live in the cart component, not in the data file.
-async function checkoutFigures() {
-  const cart = await readFile(join(root, 'src', 'components', 'CartDrawer.tsx'), 'utf8')
-  const read = (name) => {
-    const m = cart.match(new RegExp(`const ${name} = (\\d+);`))
-    if (!m) throw new Error(`${name} not found in CartDrawer.tsx`)
-    return Number(m[1])
-  }
-  return { freeDeliveryThreshold: read('FREE_DELIVERY_THRESHOLD'), deliveryFee: read('DELIVERY_FEE') }
-}
-
 export async function buildCatalog() {
   const d = await loadSiteData()
   return {
-    _generated: 'From src/data/rkeonData.ts and src/components/CartDrawer.tsx by server/scripts/export-catalog.mjs. Do not edit.',
+    _generated: 'From src/data/rkeonData.ts by server/scripts/export-catalog.mjs. Do not edit. Price and MRP are left out on purpose.',
     products: d.PRODUCT_CATALOG.map((p) => Object.fromEntries(PRODUCT_FIELDS.map((k) => [k, p[k]]))),
     company: d.COMPANY_INFO,
     categories: d.THERAPEUTIC_CATEGORIES,
@@ -61,7 +50,6 @@ export async function buildCatalog() {
     certificates: d.COMPANY_CERTIFICATES,
     careerTracks: d.CAREER_TRACKS,
     concernCards: d.SHOP_CONCERN_CARDS,
-    checkout: await checkoutFigures(),
   }
 }
 

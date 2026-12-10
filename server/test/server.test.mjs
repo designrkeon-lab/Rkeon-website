@@ -60,7 +60,7 @@ test('welcome offers every button of the old bot, plus Find a product', () => {
   for (const b of w.buttons) assert.notEqual(press(b.value, w.state).state.intent, 'fallback', b.label)
 })
 
-test('find a product: every concern lists linked products with pack, price and Rx/OTC', () => {
+test('find a product: every concern lists linked products with form, pack and Rx/OTC, never a price', () => {
   const ask = press('find_product')
   assert.equal(ask.state.slot, 'concern')
   for (const b of ask.buttons.filter((x) => x.value.startsWith('concern='))) {
@@ -68,7 +68,7 @@ test('find a product: every concern lists linked products with pack, price and R
     assert.equal(r.state.intent, 'browse', b.label)
     const lines = r.messages[0].text.split('\n').filter((l) => l.startsWith('• '))
     assert.ok(lines.length > 0, b.label)
-    for (const line of lines) assert.match(line, /^• \[.+\]\(\/shop\/[a-z0-9-]+\) · .+ · ₹\d+ · (Rx|OTC)$/, line)
+    for (const line of lines) assert.match(line, /^• \[.+\]\(\/shop\/[a-z0-9-]+\) · .+ · .+ · (Rx|OTC)$/, line)
   }
   const bad = say('purple', ask.state)
   assert.equal(bad.state.slot, 'concern', 'stays in the flow')
@@ -86,10 +86,13 @@ test('buttons clicked out of order never break the conversation', () => {
   }
 })
 
-test('each product answers price, pack, composition and Rx/OTC from the catalogue', () => {
+test('each product answers pack, composition and Rx/OTC from the catalogue; price gets the honest reply', () => {
   for (const p of catalog.products) {
     const name = p.brandName
-    assert.ok(allText(say(`price of ${name}`)).includes(`₹${p.price}`), `${name} price`)
+    const price = say(`price of ${name}`)
+    assert.match(allText(price), /being finalised/, `${name} price`)
+    assert.ok(allText(price).includes(`](/shop/${p.id})`), `${name} price links the product page`)
+    assert.ok(price.buttons.some((b) => b.value === 'contact'), `${name} price offers Contact`)
     assert.ok(allText(say(`${name} pack size`)).includes(p.packSize), `${name} pack`)
     assert.ok(dialog.entities.linkNames(p.composition, (id) => `/shop/${id}`) && allText(say(`composition of ${name}`)).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').includes(p.composition), `${name} composition`)
     const rx = allText(say(`is ${name} prescription or otc`))
@@ -105,14 +108,14 @@ test('sibling names ask which one, with buttons', () => {
     assert.equal(press(r.buttons[0].value, r.state).state.product !== undefined, true)
   }
   const priced = say('mightymox price')
-  assert.match(allText(press(priced.buttons[1].value, priced.state)), /₹/, 'the question carries over')
+  assert.match(allText(press(priced.buttons[1].value, priced.state)), /being finalised/, 'the question carries over')
 })
 
 test('follow-ups keep the product; a repeat is shorter', () => {
   const a = say('tell me about eyecojic')
   assert.equal(a.state.product, 'eyecojic')
   const b = say('what is its price', a.state)
-  assert.match(allText(b), /₹395/)
+  assert.match(allText(b), /being finalised/)
   const c = say('what is its price', b.state)
   assert.match(allText(c), /^As mentioned/)
 })
@@ -132,7 +135,7 @@ test('different products, aspects and topics never share a first message', () =>
 
 test('pronouns and ellipsis follow the product and question in focus', () => {
   const price = say('ccs ultra price')
-  assert.match(allText(say('and ccs gel?', price.state)), /₹155/)
+  assert.match(allText(say('and ccs gel?', price.state)), /being finalised[\s\S]*CCS \/ CCS Gel|CCS \/ CCS Gel[\s\S]*being finalised/)
   assert.match(allText(say('what about the pack size', price.state)), /10 ml Sterile Vial/)
   const rx = say('is that drop prescription', say('gludrop price').state)
   assert.equal(rx.state.intent, 'product_rx')
@@ -148,7 +151,8 @@ test('compare uses catalogue facts and never says which is better', () => {
   assert.match(r.state.intent, /product_compare|safety_medical/)
   const c = say('compare ccs ultra and ccs plus')
   assert.match(allText(c), /cannot say which one is better/)
-  assert.match(allText(c), /₹215[\s\S]*₹249/)
+  assert.match(allText(c), /10 ml Sterile Vial/)
+  assert.doesNotMatch(allText(c), /₹|MRP/)
 })
 
 test('products only on the old site get an honest reply and a handoff', () => {

@@ -10,7 +10,7 @@ import { safetyLevel } from './safety.mjs'
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
 const read = (name) => JSON.parse(readFileSync(join(DATA, name), 'utf8'))
-export const loadData = () => ({ intents: read('intents.json'), catalog: read('catalog.json'), tina: read('tina_flow_map.json') })
+export const loadData = () => ({ intents: read('intents.json'), catalog: read('catalog.json'), tina: read('tina_flow_map.json'), pricing: read('pricing.json') })
 
 // Every product mention in reply text links to this path plus the product id. Change it here.
 export const PRODUCT_PATH = '/shop/'
@@ -32,7 +32,7 @@ const NEXT = { overview: ['use', 'buy', 'similar'], use: ['composition', 'price'
 const NOT_MOLECULE = new Set(['sodium', 'acid', 'complex', 'solution', 'sterile', 'ophthalmic', 'vitamin', 'essential', 'balanced', 'fatty', 'softgels', 'preservative', 'suspension', 'ointment', 'vegetarian', 'minerals', 'antioxidants', 'hydrochloride', 'sulphate', 'maleate', 'tartrate', 'phosphate', 'anhydrous', 'equivalent', 'specialty', 'acetate'])
 
 export function createDialog(data = loadData()) {
-  const { intents: spec, catalog, tina } = data
+  const { intents: spec, catalog, tina, pricing = { showPrice: false, showMrp: false, overrides: {} } } = data
   const { intents, groups, templates: T, synonyms = {}, buttons: labels = {} } = spec
   const entities = buildEntities(catalog, spec, tina)
   const { byId } = entities
@@ -85,7 +85,7 @@ export function createDialog(data = loadData()) {
     accreditations: () => catalog.company.accreditations.join(', '),
   }
   const fill = (text) =>
-    text.replace(/\{(company|checkout)\.(\w+)\}|\{(\w+)\}/g, (m, scope, field, list) => {
+    text.replace(/\{(company)\.(\w+)\}|\{(\w+)\}/g, (m, scope, field, list) => {
       if (scope) return String(catalog[scope][field])
       return lists[list] ? lists[list]() : m
     })
@@ -96,8 +96,6 @@ export function createDialog(data = loadData()) {
     concern: p.concern,
     composition: p.composition,
     pack: p.packSize,
-    price: p.price,
-    mrp: p.mrp,
     form: p.dosageForm,
     category: p.category,
     rxShort: rxShort(p),
@@ -122,11 +120,22 @@ export function createDialog(data = loadData()) {
     if (aspect === 'maker') text = sub(T.maker, { ...v, company: catalog.company.shortName })
     else if (aspect === 'rx') text = sub(isRx(p) ? T.rx_yes : T.rx_no, v)
     else if (aspect === 'buy') text = sub(T.buy, v) + (isRx(p) ? ` ${T.buy_rx}` : '')
+    else if (aspect === 'price') return priceText(p, v)
     else if (aspect === 'similar') {
       const others = catalog.products.filter((x) => x.category === p.category && x.id !== p.id)
       text = others.length ? sub(T.similar, { ...v, list: listLines(others) }) : sub(T.similar_none, v)
     } else text = sub(T[aspect], v)
     return { text, source: `catalog.${p.id}.${field}` }
+  }
+
+  // Prices are not final. A figure appears only when switched on in pricing.json and set there for the
+  // product; the website catalogue's price and mrp are never read.
+  function priceText(p, v) {
+    const o = pricing.showPrice ? pricing.overrides?.[p.id] : null
+    if (!o || typeof o.price !== 'number') return { text: sub(T.price, v), source: 'pricing.json' }
+    let text = sub(T.price_shown, { ...v, price: o.price })
+    if (pricing.showMrp && typeof o.mrp === 'number') text += sub(T.price_mrp, { mrp: o.mrp })
+    return { text, source: `pricing.overrides.${p.id}${o.source ? ` (${o.source})` : ''}` }
   }
 
   function withRxNote(messages, products) {
@@ -172,7 +181,10 @@ export function createDialog(data = loadData()) {
     const aspect = list[list.length - 1]
     return {
       messages,
-      buttons: NEXT[aspect].filter((a) => !list.includes(a)).slice(0, 3).map((a) => askButton(last.id, a)),
+      buttons: [
+        ...NEXT[aspect].filter((a) => !list.includes(a)).slice(0, list.includes('price') ? 2 : 3).map((a) => askButton(last.id, a)),
+        ...(list.includes('price') ? [toButton('contact')] : []),
+      ],
       state: { ...focus(state, last.id), intent: `product_${list[0]}`, aspect },
       key: `product:${products.map((p) => p.id).join('+')}:${list.join('+')}`,
     }
@@ -452,10 +464,10 @@ export function createDialog(data = loadData()) {
       const p = byId.get(ids)
       const v = valuesOf(p)
       const line = {
-        overview: `${p.brandName} is for ${p.concern} (₹${v.price}).`,
+        overview: `${p.brandName} is for ${p.concern} (${v.form}, ${v.pack}).`,
         use: `${p.brandName} is listed for ${p.concern}.`,
         composition: `${p.brandName} contains ${p.composition}.`,
-        price: `${p.brandName} is ₹${v.price} (MRP ₹${v.mrp}).`,
+        price: `prices for ${p.brandName} are still being finalised; the current price is shown at checkout.`,
         pack: `${p.brandName} comes as ${p.packSize}.`,
         form: `${p.brandName} is listed under ${p.dosageForm}.`,
         rx: `${p.brandName} is ${isRx(p) ? 'a prescription (Rx) product' : 'OTC, with no prescription required'}.`,

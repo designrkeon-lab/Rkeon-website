@@ -1,0 +1,6 @@
+{
+  "_about": "Price display switch. Prices and MRP are not final, so they are hidden. The website catalogue price and mrp fields are never read. To show a figure, set showPrice (and showMrp) to true and add the product under overrides, e.g. \"eyecojic\": { \"price\": 0, \"mrp\": 0, \"source\": \"store export, date\" }.",
+  "showPrice": false,
+  "showMrp": false,
+  "overrides": {}
+}
